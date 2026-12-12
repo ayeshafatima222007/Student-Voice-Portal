@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Portal - Submit & My Complaints</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">STUDENT SERVICES</p>
+      <h1>Complaint Management Portal</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Student / Public</a>
+      <a href="staff.html">Staff</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <section class="panel">
+      <h2>Add a Complaint</h2>
+      <form id="complaint-form" class="form">
+        <label class="checkbox-row">
+          <input type="checkbox" id="is-anonymous">
+          Submit as an anonymous user
+        </label>
+        <label id="student-select-box">
+          Student account
+          <select id="student-user"></select>
+        </label>
+        <label>
+          Category
+          <select id="complaint-category" required></select>
+        </label>
+        <label>
+          Complaint description
+          <textarea id="description" rows="4" required minlength="5" placeholder="Describe your complaint..."></textarea>
+        </label>
+        <button class="primary" type="submit">Submit Complaint</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="row-between">
+        <h2>My Submitted Complaints</h2>
+        <select id="view-student"></select>
+      </div>
+      <div id="my-complaints" class="complaint-list"></div>
+    </section>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

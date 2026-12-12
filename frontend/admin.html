@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Complaints</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Admin Dashboard</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Student / Public</a>
+      <a href="staff.html">Staff</a>
+      <a href="admin.html" class="active">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+    <section class="panel">
+      <div class="row-between">
+        <h2>All Submitted Complaints</h2>
+        <select id="filter-category"></select>
+      </div>
+      <div id="admin-complaints" class="complaint-list"></div>
+    </section>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

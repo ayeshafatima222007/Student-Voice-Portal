@@ -1,0 +1,80 @@
+import secrets
+import bcrypt
+from fastapi import APIRouter, Depends, Header, HTTPException
+from sqlalchemy.orm import Session
+from ..database import get_db
+from ..models import User
+from ..schemas import StudentAccountOut, LoginRequest, ChangePasswordRequest, LoginOut
+
+router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+
+def hash_password(password):
+    password_bytes = password.encode("utf-8")
+    hashed = bcrypt.hashpw(password_bytes, bcrypt.gensalt())
+    return hashed.decode("utf-8")
+
+
+def check_password(password, password_hash):
+    return bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("utf-8"))
+
+
+# find who is calling, using the token
+def get_current_user(token: str = Header(default=""), db: Session = Depends(get_db)):
+    user = None
+    if token:
+        user = db.query(User).filter(User.auth_token == token).first()
+    if not user:
+        raise HTTPException(status_code=401, detail="Please sign in first.")
+    return user
+
+
+#login with the provided password
+@router.post("/login", response_model=LoginOut)
+def login(payload: LoginRequest, db: Session = Depends(get_db)):
+    email = payload.email.strip().lower()
+    user = db.query(User).filter(User.email == email).first()
+
+    if not user or not user.password_hash:
+        raise HTTPException(status_code=401, detail="Wrong email or password.")
+
+    if not check_password(payload.password, user.password_hash):
+        raise HTTPException(status_code=401, detail="Wrong email or password.")
+
+    user.auth_token = secrets.token_hex(32)
+    db.commit()
+    db.refresh(user)
+    return user
+
+#allow student to change their password
+@router.post("/change-password", response_model=StudentAccountOut)
+def change_password(payload: ChangePasswordRequest, db: Session = Depends(get_db)):
+    email = payload.email.strip().lower()
+    user = db.query(User).filter(User.email == email).first()
+
+    if not user or not user.password_hash:
+        raise HTTPException(status_code=401, detail="Wrong email or password.")
+
+    if not check_password(payload.old_password, user.password_hash):
+        raise HTTPException(status_code=401, detail="Wrong email or password.")
+
+    if payload.new_password == payload.old_password:
+        raise HTTPException(status_code=400, detail="New password must be different.")
+
+    user.password_hash = hash_password(payload.new_password)
+    user.must_change_password = False
+    db.commit()
+    db.refresh(user)
+    return user
+
+# sign out
+@router.post("/logout")
+def logout(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    current_user.auth_token = None
+    db.commit()
+    return {"message": "Signed out."}
+
+# the signed-in person sees their own profile
+@router.get("/me", response_model=StudentAccountOut)
+def my_profile(current_user: User = Depends(get_current_user)):
+    return current_user

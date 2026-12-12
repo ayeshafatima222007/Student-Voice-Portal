@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#243247;font-family:Arial,sans-serif}
+.header{background:#19365b;color:white;padding:22px max(22px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}
+.header h1{font-size:24px;margin:4px 0}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#b8d1f1;margin:0}
+.nav-links{display:flex;gap:10px;flex-wrap:wrap}
+.nav-links a{color:#dce8f7;text-decoration:none;padding:8px 12px;border-radius:5px;font-size:14px}
+.nav-links a.active,.nav-links a:hover{background:rgba(255,255,255,0.16);color:#fff}
+.tabs-inline{display:flex;gap:6px}
+.tab{border:0;background:white;padding:12px 15px;white-space:nowrap;cursor:pointer;color:#52647b;border-radius:5px}
+.tab.active{color:#2165a9;background:#eaf0f7;font-weight:bold}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.container{max-width:1100px;margin:28px auto;padding:0 22px;min-height:70vh}
+.panel,.complaint-card{background:white;border:1px solid #e0e6ef;border-radius:9px;padding:19px;margin-bottom:16px}
+.panel h2,.panel h3{margin:0 0 14px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.form{max-width:760px}
+.form label{display:block;font-size:13px;font-weight:bold;color:#526176;margin-bottom:14px}
+.form input,.form textarea,.form select,.row-between select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #cfd8e5;border-radius:5px;background:white;font:inherit;color:#243247}
+.row-between select{width:auto;min-width:210px;margin-top:0}
+.checkbox-row{display:flex !important;align-items:center;gap:8px;font-weight:normal !important;cursor:pointer}
+.checkbox-row input{width:auto !important;margin:0 !important}
+.primary,.secondary,.danger{border:0;border-radius:5px;padding:10px 14px;cursor:pointer;font-weight:bold}
+.primary{background:#2467ad;color:white}
+.secondary{background:#eaf0f7;color:#2e5278}
+.danger{background:#fff0ef;color:#a82e27}
+.complaint-card h3{margin:0 0 8px}
+.complaint-card p{color:#617087;white-space:pre-wrap}
+.meta{font-size:12px;color:#8290a2;margin:8px 0}
+.status{display:inline-block;padding:4px 9px;border-radius:14px;background:#fff0d5;color:#946000;font-size:11px;font-weight:bold}
+.status.IN_REVIEW,.status.APPROVED{background:#e6f1ff;color:#225f9b}
+.status.RESOLVED{background:#e2f5e9;color:#216b3f}
+.status.REJECTED{background:#ffebeb;color:#a52e2e}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card-actions select,.card-actions input{padding:8px;border:1px solid #d2dbe7;border-radius:5px}
+.inline-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.inline-form>*{flex:1;min-width:130px}
+.inline-form input,.inline-form select{padding:8px;border:1px solid #cfd8e5;border-radius:5px;font:inherit;color:#243247;background:white}
+.message{color:#287343;min-height:20px}
+.error{color:#b42318}
+.empty{color:#8491a3;padding:12px}
+footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
+@media(max-width:650px){.header{align-items:flex-start;flex-direction:column}.container{padding:0 14px}}
