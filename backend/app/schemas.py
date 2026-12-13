@@ -142,3 +142,11 @@ class ComplaintLimitOut(BaseModel):
     limit: int
     used: int
     remaining: int
+
+
+class StudentSummaryOut(BaseModel):
+    total: int
+    by_status: dict[str, int]
+    limit: int
+    used: int
+    remaining: int
