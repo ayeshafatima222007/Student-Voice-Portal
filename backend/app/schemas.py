@@ -136,3 +136,9 @@ class ChangePasswordRequest(BaseModel):
 #This means everything in StudentAccountOut and the token
 class LoginOut(StudentAccountOut):
     auth_token: str
+
+
+class ComplaintLimitOut(BaseModel):
+    limit: int
+    used: int
+    remaining: int

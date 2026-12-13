@@ -12,6 +12,7 @@ from ..schemas import (
     ComplaintStatusUpdate,
 )
 from .auth import get_current_user
+from .complaint_limits import check_daily_limit
 
 router = APIRouter(prefix="/complaints", tags=["Complaints"])
 ALLOWED_DIRECT_STATUSES = {"PENDING", "APPROVED", "IN_REVIEW", "REJECTED"}
@@ -84,6 +85,8 @@ def list_complaints(
 def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     if current_user.role != "STUDENT":
         raise HTTPException(status_code=403, detail="Only students can submit complaints.")
+
+    check_daily_limit(db, current_user)
 
     user_id = None
     if not payload.is_anonymous:
