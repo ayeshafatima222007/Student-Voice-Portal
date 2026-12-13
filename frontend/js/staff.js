@@ -1,6 +1,7 @@
 let users = [];
 let assignedComplaints = [];
 let staffMeetings = [];
+let resolutionHistory = [];
 
 function showMessage(msg, isError = false) {
   const el = document.getElementById("global-message");
@@ -44,7 +45,18 @@ function renderAssignedComplaints() {
     return;
   }
 
-  box.innerHTML = assignedComplaints.map(item => {
+  const search = document.getElementById("filter-search").value.trim().toLowerCase();
+  const status = document.getElementById("filter-status").value;
+  const filtered = assignedComplaints.filter(item =>
+    (!status || item.status === status) &&
+    `${item.ref_id} ${item.description}`.toLowerCase().includes(search)
+  );
+  if (!filtered.length) {
+    box.innerHTML = '<p class="empty">No complaints match your search.</p>';
+    return;
+  }
+
+  box.innerHTML = filtered.map(item => {
     const relatedMeetings = staffMeetings.filter(m => m.complaint_id === item.id);
     const defaultNotes = relatedMeetings.find(m => m.notes)?.notes || "";
 
@@ -52,6 +64,9 @@ function renderAssignedComplaints() {
       <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
       <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Submitted by: ${escapeHtml(item.student_name || "Anonymous")} · Created: ${escapeHtml(item.created_at || "")}</div>
+      ${renderHistory(item.id)}
+      ${["RESOLVED", "REJECTED"].includes(item.status) ? "" : `
+      ${item.status === "IN_REVIEW" ? "" : `<div class="card-actions"><button class="secondary" onclick="startReview(${item.id})">Start Review</button></div>`}
       <div class="inline-form">
         <input id="meeting-note-${item.id}" placeholder="Meeting notes" value="${escapeHtml(defaultNotes)}">
         <input id="res-note-${item.id}" placeholder="Resolution note (required)">
@@ -64,9 +79,27 @@ function renderAssignedComplaints() {
           ${relatedMeetings.map(m => `<option value="${m.id}">Meeting #${m.id} (${escapeHtml(m.starts_at)})</option>`).join("")}
         </select>
         <button class="primary" onclick="saveResolution(${item.id})">Save Status</button>
-      </div>
+      </div>`}
     </article>`;
   }).join("");
+}
+
+// past decisions saved for one complaint
+function renderHistory(complaintId) {
+  return resolutionHistory
+    .filter(h => h.complaint_id === complaintId)
+    .map(h => `<div class="meta">${escapeHtml(h.resolution_status)} on ${escapeHtml(h.created_at || "")}: ${escapeHtml(h.resolution_note)}</div>`)
+    .join("");
+}
+
+async function startReview(complaintId) {
+  try {
+    await api.patch(`/complaints/${complaintId}/status`, { status: "IN_REVIEW" });
+    await loadStaffData();
+    showMessage("Complaint is now in review.");
+  } catch (err) {
+    showMessage(err.message, true);
+  }
 }
 
 function renderMeetings() {
@@ -137,22 +170,74 @@ async function saveResolution(complaintId) {
 async function loadStaffData() {
   try {
     const staffId = currentStaffId();
-    [assignedComplaints, staffMeetings] = await Promise.all([
+    [assignedComplaints, staffMeetings, resolutionHistory] = await Promise.all([
       api.get(`/complaints/?assignee_id=${staffId}`),
-      api.get(`/meetings/?assignee_id=${staffId}`)
+      api.get(`/meetings/?assignee_id=${staffId}`),
+      api.get("/resolutions/")
     ]);
     renderAssignedComplaints();
+    renderMeetingDropdown();
     renderMeetings();
   } catch (err) {
     showMessage(err.message, true);
   }
 }
 
+
+function renderMeetingDropdown() {
+  const select = document.getElementById("meeting-complaint");
+
+  select.innerHTML = assignedComplaints.map(item =>
+    `<option value="${item.id}">
+      ${escapeHtml(item.ref_id)}
+    </option>`
+  ).join("");
+}
+
+async function createMeeting(event) {
+  event.preventDefault();
+
+  try {
+    const complaintId = Number(
+      document.getElementById("meeting-complaint").value
+    );
+
+    const starts = document.getElementById("meeting-start").value;
+    const ends = document.getElementById("meeting-end").value;
+
+    if (new Date(ends) <= new Date(starts)) {
+      showMessage("End time must be after start time.", true);
+      return;
+    }
+
+    await api.post("/meetings/", {
+      complaint_id: complaintId,
+      assignee_id: currentStaffId(),
+      starts_at: new Date(starts).toISOString(),
+      ends_at: new Date(ends).toISOString()
+    });
+
+    event.target.reset();
+
+    await loadStaffData();
+
+    showMessage("Meeting scheduled successfully.");
+
+  } catch (err) {
+    showMessage(err.message, true);
+  }
+}
+
+
 async function init() {
   setupTabs();
   users = await api.get("/users/");
   renderStaffDropdown();
   document.getElementById("staff-select").addEventListener("change", loadStaffData);
+  document.getElementById("meeting-form")
+  .addEventListener("submit", createMeeting);
+  document.getElementById("filter-search").addEventListener("input", renderAssignedComplaints);
+  document.getElementById("filter-status").addEventListener("change", renderAssignedComplaints);
   await loadStaffData();
 }
 
