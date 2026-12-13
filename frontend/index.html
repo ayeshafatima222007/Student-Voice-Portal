@@ -22,36 +22,54 @@
   <main class="container">
     <p id="global-message" class="message" role="status"></p>
 
-    <section class="panel">
-      <h2>Add a Complaint</h2>
-      <form id="complaint-form" class="form">
-        <label class="checkbox-row">
-          <input type="checkbox" id="is-anonymous">
-          Submit as an anonymous user
-        </label>
-        <label id="student-select-box">
-          Student account
-          <select id="student-user"></select>
+    <section id="login-panel" class="panel" hidden>
+      <h2>Sign in</h2>
+      <form id="login-form" class="form">
+        <label>
+          Email
+          <input type="email" id="login-email" required autocomplete="username">
         </label>
         <label>
-          Category
-          <select id="complaint-category" required></select>
+          Password
+          <input type="password" id="login-password" required autocomplete="current-password">
         </label>
-        <label>
-          Complaint description
-          <textarea id="description" rows="4" required minlength="5" placeholder="Describe your complaint..."></textarea>
-        </label>
-        <button class="primary" type="submit">Submit Complaint</button>
+        <button class="primary" type="submit">Sign in</button>
       </form>
     </section>
 
-    <section class="panel">
-      <div class="row-between">
+    <div id="signed-in-view" hidden>
+      <section class="panel">
+        <div class="row-between">
+          <strong>Signed in as <span id="student-name"></span></strong>
+          <button id="logout-button" class="secondary" type="button">Sign out</button>
+        </div>
+        <div id="limit-line" class="meta"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Add a Complaint</h2>
+        <form id="complaint-form" class="form">
+          <label class="checkbox-row">
+            <input type="checkbox" id="is-anonymous">
+            Submit as an anonymous user
+          </label>
+          <label>
+            Category
+            <select id="complaint-category" required></select>
+          </label>
+          <label>
+            Complaint description
+            <textarea id="description" rows="4" required minlength="5" placeholder="Describe your complaint..."></textarea>
+          </label>
+          <button class="primary" type="submit">Submit Complaint</button>
+        </form>
+      </section>
+
+      <section class="panel">
         <h2>My Submitted Complaints</h2>
-        <select id="view-student"></select>
-      </div>
-      <div id="my-complaints" class="complaint-list"></div>
-    </section>
+        <div id="my-complaints" class="complaint-list"></div>
+      </section>
+    </div>
   </main>
 
   <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
