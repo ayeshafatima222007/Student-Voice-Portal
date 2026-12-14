@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in - Complaint Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">ACCOUNTS</p>
+      <h1>Sign in</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- shown when nobody is signed in -->
+    <section id="login-panel" class="panel">
+      <h2>Sign in</h2>
+      <form id="login-form" class="form">
+        <label>
+          Email
+          <input type="email" id="login-email" required>
+        </label>
+        <label>
+          Password
+          <input type="password" id="login-password" required>
+        </label>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- shown after signing in -->
+    <section id="account-panel" class="panel" hidden>
+      <h2>Signed in as <span id="user-name"></span></h2>
+      <p id="user-details" class="meta"></p>
+      <p><a id="accounts-link" href="accounts.html" hidden>Manage student accounts</a></p>
+      <div class="card-actions">
+        <button id="change-button" class="secondary" type="button">Change password</button>
+        <button id="logout-button" class="danger" type="button">Sign out</button>
+      </div>
+    </section>
+
+    <!-- shown at first sign-in, or with the Change password button -->
+    <section id="password-panel" class="panel" hidden>
+      <h2>Change password</h2>
+      <p id="first-time-note" class="meta">You are using a temporary password. Please set your own.</p>
+      <form id="password-form" class="form">
+        <label>
+          Current password
+          <input type="password" id="old-password" required>
+        </label>
+        <label>
+          New password (at least 8 characters)
+          <input type="password" id="new-password" required minlength="8" maxlength="50">
+        </label>
+        <button class="primary" type="submit">Save new password</button>
+        <button id="later-button" class="secondary" type="button">Change later</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
