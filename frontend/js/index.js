@@ -24,6 +24,11 @@ function showSignedOut() {
 
 // show the student's name, the form and their complaints
 async function showSignedIn(user) {
+  // only students use this page, everyone else goes to the account page
+  if (user.role !== "STUDENT") {
+    window.location.href = "login.html";
+    return;
+  }
   document.getElementById("student-name").textContent = user.name;
   document.getElementById("login-panel").hidden = true;
   document.getElementById("signed-in-view").hidden = false;

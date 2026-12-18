@@ -1,3 +1,17 @@
+// the page each role should open after signing in
+const HOME_PAGES = {
+  STUDENT: "index.html",
+  ADMIN: "admin.html",
+  FOCAL: "staff.html",
+  GENERAL: "staff.html",
+  EXAM: "staff.html"
+};
+
+// open the page for this person's role
+function goHome(user) {
+  window.location.href = HOME_PAGES[user.role] || "login.html";
+}
+
 let currentUser = null;
 
 // show a message at the top of the page
@@ -25,6 +39,7 @@ function showSignedIn(user) {
   currentUser = user;
   document.getElementById("user-name").textContent = user.name;
   document.getElementById("user-details").textContent = `${user.role} · ${user.email}`;
+    document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
   document.getElementById("accounts-link").hidden = user.role !== "ADMIN";
     document.getElementById("subadmins-link").hidden = user.role !== "ADMIN";
   document.getElementById("login-panel").hidden = true;
@@ -41,10 +56,17 @@ async function handleLogin(e) {
       email: document.getElementById("login-email").value.trim(),
       password: document.getElementById("login-password").value
     });
-    localStorage.setItem("token", user.auth_token);
+        localStorage.setItem("token", user.auth_token);
     e.target.reset();
     showMessage("");
-    showSignedIn(user);
+    if (user.must_change_password) 
+    {
+      showSignedIn(user);
+    }
+    else
+    {
+      goHome(user);
+    }
   } catch (err) {
     showMessage(err.message, true);
   }
