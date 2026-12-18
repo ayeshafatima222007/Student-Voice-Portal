@@ -26,6 +26,7 @@ function showSignedIn(user) {
   document.getElementById("user-name").textContent = user.name;
   document.getElementById("user-details").textContent = `${user.role} · ${user.email}`;
   document.getElementById("accounts-link").hidden = user.role !== "ADMIN";
+    document.getElementById("subadmins-link").hidden = user.role !== "ADMIN";
   document.getElementById("login-panel").hidden = true;
   document.getElementById("account-panel").hidden = false;
   document.getElementById("first-time-note").hidden = !user.must_change_password;

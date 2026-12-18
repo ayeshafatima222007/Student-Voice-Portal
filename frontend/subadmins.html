@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sub Admin Accounts</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Sub Admin Accounts</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="login.html">My account</a>
+      <a href="accounts.html">Student accounts</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- shown only to the super admin -->
+    <div id="admin-view" hidden>
+      <section class="panel">
+        <h2>Add a sub admin</h2>
+        <form id="add-form" class="form">
+          <label>
+            Full name
+            <input id="add-name" required minlength="3">
+          </label>
+          <label>
+            Email (any email is allowed)
+            <input type="email" id="add-email" required>
+          </label>
+          <label>
+            Temporary password (at least 8 characters)
+            <input type="password" id="add-password" required minlength="8" maxlength="50" autocomplete="new-password">
+          </label>
+          <label>
+            Role
+            <select id="add-role" required>
+              <option value="FOCAL">Focal person (scholarships)</option>
+              <option value="GENERAL">General admin (NOC, documents, leave, DMC)</option>
+              <option value="EXAM">Exam admin (exam problems)</option>
+            </select>
+          </label>
+          <button class="primary" type="submit">Create account</button>
+        </form>
+      </section>
+
+      <!-- shown after clicking Edit on a sub admin -->
+      <section id="edit-panel" class="panel" hidden>
+        <h2>Edit sub admin</h2>
+        <form id="edit-form" class="form">
+          <label>
+            Full name
+            <input id="edit-name" required minlength="3">
+          </label>
+          <label>
+            Email
+            <input type="email" id="edit-email" required>
+          </label>
+          <label>
+            Role
+            <select id="edit-role" required>
+              <option value="FOCAL">Focal person (scholarships)</option>
+              <option value="GENERAL">General admin (NOC, documents, leave, DMC)</option>
+              <option value="EXAM">Exam admin (exam problems)</option>
+            </select>
+          </label>
+          <button class="primary" type="submit">Save changes</button>
+          <button id="cancel-edit" class="secondary" type="button">Cancel</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>All sub admins</h2>
+        <div id="subadmins-list" class="complaint-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/subadmins.js"></script>
+</body>
+</html>
