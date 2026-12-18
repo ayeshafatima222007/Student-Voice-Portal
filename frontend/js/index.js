@@ -16,10 +16,9 @@ function escapeHtml(value) {
   })[ch]);
 }
 
-// show the sign-in panel and hide everything else
+// nobody is signed in, so go to the sign-in page
 function showSignedOut() {
-  document.getElementById("signed-in-view").hidden = true;
-  document.getElementById("login-panel").hidden = false;
+  window.location.href = "login.html";
 }
 
 // show the student's name, the form and their complaints
@@ -30,7 +29,6 @@ async function showSignedIn(user) {
     return;
   }
   document.getElementById("student-name").textContent = user.name;
-  document.getElementById("login-panel").hidden = true;
   document.getElementById("signed-in-view").hidden = false;
   await loadStudentData();
 }
@@ -105,23 +103,6 @@ async function checkSavedToken() {
   }
 }
 
-// sign in and save the token
-async function handleLogin(e) {
-  e.preventDefault();
-  try {
-    const data = await api.post("/auth/login", {
-      email: document.getElementById("login-email").value.trim(),
-      password: document.getElementById("login-password").value
-    });
-    localStorage.setItem("token", data.auth_token);
-    e.target.reset();
-    showMessage("");
-    await showSignedIn(data);
-  } catch (err) {
-    showMessage(err.message, true);
-  }
-}
-
 // sign out, and forget the token even if the API call fails
 async function handleLogout() {
   try {
@@ -161,7 +142,6 @@ async function handleComplaintSubmit(e) {
 
 // start the page
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("login-form").addEventListener("submit", handleLogin);
   document.getElementById("logout-button").addEventListener("click", handleLogout);
   document.getElementById("complaint-form").addEventListener("submit", handleComplaintSubmit);
   loadCategories();
