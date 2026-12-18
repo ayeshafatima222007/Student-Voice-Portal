@@ -26,7 +26,7 @@ def make_ref_id():
 def complaint_to_dict(item, db):
     student = (
         db.query(User).filter(User.id == item.user_id).first()
-        if (item.user_id and not item.is_anonymous)
+        if item.user_id
         else None
     )
     category = (
@@ -41,16 +41,15 @@ def complaint_to_dict(item, db):
     )
     return {
         "id": item.id,
-        "user_id": None if item.is_anonymous else item.user_id,
+        "user_id": item.user_id,
         "category_id": item.category_id,
         "category_name": category.name if category else None,
-        "is_anonymous": item.is_anonymous,
         "description": item.description,
         "status": item.status,
         "ref_id": item.ref_id,
         "assigned_role": item.assigned_role,
         "assignee_id": item.assignee_id,
-        "student_name": "Anonymous" if item.is_anonymous else (student.name if student else None),
+        "student_name": student.name if student else None,
         "assignee_name": assignee.name if assignee else None,
         "created_at": item.created_at,
         "updated_at": item.updated_at,
@@ -71,7 +70,7 @@ def list_complaints(
 ):
     query = db.query(Complaint)
     if user_id is not None:
-        query = query.filter(Complaint.user_id == user_id, Complaint.is_anonymous.is_(False))
+        query = query.filter(Complaint.user_id == user_id)
     if category_id is not None:
         query = query.filter(Complaint.category_id == category_id)
     if assignee_id is not None:
@@ -88,19 +87,14 @@ def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), cu
 
     check_daily_limit(db, current_user)
 
-    user_id = None
-    if not payload.is_anonymous:
-        user_id = current_user.id
-
     if payload.category_id is not None:
         category = db.query(ComplaintCategory).filter(ComplaintCategory.id == payload.category_id).first()
         if not category:
             raise HTTPException(status_code=400, detail="Selected complaint category does not exist.")
 
     item = Complaint(
-        user_id=user_id,
+        user_id=current_user.id,
         category_id=payload.category_id,
-        is_anonymous=payload.is_anonymous,
         description=payload.description,
         status="PENDING",
         ref_id=payload.ref_id or make_ref_id(),

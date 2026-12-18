@@ -20,12 +20,11 @@ INSERT INTO complaint_categories (id, name, description) VALUES
   (2, 'IT & Network', 'Wi-Fi, projectors, lab systems, and campus portals'),
   (3, 'Academics & Administration', 'Timetables, lab hours, and general student services');
 
-INSERT INTO complaints (id, user_id, category_id, description, status, ref_id, is_anonymous, assigned_role, assignee_id) VALUES
-  (1, 4,    2, 'Projector in Lab 3 flickers continuously during morning lectures.', 'IN_REVIEW', 'SVP-1001A1', FALSE, 'STAFF', 2),
-  (2, NULL, 1, 'Washroom taps on the second floor are leaking and wasting water.',  'PENDING',   'SVP-1002B2', TRUE,  NULL,    NULL),
-  (3, 5,    2, 'Wi-Fi signal drops frequently in the main library reading hall.',  'IN_REVIEW', 'SVP-1003C3', FALSE, 'STAFF', 3),
-  (4, 6,    3, 'Requesting extension of lab hours before final project demos.',     'APPROVED',  'SVP-1004D4', FALSE, NULL,    NULL),
-  (5, 4,    1, 'Broken chair near row 4 in Room B-12.',                             'RESOLVED',  'SVP-1005E5', FALSE, 'STAFF', 2);
+INSERT INTO complaints (id, user_id, category_id, description, status, ref_id, assigned_role, assignee_id) VALUES
+  (1, 4,    2, 'Projector in Lab 3 flickers continuously during morning lectures.', 'IN_REVIEW', 'SVP-1001A1', 'STAFF', 2),
+  (3, 5,    2, 'Wi-Fi signal drops frequently in the main library reading hall.',  'IN_REVIEW', 'SVP-1003C3', 'STAFF', 3),
+  (4, 6,    3, 'Requesting extension of lab hours before final project demos.',     'APPROVED',  'SVP-1004D4', NULL,    NULL),
+  (5, 4,    1, 'Broken chair near row 4 in Room B-12.',                             'RESOLVED',  'SVP-1005E5', 'STAFF', 2);
 
 INSERT INTO complaint_resolve_history (id, student_id, complaint_id, resolver_id, resolution_status, resolution_note) VALUES
   (1, 4, 5, 2, 'RESOLVED', 'Replaced broken chair with a new unit from store.');

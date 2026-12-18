@@ -1,7 +1,7 @@
 # Student Complaint Management System
 
 A simple, student-level FastAPI + MySQL + plain HTML/CSS/JS complaint management system with three views:
-- **Student / Public (`frontend/index.html`)**: Submit complaints (authenticated student or anonymous), choose a category, and view a student's submitted complaints.
+- **Student / Public (`frontend/index.html`)**: Submit complaints (signed-in student), choose a category, and view a student's submitted complaints.
 - **Staff Dashboard (`frontend/staff.html`)**: View assigned complaints, and resolve or reject complaints.
 - **Admin Dashboard (`frontend/admin.html`)**: View all submitted complaints (with category filter), assign complaints to staff members, or directly approve/reject complaints.
 

@@ -143,7 +143,6 @@ async function handleComplaintSubmit(e) {
   try {
     const created = await api.post("/complaints/", {
       category_id: Number(document.getElementById("complaint-category").value) || null,
-      is_anonymous: document.getElementById("is-anonymous").checked,
       description: document.getElementById("description").value.trim()
     });
 

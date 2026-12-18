@@ -51,7 +51,7 @@ function renderComplaints() {
     <article class="complaint-card">
       <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
-      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Submitted by: ${escapeHtml(item.student_name || "Anonymous")} · Assigned to: ${escapeHtml(item.assignee_name || "Nobody")} · Created: ${escapeHtml(item.created_at || "")}</div>
+      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Submitted by: ${escapeHtml(item.student_name || "Unknown")} · Assigned to: ${escapeHtml(item.assignee_name || "Nobody")} · Created: ${escapeHtml(item.created_at || "")}</div>
       <div class="card-actions">
         <select id="assign-staff-${item.id}">${staffOptions(item.assignee_id)}</select>
         <button class="secondary" onclick="assignToStaff(${item.id})">Assign Staff</button>

@@ -48,7 +48,7 @@ function renderAssignedComplaints() {
     return `<article class="complaint-card">
       <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
-      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Submitted by: ${escapeHtml(item.student_name || "Anonymous")} · Created: ${escapeHtml(item.created_at || "")}</div>
+      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Submitted by: ${escapeHtml(item.student_name || "Unknown")} · Created: ${escapeHtml(item.created_at || "")}</div>
       ${renderHistory(item.id)}
       ${["RESOLVED", "REJECTED"].includes(item.status) ? "" : `
       ${item.status === "IN_REVIEW" ? "" : `<div class="card-actions"><button class="secondary" onclick="startReview(${item.id})">Start Review</button></div>`}

@@ -25,7 +25,6 @@ class CategoryOut(BaseModel):
 class ComplaintCreate(BaseModel):
     user_id: Optional[int] = None
     category_id: Optional[int] = None
-    is_anonymous: bool = False
     description: str = Field(min_length=5)
     ref_id: Optional[str] = None
 
@@ -44,7 +43,6 @@ class ComplaintOut(BaseModel):
     user_id: Optional[int] = None
     category_id: Optional[int] = None
     category_name: Optional[str] = None
-    is_anonymous: bool = False
     description: str
     status: str
     ref_id: str

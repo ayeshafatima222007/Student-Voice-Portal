@@ -68,7 +68,7 @@ function complaintCard(item) {
   return `<article class="complaint-card">
     <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
     <p>${escapeHtml(item.description)}</p>
-    <div class="meta">Student: ${escapeHtml(item.student_name || "Anonymous")} · Assigned role: ${escapeHtml(item.assigned_role || "Not assigned")} · Staff: ${escapeHtml(item.assignee_name || "Not assigned")}</div>
+    <div class="meta">Student: ${escapeHtml(item.student_name || "Unknown")} · Assigned role: ${escapeHtml(item.assigned_role || "Not assigned")} · Staff: ${escapeHtml(item.assignee_name || "Not assigned")}</div>
   </article>`;
 }
 
@@ -80,7 +80,7 @@ function renderManageComplaints() {
       <article class="complaint-card">
         <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
         <p>${escapeHtml(item.description)}</p>
-        <div class="meta">Submitted by ${escapeHtml(item.student_name || "Anonymous")} · Assigned to ${escapeHtml(item.assignee_name || "Nobody")} (${escapeHtml(item.assigned_role || "Unassigned")})</div>
+        <div class="meta">Submitted by ${escapeHtml(item.student_name || "Unknown")} · Assigned to ${escapeHtml(item.assignee_name || "Nobody")} (${escapeHtml(item.assigned_role || "Unassigned")})</div>
         ${isAdmin ? assignmentControls(item) : ""}
         ${isStaff ? resolutionControls(item) : ""}
       </article>
