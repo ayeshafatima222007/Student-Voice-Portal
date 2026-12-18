@@ -2,9 +2,9 @@
 const HOME_PAGES = {
   STUDENT: "index.html",
   ADMIN: "admin.html",
-  FOCAL: "staff.html",
-  GENERAL: "staff.html",
-  EXAM: "staff.html"
+  FOCAL: "my-complaints.html",
+  GENERAL: "my-complaints.html",
+  EXAM: "my-complaints.html"
 };
 
 // open the page for this person's role
