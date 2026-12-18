@@ -94,6 +94,20 @@ class StudentUpdate(BaseModel):
     reg_no: Optional[str] = Field(default=None, min_length=3)
 
 
+class SubAdminCreate(BaseModel):
+    name: str = Field(min_length=3)
+    email: str
+    password: str = Field(min_length=8, max_length=50)
+    role: str
+
+
+class SubAdminUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=3)
+    email: Optional[str] = None
+    role: Optional[str] = None
+
+
+
 class LoginRequest(BaseModel):
     email: str
     password: str

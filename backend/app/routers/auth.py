@@ -29,6 +29,16 @@ def get_current_user(token: str = Header(default=""), db: Session = Depends(get_
     return user
 
 
+# only let the listed roles in, for example Depends(require_role("ADMIN"))
+def require_role(*roles):
+    def check(current_user: User = Depends(get_current_user)):
+        if current_user.role not in roles:
+            raise HTTPException(status_code=403, detail="You are not allowed to do this.")
+        return current_user
+    return check
+
+
+
 #login with the provided password
 @router.post("/login", response_model=LoginOut)
 def login(payload: LoginRequest, db: Session = Depends(get_db)):
