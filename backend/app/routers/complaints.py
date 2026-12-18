@@ -11,6 +11,8 @@ from ..schemas import (
     ComplaintOut,
     ComplaintStatusUpdate,
 )
+from .auth import get_current_user
+from .complaint_limits import check_daily_limit
 
 router = APIRouter(prefix="/complaints", tags=["Complaints"])
 ALLOWED_DIRECT_STATUSES = {"PENDING", "APPROVED", "IN_REVIEW", "REJECTED"}
@@ -78,16 +80,17 @@ def list_complaints(
     return [complaint_to_dict(item, db) for item in items]
 
 
+# signed-in student submits a complaint (student comes from the token)
 @router.post("/", response_model=ComplaintOut, status_code=201)
-def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db)):
+def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    if current_user.role != "STUDENT":
+        raise HTTPException(status_code=403, detail="Only students can submit complaints.")
+
+    check_daily_limit(db, current_user)
+
     user_id = None
     if not payload.is_anonymous:
-        if not payload.user_id:
-            raise HTTPException(status_code=400, detail="Select a student or check anonymous.")
-        student = db.query(User).filter(User.id == payload.user_id).first()
-        if not student or student.role.upper() != "STUDENT":
-            raise HTTPException(status_code=400, detail="Please select a valid student.")
-        user_id = student.id
+        user_id = current_user.id
 
     if payload.category_id is not None:
         category = db.query(ComplaintCategory).filter(ComplaintCategory.id == payload.category_id).first()
