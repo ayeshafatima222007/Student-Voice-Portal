@@ -6,7 +6,7 @@ from ..schemas import ResolveComplaint, ResolveHistoryOut
 
 router = APIRouter(prefix="/resolutions", tags=["Complaint Resolution"])
 ALLOWED_RESOLUTIONS = {"RESOLVED", "REJECTED"}
-
+ 
 
 @router.post("/{complaint_id}", response_model=ResolveHistoryOut, status_code=201)
 def resolve_complaint(complaint_id: int, payload: ResolveComplaint, db: Session = Depends(get_db)):
@@ -17,6 +17,8 @@ def resolve_complaint(complaint_id: int, payload: ResolveComplaint, db: Session 
     complaint = db.query(Complaint).filter(Complaint.id == complaint_id).first()
     if not complaint:
         raise HTTPException(status_code=404, detail="Complaint not found.")
+    if complaint.status in ALLOWED_RESOLUTIONS:
+        raise HTTPException(status_code=400, detail="This complaint is already closed.")
 
     resolver = db.query(User).filter(User.id == payload.resolver_id).first()
     if not resolver or resolver.role.upper() == "STUDENT":

@@ -31,12 +31,56 @@
     <p id="global-message" class="message" role="status"></p>
 
     <section id="complaints-tab" class="tab-panel active">
+      <div class="inline-form filter-bar">
+        <input id="filter-search" placeholder="Search by ref ID or description">
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="PENDING">PENDING</option>
+          <option value="APPROVED">APPROVED</option>
+          <option value="IN_REVIEW">IN_REVIEW</option>
+          <option value="RESOLVED">RESOLVED</option>
+          <option value="REJECTED">REJECTED</option>
+        </select>
+      </div>
       <div id="assigned-complaints" class="complaint-list"></div>
     </section>
 
-    <section id="meetings-tab" class="tab-panel">
-      <div id="meetings-list" class="complaint-list"></div>
-    </section>
+   
+<section id="meetings-tab" class="tab-panel">
+
+  <div class="panel">
+    <h2>Schedule New Meeting</h2>
+
+    <form id="meeting-form" class="form">
+
+      <label>
+        Select Complaint
+        <select id="meeting-complaint" required></select>
+
+      </label>
+
+      <label>
+        Start Time
+        <input type="datetime-local" id="meeting-start" required>
+      </label>
+
+      <label>
+        End Time
+        <input type="datetime-local" id="meeting-end" required>
+      </label>
+
+      <button type="submit" class="primary">
+        Schedule Meeting
+      </button>
+
+    </form>
+  </div>
+
+  <h2>Scheduled Meetings</h2>
+  <div id="meetings-list" class="complaint-list"></div>
+
+</section>
+
   </main>
 
   <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>

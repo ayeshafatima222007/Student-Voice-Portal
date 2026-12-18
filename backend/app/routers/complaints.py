@@ -16,7 +16,7 @@ from .complaint_limits import check_daily_limit
 
 router = APIRouter(prefix="/complaints", tags=["Complaints"])
 ALLOWED_DIRECT_STATUSES = {"PENDING", "APPROVED", "IN_REVIEW", "REJECTED"}
-
+ 
 
 def make_ref_id():
     chars = string.ascii_uppercase + string.digits
@@ -140,6 +140,8 @@ def update_status(complaint_id: int, payload: ComplaintStatusUpdate, db: Session
     item = db.query(Complaint).filter(Complaint.id == complaint_id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Complaint not found.")
+    if item.status in {"RESOLVED", "REJECTED"}:
+        raise HTTPException(status_code=400, detail="This complaint is already closed.")
     item.status = status
     db.commit()
     db.refresh(item)
