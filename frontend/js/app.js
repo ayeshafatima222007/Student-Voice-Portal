@@ -1,7 +1,6 @@
 // This file controls the pages and connects the HTML forms to the API.
 let users = [];
 let complaints = [];
-let meetings = [];
 let history = [];
 
 function currentUser() {
@@ -27,8 +26,8 @@ function escapeHtml(value) {
 
 async function loadData() {
   try {
-    [users, complaints, meetings, history] = await Promise.all([
-      api.get("/users/"), api.get("/complaints/"), api.get("/meetings/"), api.get("/resolutions/")
+    [users, complaints, history] = await Promise.all([
+      api.get("/users/"), api.get("/complaints/"), api.get("/resolutions/")
     ]);
     fillUserDropdown();
     renderEverything();
@@ -43,11 +42,6 @@ function fillUserDropdown() {
     `<option value="${user.id}">${escapeHtml(user.name)} (${escapeHtml(user.role)})</option>`
   ).join("");
   current.addEventListener("change", renderMyComplaints);
-
-  const staffOptions = staffUsers().map(user =>
-    `<option value="${user.id}">${escapeHtml(user.name)} - ${escapeHtml(user.role)}</option>`
-  ).join("");
-  document.getElementById("meeting-assignee").innerHTML = staffOptions;
 }
 
 function setupTabs() {
@@ -117,13 +111,8 @@ function resolutionControls(item) {
   if (item.status === "RESOLVED" || item.status === "REJECTED") return "";
   const isAssignedStaff = item.assignee_id === currentUser()?.id;
   if (!isAssignedStaff && currentUser()?.role.toUpperCase() !== "ADMIN") return "";
-  const relatedMeetings = meetings.filter(meeting => meeting.complaint_id === item.id);
   return `<div class="inline-form">
     <input id="note-${item.id}" placeholder="Resolution note (required)">
-    <select id="resolve-meeting-${item.id}">
-      <option value="">Resolve without meeting</option>
-      ${relatedMeetings.map(meeting => `<option value="${meeting.id}">Meeting #${meeting.id} - ${meeting.starts_at}</option>`).join("")}
-    </select>
     <button class="primary" onclick="resolveComplaint(${item.id})">Resolve</button>
   </div>`;
 }
@@ -142,11 +131,9 @@ async function resolveComplaint(id) {
   try {
     const note = document.getElementById("note-" + id).value.trim();
     if (!note) { showMessage("Please enter a resolution note.", true); return; }
-    const meetingValue = document.getElementById("resolve-meeting-" + id).value;
     await api.post(`/resolutions/${id}`, {
       resolver_id: currentUser().id,
-      resolution_note: note,
-      meeting_id: meetingValue ? Number(meetingValue) : null
+      resolution_note: note
     });
     await loadData();
     showMessage("Complaint resolved and history saved.");
@@ -169,42 +156,12 @@ async function submitComplaint(event) {
   } catch (error) { showMessage(error.message, true); }
 }
 
-async function createMeeting(event) {
-  event.preventDefault();
-  try {
-    const starts = document.getElementById("starts-at").value;
-    const ends = document.getElementById("ends-at").value;
-    if (new Date(ends) <= new Date(starts)) {
-      showMessage("Meeting end time must be after start time.", true);
-      return;
-    }
-    await api.post("/meetings/", {
-      complaint_id: Number(document.getElementById("meeting-complaint").value),
-      assignee_id: Number(document.getElementById("meeting-assignee").value),
-      starts_at: new Date(starts).toISOString(),
-      ends_at: new Date(ends).toISOString()
-    });
-    event.target.reset();
-    await loadData();
-    showMessage("Meeting scheduled successfully.");
-  } catch (error) { showMessage(error.message, true); }
-}
-
-function renderMeetings() {
-  document.getElementById("meeting-complaint").innerHTML = complaints.map(item =>
-    `<option value="${item.id}">${escapeHtml(item.ref_id)} - ${escapeHtml(item.description.slice(0, 45))}</option>`
-  ).join("");
-  document.getElementById("meetings-list").innerHTML = meetings.length
-    ? meetings.map(meeting => `<div class="history-item"><strong>Meeting #${meeting.id}</strong><p>${escapeHtml(complaints.find(c => c.id === meeting.complaint_id)?.ref_id || "Complaint")} · ${escapeHtml(meeting.starts_at)} to ${escapeHtml(meeting.ends_at)} · ${escapeHtml(userName(meeting.assignee_id))}</p></div>`).join("")
-    : '<p class="empty">No meetings scheduled.</p>';
-}
-
 function renderHistory() {
   document.getElementById("history-list").innerHTML = history.length
     ? history.map(record => `<div class="history-item">
       <strong>Complaint #${record.complaint_id} resolved</strong>
       <p>${escapeHtml(record.resolution_note)}</p>
-      <div class="meta">Student: ${escapeHtml(userName(record.std_id))} · Resolved by: ${escapeHtml(userName(record.resolver_id))} · Meeting: ${record.meeting_id ?? "No meeting"} </div>
+      <div class="meta">Student: ${escapeHtml(userName(record.std_id))} · Resolved by: ${escapeHtml(userName(record.resolver_id))}</div>
     </div>`).join("")
     : '<p class="empty">No resolved complaints yet.</p>';
 }
@@ -212,13 +169,11 @@ function renderHistory() {
 function renderEverything() {
   renderMyComplaints();
   renderManageComplaints();
-  renderMeetings();
   renderHistory();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   setupTabs();
   document.getElementById("complaint-form").addEventListener("submit", submitComplaint);
-  document.getElementById("meeting-form").addEventListener("submit", createMeeting);
   loadData();
 });

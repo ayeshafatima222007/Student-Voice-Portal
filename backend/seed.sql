@@ -2,7 +2,6 @@ USE complaint_db;
 
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE complaint_resolve_history;
-TRUNCATE TABLE meetings;
 TRUNCATE TABLE complaints;
 TRUNCATE TABLE complaint_categories;
 TRUNCATE TABLE users;
@@ -28,10 +27,5 @@ INSERT INTO complaints (id, user_id, category_id, description, status, ref_id, i
   (4, 6,    3, 'Requesting extension of lab hours before final project demos.',     'APPROVED',  'SVP-1004D4', FALSE, NULL,    NULL),
   (5, 4,    1, 'Broken chair near row 4 in Room B-12.',                             'RESOLVED',  'SVP-1005E5', FALSE, 'STAFF', 2);
 
-INSERT INTO meetings (id, complaint_id, starts_at, ends_at, assignee_id, notes) VALUES
-  (1, 1, '2026-12-06 11:30:00', '2026-12-06 12:00:00', 2, 'Check HDMI cable and lamp hours with IT technician.'),
-  (2, 1, '2026-12-05 09:30:00', '2026-12-05 10:00:00', 2, 'Initial inspection scheduled before 10 AM class.'),
-  (3, 3, '2026-12-05 14:00:00', '2026-12-05 14:30:00', 3, 'Meet network admin in library east wing.');
-
-INSERT INTO complaint_resolve_history (id, student_id, complaint_id, resolver_id, meeting_id, resolution_status, resolution_note) VALUES
-  (1, 4, 5, 2, NULL, 'RESOLVED', 'Replaced broken chair with a new unit from store.');
+INSERT INTO complaint_resolve_history (id, student_id, complaint_id, resolver_id, resolution_status, resolution_note) VALUES
+  (1, 4, 5, 2, 'RESOLVED', 'Replaced broken chair with a new unit from store.');

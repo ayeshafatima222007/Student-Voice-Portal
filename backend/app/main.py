@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import users, complaints, meetings, resolutions,students,auth,student_acc,complaint_limits,student_dashboard
+from .routers import users, complaints, resolutions,students,auth,student_acc,complaint_limits,student_dashboard
 
 
 app = FastAPI(
@@ -19,7 +19,6 @@ app.add_middleware(
 
 app.include_router(users.router, prefix="/api")
 app.include_router(complaints.router, prefix="/api")
-app.include_router(meetings.router, prefix="/api")
 app.include_router(resolutions.router, prefix="/api")
 app.include_router(students.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")

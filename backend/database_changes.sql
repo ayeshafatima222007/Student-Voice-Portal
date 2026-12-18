@@ -22,11 +22,6 @@ ALTER TABLE complaints
   ADD CONSTRAINT fk_complaints_category FOREIGN KEY (category_id) REFERENCES complaint_categories(id),
   ADD CONSTRAINT fk_complaints_assignee FOREIGN KEY (assignee_id) REFERENCES users(id);
 
-ALTER TABLE meetings
-  ADD COLUMN notes TEXT NULL,
-  ADD COLUMN created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
-
 ALTER TABLE complaint_resolve_history
   ADD COLUMN resolution_status VARCHAR(30) NOT NULL DEFAULT 'RESOLVED',
   ADD COLUMN resolution_note TEXT NOT NULL,

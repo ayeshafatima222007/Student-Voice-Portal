@@ -56,35 +56,10 @@ class ComplaintOut(BaseModel):
     updated_at: Optional[datetime] = None
 
 
-class MeetingCreate(BaseModel):
-    complaint_id: int
-    starts_at: datetime
-    ends_at: datetime
-    assignee_id: int
-    notes: Optional[str] = None
-
-
-class MeetingNotesUpdate(BaseModel):
-    notes: str = Field(min_length=1)
-
-
-class MeetingOut(BaseModel):
-    id: int
-    complaint_id: int
-    starts_at: datetime
-    ends_at: datetime
-    assignee_id: int
-    notes: Optional[str] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    model_config = ConfigDict(from_attributes=True)
-
-
 class ResolveComplaint(BaseModel):
     resolver_id: int
     resolution_status: str = "RESOLVED"
     resolution_note: str = Field(min_length=3)
-    meeting_id: Optional[int] = None
 
 
 class ResolveHistoryOut(BaseModel):
@@ -92,7 +67,6 @@ class ResolveHistoryOut(BaseModel):
     student_id: Optional[int] = None
     complaint_id: int
     resolver_id: int
-    meeting_id: Optional[int] = None
     resolution_status: str
     resolution_note: str
     created_at: Optional[datetime] = None

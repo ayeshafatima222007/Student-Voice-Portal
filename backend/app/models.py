@@ -49,20 +49,6 @@ class Complaint(TimestampMixin, Base):
     assignee = relationship("User", foreign_keys=[assignee_id])
 
 
-class Meeting(TimestampMixin, Base):
-    __tablename__ = "meetings"
-
-    id = Column(Integer, primary_key=True, index=True)
-    complaint_id = Column(Integer, ForeignKey("complaints.id"), nullable=False)
-    starts_at = Column(DateTime, nullable=False)
-    ends_at = Column(DateTime, nullable=False)
-    assignee_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    notes = Column(Text, nullable=True)
-
-    complaint = relationship("Complaint")
-    assignee = relationship("User")
-
-
 class ComplaintResolveHistory(TimestampMixin, Base):
     __tablename__ = "complaint_resolve_history"
 
@@ -70,11 +56,9 @@ class ComplaintResolveHistory(TimestampMixin, Base):
     student_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     complaint_id = Column(Integer, ForeignKey("complaints.id"), nullable=False)
     resolver_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    meeting_id = Column(Integer, ForeignKey("meetings.id"), nullable=True)
     resolution_status = Column(String(30), nullable=False, default="RESOLVED")
     resolution_note = Column(Text, nullable=False)
 
     complaint = relationship("Complaint")
     student = relationship("User", foreign_keys=[student_id])
     resolver = relationship("User", foreign_keys=[resolver_id])
-    meeting = relationship("Meeting")

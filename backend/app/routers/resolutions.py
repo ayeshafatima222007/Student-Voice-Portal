@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from ..database import get_db
-from ..models import Complaint, ComplaintResolveHistory, Meeting, User
+from ..models import Complaint, ComplaintResolveHistory, User
 from ..schemas import ResolveComplaint, ResolveHistoryOut
 
 router = APIRouter(prefix="/resolutions", tags=["Complaint Resolution"])
@@ -24,19 +24,10 @@ def resolve_complaint(complaint_id: int, payload: ResolveComplaint, db: Session 
     if not resolver or resolver.role.upper() == "STUDENT":
         raise HTTPException(status_code=400, detail="Resolver must be a staff member.")
 
-    if payload.meeting_id is not None:
-        meeting = db.query(Meeting).filter(
-            Meeting.id == payload.meeting_id,
-            Meeting.complaint_id == complaint_id
-        ).first()
-        if not meeting:
-            raise HTTPException(status_code=400, detail="Meeting does not belong to this complaint.")
-
     history = ComplaintResolveHistory(
         student_id=complaint.user_id,
         complaint_id=complaint.id,
         resolver_id=payload.resolver_id,
-        meeting_id=payload.meeting_id,
         resolution_status=status,
         resolution_note=payload.resolution_note,
     )

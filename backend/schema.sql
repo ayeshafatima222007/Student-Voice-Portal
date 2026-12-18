@@ -35,31 +35,16 @@ CREATE TABLE IF NOT EXISTS complaints (
   CONSTRAINT fk_complaints_assignee FOREIGN KEY (assignee_id) REFERENCES users(id)
 );
 
-CREATE TABLE IF NOT EXISTS meetings (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  complaint_id INT UNSIGNED NOT NULL,
-  starts_at DATETIME NOT NULL,
-  ends_at DATETIME NOT NULL,
-  assignee_id INT UNSIGNED NOT NULL,
-  notes TEXT NULL,
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  CONSTRAINT fk_meetings_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(id),
-  CONSTRAINT fk_meetings_assignee FOREIGN KEY (assignee_id) REFERENCES users(id)
-);
-
 CREATE TABLE IF NOT EXISTS complaint_resolve_history (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   student_id INT UNSIGNED NULL,
   complaint_id INT UNSIGNED NOT NULL,
   resolver_id INT UNSIGNED NOT NULL,
-  meeting_id INT UNSIGNED NULL,
   resolution_status VARCHAR(30) NOT NULL DEFAULT 'RESOLVED',
   resolution_note TEXT NOT NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_resolve_student FOREIGN KEY (student_id) REFERENCES users(id),
   CONSTRAINT fk_resolve_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(id),
-  CONSTRAINT fk_resolve_resolver FOREIGN KEY (resolver_id) REFERENCES users(id),
-  CONSTRAINT fk_resolve_meeting FOREIGN KEY (meeting_id) REFERENCES meetings(id)
+  CONSTRAINT fk_resolve_resolver FOREIGN KEY (resolver_id) REFERENCES users(id)
 );

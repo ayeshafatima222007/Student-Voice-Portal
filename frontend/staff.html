@@ -22,10 +22,6 @@
   <main class="container">
     <div class="panel row-between">
       <label>Staff member: <select id="staff-select"></select></label>
-      <div class="tabs-inline">
-        <button class="tab active" data-tab="complaints">Assigned Complaints</button>
-        <button class="tab" data-tab="meetings">Meetings</button>
-      </div>
     </div>
 
     <p id="global-message" class="message" role="status"></p>
@@ -45,41 +41,6 @@
       <div id="assigned-complaints" class="complaint-list"></div>
     </section>
 
-   
-<section id="meetings-tab" class="tab-panel">
-
-  <div class="panel">
-    <h2>Schedule New Meeting</h2>
-
-    <form id="meeting-form" class="form">
-
-      <label>
-        Select Complaint
-        <select id="meeting-complaint" required></select>
-
-      </label>
-
-      <label>
-        Start Time
-        <input type="datetime-local" id="meeting-start" required>
-      </label>
-
-      <label>
-        End Time
-        <input type="datetime-local" id="meeting-end" required>
-      </label>
-
-      <button type="submit" class="primary">
-        Schedule Meeting
-      </button>
-
-    </form>
-  </div>
-
-  <h2>Scheduled Meetings</h2>
-  <div id="meetings-list" class="complaint-list"></div>
-
-</section>
 
   </main>
 
