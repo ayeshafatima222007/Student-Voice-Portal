@@ -1,9 +1,11 @@
 # Student Complaint Management System
 
-A simple, student-level FastAPI + MySQL + plain HTML/CSS/JS complaint management system with three views:
-- **Student / Public (`frontend/index.html`)**: Submit complaints (signed-in student), choose a category, and view a student's submitted complaints.
-- **Staff Dashboard (`frontend/staff.html`)**: View assigned complaints, and resolve or reject complaints.
-- **Admin Dashboard (`frontend/admin.html`)**: View all submitted complaints (with category filter), assign complaints to staff members, or directly approve/reject complaints.
+A simple, student-level FastAPI + MySQL + plain HTML/CSS/JS complaint management system. There are three kinds of people: students, sub admins and one super admin.
+
+- **Sign in (`frontend/login.html`)**: One sign-in page for everyone. After signing in, each person is sent to the page for their role.
+- **Student (`frontend/index.html`)**: Submit complaints, choose a category, and view your own complaints.
+- **Sub admin (`frontend/my-complaints.html`)**: Focal person, General admin and Exam admin see the complaints of their own category.
+- **Super admin (`frontend/admin.html`)**: Also handles Discipline complaints. Creates student and sub admin accounts (`frontend/accounts.html`, `frontend/subadmins.html`).
 
 ## Setup
 
@@ -22,4 +24,4 @@ A simple, student-level FastAPI + MySQL + plain HTML/CSS/JS complaint management
    cd backend
    uvicorn app.main:app --reload
    ```
-6. Open `frontend/index.html`, `frontend/staff.html`, or `frontend/admin.html` in your browser (or serve `frontend/` via `python -m http.server 5500`).
+6. Open `frontend/login.html` in your browser (or serve `frontend/` via `python -m http.server 5500`).
