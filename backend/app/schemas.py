@@ -23,10 +23,8 @@ class CategoryOut(BaseModel):
 
 
 class ComplaintCreate(BaseModel):
-    user_id: Optional[int] = None
     category_id: Optional[int] = None
     description: str = Field(min_length=5)
-    ref_id: Optional[str] = None
 
 
 class ComplaintAssign(BaseModel):

@@ -97,7 +97,7 @@ def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), cu
         category_id=payload.category_id,
         description=payload.description,
         status="PENDING",
-        ref_id=payload.ref_id or make_ref_id(),
+        ref_id=make_ref_id(),
     )
     db.add(item)
     db.commit()
