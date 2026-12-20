@@ -134,3 +134,8 @@ class StudentSummaryOut(BaseModel):
     limit: int
     used: int
     remaining: int
+
+
+
+class ResetPasswordRequest(BaseModel):
+    new_password: str = Field(min_length=8, max_length=50)

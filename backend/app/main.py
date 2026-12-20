@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import users, complaints, resolutions,auth,student_acc,subadmin_acc,complaint_limits,student_dashboard
+from .routers import users, complaints, resolutions,auth,student_acc,subadmin_acc,complaint_limits,student_dashboard,password_reset
 
 app = FastAPI(
     title="Student Complaint Management API",
@@ -24,6 +24,7 @@ app.include_router(student_acc.router, prefix="/api")
 app.include_router(subadmin_acc.router, prefix="/api")
 app.include_router(complaint_limits.router, prefix="/api")
 app.include_router(student_dashboard.router, prefix="/api")
+app.include_router(password_reset.router, prefix="/api")
 
 
 @app.get("/")
