@@ -80,7 +80,12 @@ async function loadStudentData() {
     ]);
     complaints = myComplaints;
     resolutions = allResolutions;
-    document.getElementById("limit-line").textContent = `Complaints left today: ${summary.remaining} of ${summary.limit}`;
+    // show how many open complaints the student has (Pending or In Review)
+    let limitText = `Open complaints: ${summary.used} of ${summary.limit}.`;
+    if (summary.remaining === 0) {
+      limitText += " You can submit a new complaint when one of them is resolved or rejected.";
+    }
+    document.getElementById("limit-line").textContent = limitText;
     renderMyComplaints();
   } catch (err) {
     showMessage(err.message, true);
