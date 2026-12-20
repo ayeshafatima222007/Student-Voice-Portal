@@ -86,6 +86,10 @@ async function loadStudentData() {
       limitText += " You can submit a new complaint when one of them is resolved or rejected.";
     }
     document.getElementById("limit-line").textContent = limitText;
+    // show how many complaints are in each status (0 when there are none)
+    const counts = summary.by_status;
+    document.getElementById("status-counts").textContent =
+      `Pending ${counts.PENDING || 0} · In Review ${counts.IN_REVIEW || 0} · Resolved ${counts.RESOLVED || 0} · Rejected ${counts.REJECTED || 0}`;
     renderMyComplaints();
   } catch (err) {
     showMessage(err.message, true);
@@ -122,6 +126,7 @@ async function handleLogout() {
   resolutions = [];
   document.getElementById("my-complaints").innerHTML = "";
   document.getElementById("limit-line").textContent = "";
+  document.getElementById("status-counts").textContent = "";
   document.getElementById("complaint-form").reset();
 
   showSignedOut();
