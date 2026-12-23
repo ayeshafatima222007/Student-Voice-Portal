@@ -13,6 +13,18 @@ function escapeHtml(value) {
   })[ch]);
 }
 
+// a closed complaint cannot be changed any more
+function isClosed(status) {
+  return status === "RESOLVED" || status === "REJECTED";
+}
+
+function formatDate(value) {
+  if (!value) {
+    return "";
+  }
+  return new Date(value).toLocaleString();
+}
+
 function renderCategoryFilter() {
   const select = document.getElementById("filter-category");
   const current = select.value;
@@ -39,11 +51,10 @@ function renderComplaints() {
     <article class="complaint-card">
       <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
-      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Submitted by: ${escapeHtml(item.student_name || "Unknown")} · Created: ${escapeHtml(item.created_at || "")}</div>
-      <div class="card-actions">
-        <button class="primary" onclick="directDecision(${item.id}, 'APPROVED')">Approve</button>
+      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Submitted by: ${escapeHtml(item.student_name || "Unknown")} · Created: ${escapeHtml(formatDate(item.created_at))}</div>
+      ${isClosed(item.status) ? "" : `<div class="card-actions">
         <button class="danger" onclick="directDecision(${item.id}, 'REJECTED')">Reject</button>
-      </div>
+      </div>`}
     </article>
   `).join("");
 }
@@ -55,6 +66,27 @@ async function directDecision(complaintId, status) {
     showMessage(`Complaint marked as ${status}.`);
   } catch (err) {
     showMessage(err.message, true);
+  }
+}
+
+async function checkAdmin() {
+  // no token means nobody is signed in
+  if (!localStorage.getItem("token")) {
+    window.location.href = "login.html";
+    return false;
+  }
+  try {
+    const user = await api.get("/auth/me");
+    if (user.role !== "ADMIN") {
+      window.location.href = "login.html";
+      return false;
+    }
+    return true;
+  } catch (err) {
+    // the token is old or wrong
+    localStorage.removeItem("token");
+    window.location.href = "login.html";
+    return false;
   }
 }
 
@@ -71,7 +103,10 @@ async function loadAdminData() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!(await checkAdmin())) {
+    return;
+  }
   document.getElementById("filter-category").addEventListener("change", renderComplaints);
   loadAdminData();
 });
