@@ -4,7 +4,7 @@ from ..database import get_db
 from ..models import Complaint, User
 from ..schemas import ComplaintOut, StudentSummaryOut
 from .auth import get_current_user
-from .complaint_limits import MAX_COMPLAINTS_PER_DAY, count_today
+from .complaint_limits import MAX_OPEN_COMPLAINTS, count_open
 from .complaints import complaint_to_dict
 
 router = APIRouter(prefix="/my", tags=["Student Dashboard"])
@@ -31,12 +31,12 @@ def my_summary(db: Session = Depends(get_db), current_user: User = Depends(get_c
     for item in items:
         by_status[item.status] = by_status.get(item.status, 0) + 1
 
-    used = count_today(db, current_user.id)
-    remaining = max(MAX_COMPLAINTS_PER_DAY - used, 0)
+    used = count_open(db, current_user.id)
+    remaining = max(MAX_OPEN_COMPLAINTS - used, 0)
     return {
         "total": len(items),
         "by_status": by_status,
-        "limit": MAX_COMPLAINTS_PER_DAY,
+        "limit": MAX_OPEN_COMPLAINTS,
         "used": used,
         "remaining": remaining,
     }
