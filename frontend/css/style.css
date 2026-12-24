@@ -43,3 +43,5 @@ body{margin:0;background:#f4f6fa;color:#243247;font-family:Arial,sans-serif}
 footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
 @media(max-width:650px){.header{align-items:flex-start;flex-direction:column}.container{padding:0 14px}}
 .filter-bar{margin:0 0 16px}
+/* a very long word must wrap inside the card, not stretch the page */
+.complaint-card h3,.complaint-card p,.complaint-card .meta{overflow-wrap:anywhere}
