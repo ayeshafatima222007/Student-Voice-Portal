@@ -25,10 +25,19 @@ def create_student(payload: StudentCreate, db: Session = Depends(get_db), curren
     if existing:
         raise HTTPException(status_code=400, detail="This email is already used.")
 
+    name = payload.name.strip()
+    reg_no = payload.reg_no.strip()
+    if len(name) < 3 or len(reg_no) < 3:
+        raise HTTPException(status_code=400, detail="Name and registration number need at least 3 characters.")
+
+    same_reg_no = db.query(User).filter(User.reg_no == reg_no).first()
+    if same_reg_no:
+        raise HTTPException(status_code=400, detail="This registration number is already used.")
+
     student = User(
         role="STUDENT",
-        name=payload.name,
-        reg_no=payload.reg_no,
+        name=name,
+        reg_no=reg_no,
         email=email,
         password_hash=hash_password(payload.password),
         must_change_password=True,
@@ -60,9 +69,18 @@ def update_student(student_id: int, payload: StudentUpdate, db: Session = Depend
         raise HTTPException(status_code=400, detail="Send a name or a reg_no to change.")
 
     if payload.name is not None:
-        student.name = payload.name
+        name = payload.name.strip()
+        if len(name) < 3:
+            raise HTTPException(status_code=400, detail="Name needs at least 3 characters.")
+        student.name = name
     if payload.reg_no is not None:
-        student.reg_no = payload.reg_no
+        reg_no = payload.reg_no.strip()
+        if len(reg_no) < 3:
+            raise HTTPException(status_code=400, detail="Registration number needs at least 3 characters.")
+        same_reg_no = db.query(User).filter(User.reg_no == reg_no, User.id != student.id).first()
+        if same_reg_no:
+            raise HTTPException(status_code=400, detail="This registration number is already used.")
+        student.reg_no = reg_no
 
     db.commit()
     db.refresh(student)
