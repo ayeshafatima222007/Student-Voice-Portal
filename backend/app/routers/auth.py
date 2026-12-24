@@ -1,4 +1,5 @@
 import secrets
+import time
 import bcrypt
 from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
@@ -7,6 +8,31 @@ from ..models import User
 from ..schemas import StudentAccountOut, LoginRequest, ChangePasswordRequest, LoginOut
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+# wrong password limit: 5 wrong tries block that email for 10 minutes
+# (kept in memory, so a backend restart clears it)
+MAX_WRONG_TRIES = 5
+BLOCK_SECONDS = 10 * 60
+wrong_tries = {}   # email -> [number of wrong tries, time of the first one]
+
+
+def check_not_blocked(email):
+    entry = wrong_tries.get(email)
+    if not entry:
+        return
+    tries, first_time = entry
+    if time.time() - first_time > BLOCK_SECONDS:
+        del wrong_tries[email]
+    elif tries >= MAX_WRONG_TRIES:
+        raise HTTPException(status_code=429, detail="Too many wrong tries. Try again in 10 minutes.")
+
+
+def add_wrong_try(email):
+    entry = wrong_tries.get(email)
+    if entry:
+        entry[0] += 1
+    else:
+        wrong_tries[email] = [1, time.time()]
 
 
 def hash_password(password):
@@ -50,14 +76,18 @@ def require_role(*roles):
 @router.post("/login", response_model=LoginOut)
 def login(payload: LoginRequest, db: Session = Depends(get_db)):
     email = payload.email.strip().lower()
+    check_not_blocked(email)
     user = db.query(User).filter(User.email == email).first()
 
     if not user or not user.password_hash:
+        add_wrong_try(email)
         raise HTTPException(status_code=401, detail="Wrong email or password.")
 
     if not check_password(payload.password, user.password_hash):
+        add_wrong_try(email)
         raise HTTPException(status_code=401, detail="Wrong email or password.")
 
+    wrong_tries.pop(email, None)
     user.auth_token = secrets.token_hex(32)
     db.commit()
     db.refresh(user)
@@ -67,13 +97,18 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
 @router.post("/change-password", response_model=LoginOut)
 def change_password(payload: ChangePasswordRequest, db: Session = Depends(get_db)):
     email = payload.email.strip().lower()
+    check_not_blocked(email)
     user = db.query(User).filter(User.email == email).first()
 
     if not user or not user.password_hash:
+        add_wrong_try(email)
         raise HTTPException(status_code=401, detail="Wrong email or password.")
 
     if not check_password(payload.old_password, user.password_hash):
+        add_wrong_try(email)
         raise HTTPException(status_code=401, detail="Wrong email or password.")
+
+    wrong_tries.pop(email, None)
 
     if payload.new_password == payload.old_password:
         raise HTTPException(status_code=400, detail="New password must be different.")
