@@ -81,6 +81,8 @@ async function handlePasswordChange(e) {
       old_password: document.getElementById("old-password").value,
       new_password: document.getElementById("new-password").value
     });
+    // the old token stopped working, so save the new one
+    localStorage.setItem("token", user.auth_token);
     e.target.reset();
     showSignedIn(user);
     showMessage("Password changed.");

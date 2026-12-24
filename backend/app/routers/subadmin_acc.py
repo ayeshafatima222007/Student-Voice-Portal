@@ -80,6 +80,8 @@ def update_subadmin(subadmin_id: int, payload: SubAdminUpdate, db: Session = Dep
         if used:
             raise HTTPException(status_code=400, detail="This email is already used.")
         subadmin.email = email
+        # the old email's sessions stop working
+        subadmin.auth_token = None
 
     if payload.role is not None:
         subadmin.role = clean_role(payload.role)

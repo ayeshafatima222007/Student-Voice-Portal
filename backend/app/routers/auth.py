@@ -57,7 +57,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
     return user
 
 #allow student to change their password
-@router.post("/change-password", response_model=StudentAccountOut)
+@router.post("/change-password", response_model=LoginOut)
 def change_password(payload: ChangePasswordRequest, db: Session = Depends(get_db)):
     email = payload.email.strip().lower()
     user = db.query(User).filter(User.email == email).first()
@@ -73,6 +73,8 @@ def change_password(payload: ChangePasswordRequest, db: Session = Depends(get_db
 
     user.password_hash = hash_password(payload.new_password)
     user.must_change_password = False
+    # a new token signs out every old session of this person
+    user.auth_token = secrets.token_hex(32)
     db.commit()
     db.refresh(user)
     return user
