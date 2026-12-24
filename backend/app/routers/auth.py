@@ -19,13 +19,20 @@ def check_password(password, password_hash):
     return bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("utf-8"))
 
 
-# find who is calling, using the token
-def get_current_user(token: str = Header(default=""), db: Session = Depends(get_db)):
+# find who is calling, using the token (used by /me and /logout, which work even with a temporary password)
+def find_signed_in_user(token: str = Header(default=""), db: Session = Depends(get_db)):
     user = None
     if token:
         user = db.query(User).filter(User.auth_token == token).first()
     if not user:
         raise HTTPException(status_code=401, detail="Please sign in first.")
+    return user
+
+
+# same as above, but a person with a temporary password must change it first
+def get_current_user(user: User = Depends(find_signed_in_user)):
+    if user.must_change_password:
+        raise HTTPException(status_code=403, detail="Change your temporary password first.")
     return user
 
 
@@ -81,12 +88,12 @@ def change_password(payload: ChangePasswordRequest, db: Session = Depends(get_db
 
 # sign out
 @router.post("/logout")
-def logout(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+def logout(db: Session = Depends(get_db), current_user: User = Depends(find_signed_in_user)):
     current_user.auth_token = None
     db.commit()
     return {"message": "Signed out."}
 
 # the signed-in person sees their own profile
 @router.get("/me", response_model=StudentAccountOut)
-def my_profile(current_user: User = Depends(get_current_user)):
+def my_profile(current_user: User = Depends(find_signed_in_user)):
     return current_user
