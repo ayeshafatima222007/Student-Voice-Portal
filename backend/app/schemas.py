@@ -73,9 +73,9 @@ class ResolveHistoryOut(BaseModel):
 
 
 class StudentCreate(BaseModel):
-    name: str = Field(min_length=3)
-    reg_no: str = Field(min_length=3)
-    email: str
+    name: str = Field(min_length=3, max_length=150)
+    reg_no: str = Field(min_length=3, max_length=50)
+    email: str = Field(max_length=150)
     password: str = Field(min_length=8, max_length=50)
 
 
@@ -90,20 +90,20 @@ class StudentAccountOut(BaseModel):
 
 
 class StudentUpdate(BaseModel):
-    name: Optional[str] = Field(default=None, min_length=3)
-    reg_no: Optional[str] = Field(default=None, min_length=3)
+    name: Optional[str] = Field(default=None, min_length=3, max_length=150)
+    reg_no: Optional[str] = Field(default=None, min_length=3, max_length=50)
 
 
 class SubAdminCreate(BaseModel):
-    name: str = Field(min_length=3)
-    email: str
+    name: str = Field(min_length=3, max_length=150)
+    email: str = Field(max_length=150)
     password: str = Field(min_length=8, max_length=50)
     role: str
 
 
 class SubAdminUpdate(BaseModel):
-    name: Optional[str] = Field(default=None, min_length=3)
-    email: Optional[str] = None
+    name: Optional[str] = Field(default=None, min_length=3, max_length=150)
+    email: Optional[str] = Field(default=None, max_length=150)
     role: Optional[str] = None
 
 

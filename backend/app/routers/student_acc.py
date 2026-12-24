@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import User
@@ -43,7 +44,12 @@ def create_student(payload: StudentCreate, db: Session = Depends(get_db), curren
         must_change_password=True,
     )
     db.add(student)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        # two requests with the same email at the same moment
+        db.rollback()
+        raise HTTPException(status_code=400, detail="This email is already used.")
     db.refresh(student)
     return student
 
