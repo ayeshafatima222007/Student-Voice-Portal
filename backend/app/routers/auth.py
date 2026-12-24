@@ -45,6 +45,10 @@ def check_password(password, password_hash):
     return bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("utf-8"))
 
 
+# used when the email has no account, so the answer takes the same time as a wrong password
+FAKE_HASH = hash_password("not-a-real-password")
+
+
 # find who is calling, using the token (used by /me and /logout, which work even with a temporary password)
 def find_signed_in_user(token: str = Header(default=""), db: Session = Depends(get_db)):
     user = None
@@ -80,6 +84,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == email).first()
 
     if not user or not user.password_hash:
+        check_password(payload.password, FAKE_HASH)
         add_wrong_try(email)
         raise HTTPException(status_code=401, detail="Wrong email or password.")
 
@@ -101,6 +106,7 @@ def change_password(payload: ChangePasswordRequest, db: Session = Depends(get_db
     user = db.query(User).filter(User.email == email).first()
 
     if not user or not user.password_hash:
+        check_password(payload.old_password, FAKE_HASH)
         add_wrong_try(email)
         raise HTTPException(status_code=401, detail="Wrong email or password.")
 
