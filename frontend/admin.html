@@ -21,16 +21,23 @@
   <main class="container">
     <p id="global-message" class="message" role="status"></p>
     <section class="panel">
-      <div class="row-between">
-        <h2>All Submitted Complaints</h2>
-        <select id="filter-category"></select>
+      <h2>Discipline complaints</h2>
+      <div class="inline-form">
+        <input id="search-box" type="search" placeholder="Search by reference ID, student or text">
+        <select id="status-filter">
+          <option value="">All statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="IN_REVIEW">In Review</option>
+          <option value="RESOLVED">Resolved</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
       </div>
-      <div id="admin-complaints" class="complaint-list"></div>
     </section>
+    <div id="complaints-list" class="complaint-list"></div>
   </main>
 
   <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
   <script src="js/api.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/my-complaints.js"></script>
 </body>
 </html>

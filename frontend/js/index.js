@@ -1,26 +1,25 @@
 let categories = [];
 let complaints = [];
-let resolutions = [];
-
+ 
 // show a message at the top of the page
 function showMessage(msg, isError = false) {
   const el = document.getElementById("global-message");
   el.textContent = msg;
   el.className = isError ? "message error" : "message";
 }
-
+ 
 // make text safe to put inside HTML
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[ch]);
 }
-
+ 
 // nobody is signed in, so go to the sign-in page
 function showSignedOut() {
   window.location.href = "login.html";
 }
-
+ 
 // show the student's name, the form and their complaints
 async function showSignedIn(user) {
   // only students use this page, everyone else goes to the account page
@@ -32,34 +31,33 @@ async function showSignedIn(user) {
   document.getElementById("signed-in-view").hidden = false;
   await loadStudentData();
 }
-
+ 
 // fill the category dropdown
 function renderCategories() {
   document.getElementById("complaint-category").innerHTML = categories
     .map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
     .join("");
 }
-
+ 
 // show the signed-in student's complaints as cards
 function renderMyComplaints() {
   const box = document.getElementById("my-complaints");
-
+ 
   if (!complaints.length) {
     box.innerHTML = '<p class="empty">No complaints submitted yet.</p>';
     return;
   }
-
+ 
   box.innerHTML = complaints.map(item => {
-    const latestRes = resolutions.find(r => r.complaint_id === item.id);
     return `<article class="complaint-card">
       <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
-      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Assigned to: ${escapeHtml(item.assignee_name || "Not assigned")} · Created: ${escapeHtml(item.created_at || "")}</div>
-      ${latestRes ? `<div class="meta">Resolution (${escapeHtml(latestRes.resolution_status)}): ${escapeHtml(latestRes.resolution_note)}</div>` : ""}
+      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Taken by: ${escapeHtml(item.assignee_name || "Nobody yet")} · Created: ${escapeHtml(item.created_at || "")}</div>
+      ${item.resolution_note ? `<div class="meta">Resolution note: ${escapeHtml(item.resolution_note)}</div>` : ""}
     </article>`;
   }).join("");
 }
-
+ 
 // load the categories (no sign-in needed)
 async function loadCategories() {
   try {
@@ -69,17 +67,15 @@ async function loadCategories() {
     showMessage(err.message, true);
   }
 }
-
+ 
 // load the student's complaints, daily limit and resolution notes
 async function loadStudentData() {
   try {
-    const [myComplaints, summary, allResolutions] = await Promise.all([
+    const [myComplaints, summary] = await Promise.all([
       api.get("/my/complaints"),
-      api.get("/my/summary"),
-      api.get("/resolutions/")
+      api.get("/my/summary")
     ]);
     complaints = myComplaints;
-    resolutions = allResolutions;
     // show how many open complaints the student has (Pending or In Review)
     let limitText = `Open complaints: ${summary.used} of ${summary.limit}.`;
     if (summary.remaining === 0) {
@@ -95,14 +91,14 @@ async function loadStudentData() {
     showMessage(err.message, true);
   }
 }
-
+ 
 // if a token is saved, check that it still works
 async function checkSavedToken() {
   if (!localStorage.getItem("token")) {
     showSignedOut();
     return;
   }
-
+ 
   try {
     const user = await api.get("/auth/me");
     await showSignedIn(user);
@@ -111,7 +107,7 @@ async function checkSavedToken() {
     showSignedOut();
   }
 }
-
+ 
 // sign out, and forget the token even if the API call fails
 async function handleLogout() {
   try {
@@ -120,19 +116,18 @@ async function handleLogout() {
     // nothing to do, the token is removed below anyway
   }
   localStorage.removeItem("token");
-
+ 
   // clear this student's data so the next person cannot see it
   complaints = [];
-  resolutions = [];
   document.getElementById("my-complaints").innerHTML = "";
   document.getElementById("limit-line").textContent = "";
   document.getElementById("status-counts").textContent = "";
   document.getElementById("complaint-form").reset();
-
+ 
   showSignedOut();
   showMessage("Signed out.");
 }
-
+ 
 // send the complaint (the API finds the student from the token)
 async function handleComplaintSubmit(e) {
   e.preventDefault();
@@ -141,7 +136,7 @@ async function handleComplaintSubmit(e) {
       category_id: Number(document.getElementById("complaint-category").value) || null,
       description: document.getElementById("description").value.trim()
     });
-
+ 
     e.target.reset();
     await loadStudentData();
     showMessage(`Complaint submitted. Ref ID: ${created.ref_id}`);
@@ -149,7 +144,7 @@ async function handleComplaintSubmit(e) {
     showMessage(err.message, true);
   }
 }
-
+ 
 // start the page
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("logout-button").addEventListener("click", handleLogout);
@@ -157,3 +152,4 @@ document.addEventListener("DOMContentLoaded", () => {
   loadCategories();
   checkSavedToken();
 });
+ 

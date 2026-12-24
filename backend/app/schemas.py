@@ -27,15 +27,6 @@ class ComplaintCreate(BaseModel):
     description: str = Field(min_length=5)
 
 
-class ComplaintAssign(BaseModel):
-    assigned_role: str
-    assignee_id: int
-
-
-class ComplaintStatusUpdate(BaseModel):
-    status: str
-
-
 class ComplaintOut(BaseModel):
     id: int
     user_id: Optional[int] = None
@@ -44,30 +35,16 @@ class ComplaintOut(BaseModel):
     description: str
     status: str
     ref_id: str
-    assigned_role: Optional[str] = None
     assignee_id: Optional[int] = None
     student_name: Optional[str] = None
     assignee_name: Optional[str] = None
+    resolution_note: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
 
 class ResolveComplaint(BaseModel):
-    resolver_id: int
-    resolution_status: str = "RESOLVED"
     resolution_note: str = Field(min_length=3)
-
-
-class ResolveHistoryOut(BaseModel):
-    id: int
-    student_id: Optional[int] = None
-    complaint_id: int
-    resolver_id: int
-    resolution_status: str
-    resolution_note: str
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    model_config = ConfigDict(from_attributes=True)
 
 
 class StudentCreate(BaseModel):
