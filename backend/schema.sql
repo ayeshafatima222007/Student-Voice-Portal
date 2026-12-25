@@ -52,3 +52,17 @@ CREATE TABLE IF NOT EXISTS complaint_resolve_history (
   CONSTRAINT fk_resolve_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(id),
   CONSTRAINT fk_resolve_resolver FOREIGN KEY (resolver_id) REFERENCES users(id)
 );
+
+-- Member 5: notifications. One message for one person.
+-- ON DELETE CASCADE: deleting a user or a complaint also deletes their notifications.
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  complaint_id INT UNSIGNED NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  is_read BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_notifications_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_notifications_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(id) ON DELETE CASCADE
+);

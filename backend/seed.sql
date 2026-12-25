@@ -1,6 +1,8 @@
 USE complaint_db;
 
 SET FOREIGN_KEY_CHECKS = 0;
+-- notifications (Member 5): the table is made by schema.sql, or by the backend when it starts
+TRUNCATE TABLE notifications;
 TRUNCATE TABLE complaint_resolve_history;
 TRUNCATE TABLE complaints;
 TRUNCATE TABLE complaint_categories;

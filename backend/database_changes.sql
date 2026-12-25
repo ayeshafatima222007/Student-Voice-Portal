@@ -42,3 +42,18 @@ ALTER TABLE complaints MODIFY COLUMN status ENUM('PENDING', 'IN_REVIEW', 'RESOLV
 -- This fails if two students already share a reg no, so fix those first:
 -- SELECT reg_no, COUNT(*) FROM users WHERE reg_no IS NOT NULL GROUP BY reg_no HAVING COUNT(*) > 1;
 -- ALTER TABLE users ADD UNIQUE (reg_no);
+
+-- Member 5 (December 2026): the notifications table.
+-- The backend makes this table by itself when it starts, so you do not need to run it.
+-- It is here so you can see it, or make it by hand if you want.
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  complaint_id INT UNSIGNED NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  is_read BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_notifications_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_notifications_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(id) ON DELETE CASCADE
+);

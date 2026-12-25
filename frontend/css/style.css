@@ -64,3 +64,7 @@ footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
 /* Member 5: reports page. When printing, hide the menu, the form and the buttons */
 .report-table td{vertical-align:top}
 @media print{.header .nav-links,.no-print{display:none !important}body{background:white}.panel{border:none;padding:0}}
+
+/* Member 5: notifications. Unread ones have a blue line on the left */
+.notification p{margin:0 0 6px}
+.notification.unread{border-left:4px solid #225f9b;background:#f5f9ff}

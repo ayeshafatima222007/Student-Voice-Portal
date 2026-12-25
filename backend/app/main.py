@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
 from .routers import users, complaints, resolutions,auth,student_acc,subadmin_acc,complaint_limits,student_dashboard,password_reset
 from .routers import categories, user_management, dashboard
-from .routers import analytics, reports
+from .routers import analytics, reports, notifications
 
 load_dotenv()
 
@@ -21,6 +21,12 @@ FRONTEND_ORIGINS = [
     for origin in os.getenv("FRONTEND_ORIGINS", "http://127.0.0.1:5500,http://localhost:5500").split(",")
     if origin.strip()
 ]
+
+# Member 5: make the notifications table if it is not there yet, so nobody has to run SQL by hand
+try:
+    notifications.create_notifications_table()
+except OperationalError:
+    logging.getLogger("uvicorn.error").warning("Could not check the notifications table: the database is not available.")
 
 app = FastAPI(
     title="Student Complaint Management API",
@@ -75,6 +81,7 @@ app.include_router(user_management.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")
 app.include_router(analytics.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
+app.include_router(notifications.router, prefix="/api")
 
 
 @app.get("/")

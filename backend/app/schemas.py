@@ -213,3 +213,19 @@ class ReportOut(BaseModel):
     total: int
     by_status: dict[str, int]
     complaints: list[ComplaintOut]
+
+
+# Member 5: notifications
+class NotificationOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    complaint_id: int
+    message: str
+    is_read: bool
+    created_at: datetime
+
+
+class NotificationListOut(BaseModel):
+    unread: int                      # how many are not read yet
+    notifications: list[NotificationOut]

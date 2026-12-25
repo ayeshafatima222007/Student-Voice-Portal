@@ -5,6 +5,7 @@ from ..models import Complaint, ComplaintResolveHistory, User
 from ..schemas import ComplaintOut, ResolveComplaint
 from .auth import require_role
 from .complaints import complaint_to_dict, get_my_complaint
+from .notifications import notify_student
 
 router = APIRouter(prefix="/complaints", tags=["Complaint Resolution"])
 
@@ -37,6 +38,11 @@ def close_complaint(db, complaint_id, user, status, note):
         resolution_note=note,
     )
     db.add(history)
+    # Member 5: tell the student
+    if status == "RESOLVED":
+        notify_student(db, item, f"Your complaint {item.ref_id} was resolved. Open your complaints to read the note.")
+    else:
+        notify_student(db, item, f"Your complaint {item.ref_id} was rejected.")
     db.commit()
     db.refresh(item)
     return complaint_to_dict(item, db)

@@ -7,6 +7,7 @@ from ..models import Complaint, ComplaintCategory, ComplaintResolveHistory, User
 from ..schemas import CategoryOut, ComplaintCreate, ComplaintOut
 from .auth import get_current_user, require_role
 from .complaint_limits import check_open_limit
+from .notifications import notify_role, notify_student
 
 router = APIRouter(prefix="/complaints", tags=["Complaints"])
 
@@ -125,6 +126,11 @@ def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), cu
         ref_id=make_ref_id(),
     )
     db.add(item)
+    # Member 5: tell everyone who handles this category (flush gives the new complaint its id)
+    db.flush()
+    role = CATEGORY_ROLE.get(category.name)
+    if role:
+        notify_role(db, role, item.id, f"New {category.name} complaint {item.ref_id} is waiting to be taken.")
     db.commit()
     db.refresh(item)
     return complaint_to_dict(item, db)
@@ -145,6 +151,9 @@ def take_complaint(
         .filter(Complaint.id == complaint_id, Complaint.status == "PENDING")
         .update({"status": "IN_REVIEW", "assignee_id": current_user.id}, synchronize_session=False)
     )
+    # Member 5: tell the student, only when this person really took it
+    if changed == 1:
+        notify_student(db, item, f"Your complaint {item.ref_id} was taken by {current_user.name} and is now In Review.")
     db.commit()
     if changed == 0:
         raise HTTPException(status_code=409, detail="This complaint is already taken.")
