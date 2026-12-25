@@ -41,43 +41,46 @@ def make_ref_id():
     return "SVP-" + "".join(secrets.choice(chars) for _ in range(8))
 
 
+# turn complaints into the shape the pages need.
+# All names are loaded with 3 queries in total, not 4 queries for every complaint,
+# so a list of 10,000 complaints stays fast.
+def complaints_to_dicts(items, db):
+    if not items:
+        return []
+    user_ids = {i.user_id for i in items if i.user_id} | {i.assignee_id for i in items if i.assignee_id}
+    names = dict(db.query(User.id, User.name).filter(User.id.in_(user_ids)).all()) if user_ids else {}
+    categories = dict(db.query(ComplaintCategory.id, ComplaintCategory.name).all())
+    notes = {}
+    histories = (
+        db.query(ComplaintResolveHistory.complaint_id, ComplaintResolveHistory.resolution_note)
+        .filter(ComplaintResolveHistory.complaint_id.in_([i.id for i in items]))
+        .order_by(ComplaintResolveHistory.id.asc())
+        .all()
+    )
+    for complaint_id, note in histories:
+        notes[complaint_id] = note   # the newest one wins
+    return [
+        {
+            "id": item.id,
+            "user_id": item.user_id,
+            "category_id": item.category_id,
+            "category_name": categories.get(item.category_id),
+            "description": item.description,
+            "status": item.status,
+            "ref_id": item.ref_id,
+            "assignee_id": item.assignee_id,
+            "student_name": names.get(item.user_id),
+            "assignee_name": names.get(item.assignee_id),
+            "resolution_note": notes.get(item.id),
+            "created_at": item.created_at,
+            "updated_at": item.updated_at,
+        }
+        for item in items
+    ]
+
+
 def complaint_to_dict(item, db):
-    student = (
-        db.query(User).filter(User.id == item.user_id).first()
-        if item.user_id
-        else None
-    )
-    category = (
-        db.query(ComplaintCategory).filter(ComplaintCategory.id == item.category_id).first()
-        if item.category_id
-        else None
-    )
-    assignee = (
-        db.query(User).filter(User.id == item.assignee_id).first()
-        if item.assignee_id
-        else None
-    )
-    history = (
-        db.query(ComplaintResolveHistory)
-        .filter(ComplaintResolveHistory.complaint_id == item.id)
-        .order_by(ComplaintResolveHistory.id.desc())
-        .first()
-    )
-    return {
-        "id": item.id,
-        "user_id": item.user_id,
-        "category_id": item.category_id,
-        "category_name": category.name if category else None,
-        "description": item.description,
-        "status": item.status,
-        "ref_id": item.ref_id,
-        "assignee_id": item.assignee_id,
-        "student_name": student.name if student else None,
-        "assignee_name": assignee.name if assignee else None,
-        "resolution_note": history.resolution_note if history else None,
-        "created_at": item.created_at,
-        "updated_at": item.updated_at,
-    }
+    return complaints_to_dicts([item], db)[0]
 
 
 # any signed-in person can read the categories (the complaint form needs them)
@@ -99,7 +102,7 @@ def list_complaints(
         .order_by(Complaint.id.desc())
         .all()
     )
-    return [complaint_to_dict(item, db) for item in items]
+    return complaints_to_dicts(items, db)
 
 
 # signed-in student submits a complaint (student comes from the token)

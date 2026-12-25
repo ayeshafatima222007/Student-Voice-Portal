@@ -5,7 +5,7 @@ from ..models import Complaint, User
 from ..schemas import ComplaintOut, StudentSummaryOut
 from .auth import get_current_user
 from .complaint_limits import MAX_OPEN_COMPLAINTS, count_open
-from .complaints import complaint_to_dict
+from .complaints import complaints_to_dicts
 
 router = APIRouter(prefix="/my", tags=["Student Dashboard"])
 
@@ -17,7 +17,7 @@ def my_complaints(db: Session = Depends(get_db), current_user: User = Depends(ge
         raise HTTPException(status_code=403, detail="Only students have a dashboard.")
 
     items = db.query(Complaint).filter(Complaint.user_id == current_user.id).order_by(Complaint.id.desc()).all()
-    return [complaint_to_dict(item, db) for item in items]
+    return complaints_to_dicts(items, db)
 
 
 # signed-in student sees their complaint counts and today's limit
