@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
 from .routers import users, complaints, resolutions,auth,student_acc,subadmin_acc,complaint_limits,student_dashboard,password_reset
 from .routers import categories, user_management, dashboard
+from .routers import analytics
 
 load_dotenv()
 
@@ -72,6 +73,7 @@ app.include_router(password_reset.router, prefix="/api")
 app.include_router(categories.router, prefix="/api")
 app.include_router(user_management.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")
+app.include_router(analytics.router, prefix="/api")
 
 
 @app.get("/")

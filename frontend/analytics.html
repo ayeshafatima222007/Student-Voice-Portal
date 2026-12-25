@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Analytics</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="admin.html">Dashboard</a>
+      <a href="analytics.html" class="active">Analytics</a>
+      <a href="users.html">Users</a>
+      <a href="categories.html">Categories</a>
+      <a href="accounts.html">Student accounts</a>
+      <a href="subadmins.html">Sub admin accounts</a>
+      <a href="login.html">My account</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- shown only to the super admin, filled by analytics.js -->
+    <div id="admin-view" hidden>
+      <section class="panel">
+        <h2>All complaints</h2>
+        <div id="status-boxes" class="stat-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Complaints by category</h2>
+        <p class="meta">Average time to resolve = from the moment the student sent the complaint until it was resolved.</p>
+        <div id="category-table" class="table-wrap"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Work done by each admin</h2>
+        <p class="meta">The super admin handles Discipline, so they are in this list too.</p>
+        <div id="staff-table" class="table-wrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

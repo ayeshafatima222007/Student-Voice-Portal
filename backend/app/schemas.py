@@ -176,3 +176,30 @@ class DashboardOut(BaseModel):
     by_status: dict[str, int]
     by_category: list[CategoryCountOut]
     role_holders: list[ManagedUserOut]
+
+
+# Member 5: analytics for the super admin
+class CategoryTimeOut(BaseModel):
+    name: str
+    total: int                       # complaints in this category
+    resolved: int                    # of them, how many were resolved
+    average_hours: Optional[float]   # average time to resolve, empty when none is resolved yet
+
+
+class StaffWorkOut(BaseModel):
+    name: str
+    role: str
+    is_active: bool
+    taken_now: int                   # taken and not closed yet
+    resolved: int
+    rejected: int
+    average_hours: Optional[float]   # average time from sending to resolving, for the ones this person resolved
+
+
+class AnalyticsOut(BaseModel):
+    total: int
+    by_status: dict[str, int]
+    resolved_count: int
+    average_hours: Optional[float]
+    by_category: list[CategoryTimeOut]
+    staff_work: list[StaffWorkOut]

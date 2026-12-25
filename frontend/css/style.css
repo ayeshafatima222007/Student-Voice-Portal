@@ -54,3 +54,9 @@ footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
 .status.ACTIVE{background:#e2f5e9;color:#216b3f}
 .status.SUSPENDED{background:#ffebeb;color:#a52e2e}
 .temp-password{font-family:monospace;font-size:20px;letter-spacing:1px}
+
+/* Member 5: number boxes on the analytics page */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat-box{border:1px solid #e0e6ef;border-radius:9px;padding:12px 14px}
+.stat-box .meta{margin:0}
+.stat-number{font-size:24px;font-weight:bold;margin:6px 0 0}
