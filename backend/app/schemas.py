@@ -23,19 +23,10 @@ class CategoryOut(BaseModel):
 
 
 class ComplaintCreate(BaseModel):
-    user_id: Optional[int] = None
-    category_id: Optional[int] = None
-    description: str = Field(min_length=5)
-    ref_id: Optional[str] = None
-
-
-class ComplaintAssign(BaseModel):
-    assigned_role: str
-    assignee_id: int
-
-
-class ComplaintStatusUpdate(BaseModel):
-    status: str
+    # spaces at the start and end are removed before the length is checked
+    model_config = ConfigDict(str_strip_whitespace=True)
+    category_id: int
+    description: str = Field(min_length=5, max_length=2000)
 
 
 class ComplaintOut(BaseModel):
@@ -46,30 +37,16 @@ class ComplaintOut(BaseModel):
     description: str
     status: str
     ref_id: str
-    assigned_role: Optional[str] = None
     assignee_id: Optional[int] = None
     student_name: Optional[str] = None
     assignee_name: Optional[str] = None
+    resolution_note: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
 
 class ResolveComplaint(BaseModel):
-    resolver_id: int
-    resolution_status: str = "RESOLVED"
     resolution_note: str = Field(min_length=3)
-
-
-class ResolveHistoryOut(BaseModel):
-    id: int
-    student_id: Optional[int] = None
-    complaint_id: int
-    resolver_id: int
-    resolution_status: str
-    resolution_note: str
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    model_config = ConfigDict(from_attributes=True)
 
 
 class StudentCreate(BaseModel):
@@ -136,3 +113,8 @@ class StudentSummaryOut(BaseModel):
     limit: int
     used: int
     remaining: int
+
+
+
+class ResetPasswordRequest(BaseModel):
+    new_password: str = Field(min_length=8, max_length=50)

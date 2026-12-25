@@ -1,4 +1,3 @@
-from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from ..database import get_db
@@ -8,27 +7,34 @@ from .auth import get_current_user
 
 router = APIRouter(prefix="/complaints-limit", tags=["Complaint Limits"])
 
-MAX_COMPLAINTS_PER_DAY = 3
+MAX_OPEN_COMPLAINTS = 2
+
+# a complaint is open until it is resolved or rejected
+OPEN_STATUSES = ["PENDING", "IN_REVIEW"]
 
 
-# count the complaints this student made since midnight today
-def count_today(db, user_id):
-    start_of_today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-    return db.query(Complaint).filter(Complaint.user_id == user_id, Complaint.created_at >= start_of_today).count()
+# count this student's open complaints (Pending or In Review)
+def count_open(db, user_id):
+    return db.query(Complaint).filter(Complaint.user_id == user_id, Complaint.status.in_(OPEN_STATUSES)).count()
 
 
-# stop the student if the daily limit is used up
-def check_daily_limit(db, user):
-    if count_today(db, user.id) >= MAX_COMPLAINTS_PER_DAY:
-        raise HTTPException(status_code=429, detail="Daily complaint limit reached.")
+# stop the student if they already have 2 open complaints
+def check_open_limit(db, user):
+    user_id = user.id
+    # start fresh, then lock this student's row until the new complaint is saved,
+    # so complaints sent at the same moment are counted one by one
+    db.commit()
+    db.query(User).filter(User.id == user_id).with_for_update().first()
+    if count_open(db, user_id) >= MAX_OPEN_COMPLAINTS:
+        raise HTTPException(status_code=429, detail="You already have 2 open complaints. Wait until one is resolved or rejected.")
 
 
-# signed-in student sees how many complaints are left today
+# signed-in student sees how many more complaints they can submit now
 @router.get("/me", response_model=ComplaintLimitOut)
 def my_limit(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     if current_user.role != "STUDENT":
         raise HTTPException(status_code=403, detail="Only students have a complaint limit.")
 
-    used = count_today(db, current_user.id)
-    remaining = max(MAX_COMPLAINTS_PER_DAY - used, 0)
-    return {"limit": MAX_COMPLAINTS_PER_DAY, "used": used, "remaining": remaining}
+    used = count_open(db, current_user.id)
+    remaining = max(MAX_OPEN_COMPLAINTS - used, 0)
+    return {"limit": MAX_OPEN_COMPLAINTS, "used": used, "remaining": remaining}

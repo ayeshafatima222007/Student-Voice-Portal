@@ -3,20 +3,38 @@ import string
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from ..database import get_db
-from ..models import Complaint, ComplaintCategory, User
-from ..schemas import (
-    CategoryOut,
-    ComplaintAssign,
-    ComplaintCreate,
-    ComplaintOut,
-    ComplaintStatusUpdate,
-)
-from .auth import get_current_user
-from .complaint_limits import check_daily_limit
+from ..models import Complaint, ComplaintCategory, ComplaintResolveHistory, User
+from ..schemas import CategoryOut, ComplaintCreate, ComplaintOut
+from .auth import get_current_user, require_role
+from .complaint_limits import check_open_limit
 
 router = APIRouter(prefix="/complaints", tags=["Complaints"])
-ALLOWED_DIRECT_STATUSES = {"PENDING", "APPROVED", "IN_REVIEW", "REJECTED"}
- 
+
+# which role handles which category
+CATEGORY_ROLE = {
+    "Discipline": "ADMIN",
+    "Scholarship": "FOCAL",
+    "General": "GENERAL",
+    "Exam": "EXAM",
+}
+
+
+# the ids of the categories that this person handles
+def get_my_category_ids(db, user):
+    names = [name for name, role in CATEGORY_ROLE.items() if role == user.role]
+    categories = db.query(ComplaintCategory).filter(ComplaintCategory.name.in_(names)).all()
+    return [category.id for category in categories]
+
+
+# find one complaint and check that it belongs to this person's category
+def get_my_complaint(db, complaint_id, user):
+    item = db.query(Complaint).filter(Complaint.id == complaint_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+    if item.category_id not in get_my_category_ids(db, user):
+        raise HTTPException(status_code=403, detail="You are not allowed to do this.")
+    return item
+
 
 def make_ref_id():
     chars = string.ascii_uppercase + string.digits
@@ -39,6 +57,12 @@ def complaint_to_dict(item, db):
         if item.assignee_id
         else None
     )
+    history = (
+        db.query(ComplaintResolveHistory)
+        .filter(ComplaintResolveHistory.complaint_id == item.id)
+        .order_by(ComplaintResolveHistory.id.desc())
+        .first()
+    )
     return {
         "id": item.id,
         "user_id": item.user_id,
@@ -47,35 +71,34 @@ def complaint_to_dict(item, db):
         "description": item.description,
         "status": item.status,
         "ref_id": item.ref_id,
-        "assigned_role": item.assigned_role,
         "assignee_id": item.assignee_id,
         "student_name": student.name if student else None,
         "assignee_name": assignee.name if assignee else None,
+        "resolution_note": history.resolution_note if history else None,
         "created_at": item.created_at,
         "updated_at": item.updated_at,
     }
 
 
+# any signed-in person can read the categories (the complaint form needs them)
 @router.get("/categories", response_model=list[CategoryOut])
-def list_categories(db: Session = Depends(get_db)):
+def list_categories(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     return db.query(ComplaintCategory).order_by(ComplaintCategory.id.asc()).all()
 
 
+# a sub admin or the super admin sees the complaints of their own category
 @router.get("/", response_model=list[ComplaintOut])
 def list_complaints(
-    user_id: int | None = None,
-    category_id: int | None = None,
-    assignee_id: int | None = None,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("ADMIN", "FOCAL", "GENERAL", "EXAM")),
 ):
-    query = db.query(Complaint)
-    if user_id is not None:
-        query = query.filter(Complaint.user_id == user_id)
-    if category_id is not None:
-        query = query.filter(Complaint.category_id == category_id)
-    if assignee_id is not None:
-        query = query.filter(Complaint.assignee_id == assignee_id)
-    items = query.order_by(Complaint.id.desc()).all()
+    my_category_ids = get_my_category_ids(db, current_user)
+    items = (
+        db.query(Complaint)
+        .filter(Complaint.category_id.in_(my_category_ids))
+        .order_by(Complaint.id.desc())
+        .all()
+    )
     return [complaint_to_dict(item, db) for item in items]
 
 
@@ -85,19 +108,18 @@ def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), cu
     if current_user.role != "STUDENT":
         raise HTTPException(status_code=403, detail="Only students can submit complaints.")
 
-    check_daily_limit(db, current_user)
+    check_open_limit(db, current_user)
 
-    if payload.category_id is not None:
-        category = db.query(ComplaintCategory).filter(ComplaintCategory.id == payload.category_id).first()
-        if not category:
-            raise HTTPException(status_code=400, detail="Selected complaint category does not exist.")
+    category = db.query(ComplaintCategory).filter(ComplaintCategory.id == payload.category_id).first()
+    if not category:
+        raise HTTPException(status_code=400, detail="Selected complaint category does not exist.")
 
     item = Complaint(
         user_id=current_user.id,
         category_id=payload.category_id,
         description=payload.description,
         status="PENDING",
-        ref_id=payload.ref_id or make_ref_id(),
+        ref_id=make_ref_id(),
     )
     db.add(item)
     db.commit()
@@ -105,38 +127,24 @@ def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), cu
     return complaint_to_dict(item, db)
 
 
-@router.patch("/{complaint_id}/assign", response_model=ComplaintOut)
-def assign_complaint(complaint_id: int, payload: ComplaintAssign, db: Session = Depends(get_db)):
-    item = db.query(Complaint).filter(Complaint.id == complaint_id).first()
-    if not item:
-        raise HTTPException(status_code=404, detail="Complaint not found.")
+# take a pending complaint (only the first person succeeds)
+@router.post("/{complaint_id}/take", response_model=ComplaintOut)
+def take_complaint(
+    complaint_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("ADMIN", "FOCAL", "GENERAL", "EXAM")),
+):
+    item = get_my_complaint(db, complaint_id, current_user)
 
-    staff = db.query(User).filter(User.id == payload.assignee_id).first()
-    if not staff:
-        raise HTTPException(status_code=404, detail="Assignee not found.")
-    if staff.role.upper() != payload.assigned_role.upper():
-        raise HTTPException(status_code=400, detail="Selected staff member does not match the selected role.")
-
-    item.assigned_role = payload.assigned_role.upper()
-    item.assignee_id = payload.assignee_id
-    if item.status == "PENDING":
-        item.status = "IN_REVIEW"
+    # one update that works only while the complaint is still PENDING
+    changed = (
+        db.query(Complaint)
+        .filter(Complaint.id == complaint_id, Complaint.status == "PENDING")
+        .update({"status": "IN_REVIEW", "assignee_id": current_user.id}, synchronize_session=False)
+    )
     db.commit()
-    db.refresh(item)
-    return complaint_to_dict(item, db)
+    if changed == 0:
+        raise HTTPException(status_code=409, detail="This complaint is already taken.")
 
-
-@router.patch("/{complaint_id}/status", response_model=ComplaintOut)
-def update_status(complaint_id: int, payload: ComplaintStatusUpdate, db: Session = Depends(get_db)):
-    status = payload.status.upper()
-    if status not in ALLOWED_DIRECT_STATUSES:
-        raise HTTPException(status_code=400, detail="Invalid status.")
-    item = db.query(Complaint).filter(Complaint.id == complaint_id).first()
-    if not item:
-        raise HTTPException(status_code=404, detail="Complaint not found.")
-    if item.status in {"RESOLVED", "REJECTED"}:
-        raise HTTPException(status_code=400, detail="This complaint is already closed.")
-    item.status = status
-    db.commit()
     db.refresh(item)
     return complaint_to_dict(item, db)
