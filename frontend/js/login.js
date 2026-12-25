@@ -29,6 +29,7 @@ function tokenHeader() {
 // show only the sign-in box
 function showSignedOut() {
   currentUser = null;
+  document.getElementById("admin-nav").hidden = true;
   document.getElementById("login-panel").hidden = false;
   document.getElementById("account-panel").hidden = true;
   document.getElementById("password-panel").hidden = true;
@@ -42,6 +43,8 @@ function showSignedIn(user) {
     document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
   document.getElementById("accounts-link").hidden = user.role !== "ADMIN";
     document.getElementById("subadmins-link").hidden = user.role !== "ADMIN";
+  // the super admin sees the same links here as on every other admin page
+  document.getElementById("admin-nav").hidden = user.role !== "ADMIN" || user.must_change_password;
   document.getElementById("login-panel").hidden = true;
   document.getElementById("account-panel").hidden = false;
   document.getElementById("first-time-note").hidden = !user.must_change_password;

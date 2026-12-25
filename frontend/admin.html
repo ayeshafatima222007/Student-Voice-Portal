@@ -3,23 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard - Complaints</title>
+  <title>Super Admin Dashboard</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
     <div>
       <p class="eyebrow">ADMINISTRATION</p>
-      <h1>Admin Dashboard</h1>
+      <h1>Super Admin Dashboard</h1>
     </div>
     <nav class="nav-links">
-      <a href="index.html">Student / Public</a>
-      <a href="admin.html" class="active">Admin</a>
+      <a href="admin.html" class="active">Dashboard</a>
+      <a href="users.html">Users</a>
+      <a href="categories.html">Categories</a>
+      <a href="accounts.html">Student accounts</a>
+      <a href="subadmins.html">Sub admin accounts</a>
+      <a href="login.html">My account</a>
     </nav>
   </header>
 
   <main class="container">
     <p id="global-message" class="message" role="status"></p>
+
+    <!-- filled by admin.js -->
+    <section class="panel">
+      <h2>Complaints by category and status</h2>
+      <div id="complaint-counts" class="table-wrap"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Who holds each role</h2>
+      <div id="role-holders" class="table-wrap"></div>
+    </section>
+
+    <!-- filled by my-complaints.js -->
     <section class="panel">
       <h2>Discipline complaints</h2>
       <div class="inline-form">
@@ -39,5 +56,6 @@
   <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
   <script src="js/api.js"></script>
   <script src="js/my-complaints.js"></script>
+  <script src="js/admin.js"></script>
 </body>
 </html>

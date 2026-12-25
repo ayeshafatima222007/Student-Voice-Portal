@@ -45,3 +45,12 @@ footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
 .filter-bar{margin:0 0 16px}
 /* a very long word must wrap inside the card, not stretch the page */
 .complaint-card h3,.complaint-card p,.complaint-card .meta{overflow-wrap:anywhere}
+/* Member 4: tables on the super admin pages */
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:14px}
+.data-table th,.data-table td{text-align:left;padding:10px;border-bottom:1px solid #e0e6ef}
+.data-table th{color:#526176;font-size:12px}
+.data-table .total-row td{font-weight:bold}
+.status.ACTIVE{background:#e2f5e9;color:#216b3f}
+.status.SUSPENDED{background:#ffebeb;color:#a52e2e}
+.temp-password{font-family:monospace;font-size:20px;letter-spacing:1px}

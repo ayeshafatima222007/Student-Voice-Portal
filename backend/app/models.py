@@ -19,6 +19,7 @@ class User(TimestampMixin, Base):
     password_hash = Column(String(255), nullable=True)
     must_change_password = Column(Boolean, nullable=False, default=True)
     auth_token = Column(String(64), nullable=True)
+    is_active = Column(Boolean, nullable=False, default=True)
 
 
 class ComplaintCategory(TimestampMixin, Base):

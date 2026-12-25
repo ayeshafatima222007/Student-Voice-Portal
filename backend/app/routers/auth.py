@@ -49,6 +49,12 @@ def check_password(password, password_hash):
 FAKE_HASH = hash_password("not-a-real-password")
 
 
+# a suspended person cannot sign in or use the portal
+def check_active(user):
+    if not user.is_active:
+        raise HTTPException(status_code=403, detail="Your account is suspended.")
+
+
 # find who is calling, using the token (used by /me and /logout, which work even with a temporary password)
 def find_signed_in_user(token: str = Header(default=""), db: Session = Depends(get_db)):
     user = None
@@ -56,6 +62,7 @@ def find_signed_in_user(token: str = Header(default=""), db: Session = Depends(g
         user = db.query(User).filter(User.auth_token == token).first()
     if not user:
         raise HTTPException(status_code=401, detail="Please sign in first.")
+    check_active(user)
     return user
 
 
@@ -93,6 +100,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
         raise HTTPException(status_code=401, detail="Wrong email or password.")
 
     wrong_tries.pop(email, None)
+    check_active(user)
     user.auth_token = secrets.token_hex(32)
     db.commit()
     db.refresh(user)
@@ -115,6 +123,7 @@ def change_password(payload: ChangePasswordRequest, db: Session = Depends(get_db
         raise HTTPException(status_code=401, detail="Wrong email or password.")
 
     wrong_tries.pop(email, None)
+    check_active(user)
 
     if payload.new_password == payload.old_password:
         raise HTTPException(status_code=400, detail="New password must be different.")

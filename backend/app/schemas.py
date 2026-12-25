@@ -118,3 +118,33 @@ class StudentSummaryOut(BaseModel):
 
 class ResetPasswordRequest(BaseModel):
     new_password: str = Field(min_length=8, max_length=50)
+
+
+# Member 4: categories, user management and dashboard
+class CategoryUpdate(BaseModel):
+    # spaces at the start and end are removed before the length is checked
+    model_config = ConfigDict(str_strip_whitespace=True)
+    description: str = Field(min_length=3, max_length=500)
+
+
+class ManagedUserOut(BaseModel):
+    id: int
+    role: str
+    reg_no: Optional[str] = None
+    name: str
+    email: Optional[str] = None
+    is_active: bool
+    model_config = ConfigDict(from_attributes=True)
+
+
+class CategoryCountOut(BaseModel):
+    name: str
+    counts: dict[str, int]
+    total: int
+
+
+class DashboardOut(BaseModel):
+    total: int
+    by_status: dict[str, int]
+    by_category: list[CategoryCountOut]
+    role_holders: list[ManagedUserOut]
