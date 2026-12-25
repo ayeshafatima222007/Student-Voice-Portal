@@ -40,7 +40,6 @@ class Complaint(TimestampMixin, Base):
     description = Column(Text, nullable=False)
     status = Column(String(30), nullable=False, default="PENDING")
     ref_id = Column(String(40), nullable=True, unique=True)
-    assigned_role = Column(String(30), nullable=True)
     assignee_id = Column(Integer, ForeignKey("users.id"), nullable=True)
 
     student = relationship("User", foreign_keys=[user_id])

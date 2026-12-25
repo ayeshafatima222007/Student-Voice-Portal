@@ -18,12 +18,25 @@
   </header>
 
   <main class="container">
+    <p id="global-message" class="message" role="status"></p>
     <section class="panel">
-      <h2>Coming soon</h2>
-      <p>The complaints for your role will be shown here.</p>
+      <h2>Complaints of my category</h2>
+      <div class="inline-form">
+        <input id="search-box" type="search" placeholder="Search by reference ID, student or text">
+        <select id="status-filter">
+          <option value="">All statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="IN_REVIEW">In Review</option>
+          <option value="RESOLVED">Resolved</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+      </div>
     </section>
+    <div id="complaints-list" class="complaint-list"></div>
   </main>
 
   <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/my-complaints.js"></script>
 </body>
 </html>
