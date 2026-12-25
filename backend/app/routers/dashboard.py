@@ -31,6 +31,15 @@ def get_dashboard(db: Session = Depends(get_db), current_user: User = Depends(re
                 counts[status] = number
         by_category.append({"name": category.name, "counts": counts, "total": sum(counts.values())})
 
+    # complaints whose category is missing (old data) get their own row, so the rows add up to the total
+    known_ids = {category.id for category in categories}
+    other = {status: 0 for status in STATUSES}
+    for category_id, status, number in rows:
+        if category_id not in known_ids and status in other:
+            other[status] += number
+    if sum(other.values()):
+        by_category.append({"name": "No category", "counts": other, "total": sum(other.values())})
+
     by_status = {status: 0 for status in STATUSES}
     for category_id, status, number in rows:
         if status in by_status:
