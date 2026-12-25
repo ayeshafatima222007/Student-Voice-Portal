@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Optional
 from pydantic import AfterValidator, BaseModel, Field, ConfigDict
 
@@ -203,3 +203,13 @@ class AnalyticsOut(BaseModel):
     average_hours: Optional[float]
     by_category: list[CategoryTimeOut]
     staff_work: list[StaffWorkOut]
+
+
+# Member 5: a report of the complaints sent in a date range
+class ReportOut(BaseModel):
+    start: date
+    end: date
+    category_name: Optional[str]     # empty means all categories
+    total: int
+    by_status: dict[str, int]
+    complaints: list[ComplaintOut]

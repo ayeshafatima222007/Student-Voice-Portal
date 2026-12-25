@@ -60,3 +60,7 @@ footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
 .stat-box{border:1px solid #e0e6ef;border-radius:9px;padding:12px 14px}
 .stat-box .meta{margin:0}
 .stat-number{font-size:24px;font-weight:bold;margin:6px 0 0}
+
+/* Member 5: reports page. When printing, hide the menu, the form and the buttons */
+.report-table td{vertical-align:top}
+@media print{.header .nav-links,.no-print{display:none !important}body{background:white}.panel{border:none;padding:0}}
