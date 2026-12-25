@@ -11,6 +11,14 @@ router = APIRouter(prefix="/accounts", tags=["User Management"])
 MANAGED_ROLES = ["STUDENT", "FOCAL", "GENERAL", "EXAM"]
 
 
+# a complaint this person had taken but not closed goes back to the shared list,
+# so the other staff of that category can take it
+def release_taken_complaints(db, user_id):
+    return db.query(Complaint).filter(Complaint.assignee_id == user_id, Complaint.status == "IN_REVIEW").update(
+        {"status": "PENDING", "assignee_id": None}, synchronize_session=False
+    )
+
+
 # find one student or sub admin
 def get_managed_user(db, user_id):
     user = db.query(User).filter(User.id == user_id, User.role.in_(MANAGED_ROLES)).first()
@@ -32,6 +40,8 @@ def suspend_user(user_id: int, db: Session = Depends(get_db), current_user: User
     user.is_active = False
     # clear the token so the person is signed out everywhere
     user.auth_token = None
+    # a suspended person cannot close the complaints they took
+    release_taken_complaints(db, user.id)
     db.commit()
     db.refresh(user)
     return user
@@ -59,9 +69,7 @@ def delete_user(user_id: int, db: Session = Depends(get_db), current_user: User 
         raise HTTPException(status_code=400, detail="This person has closed complaints. Suspend the account instead.")
 
     # a complaint this person had taken goes back to the shared list
-    db.query(Complaint).filter(Complaint.assignee_id == user.id, Complaint.status == "IN_REVIEW").update(
-        {"status": "PENDING"}, synchronize_session=False
-    )
+    release_taken_complaints(db, user.id)
     db.query(Complaint).filter(Complaint.assignee_id == user.id).update(
         {"assignee_id": None}, synchronize_session=False
     )
