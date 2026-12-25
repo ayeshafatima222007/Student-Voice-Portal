@@ -110,10 +110,9 @@ def create_complaint(payload: ComplaintCreate, db: Session = Depends(get_db), cu
 
     check_open_limit(db, current_user)
 
-    if payload.category_id is not None:
-        category = db.query(ComplaintCategory).filter(ComplaintCategory.id == payload.category_id).first()
-        if not category:
-            raise HTTPException(status_code=400, detail="Selected complaint category does not exist.")
+    category = db.query(ComplaintCategory).filter(ComplaintCategory.id == payload.category_id).first()
+    if not category:
+        raise HTTPException(status_code=400, detail="Selected complaint category does not exist.")
 
     item = Complaint(
         user_id=current_user.id,

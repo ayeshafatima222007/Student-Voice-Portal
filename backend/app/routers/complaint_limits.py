@@ -20,7 +20,12 @@ def count_open(db, user_id):
 
 # stop the student if they already have 2 open complaints
 def check_open_limit(db, user):
-    if count_open(db, user.id) >= MAX_OPEN_COMPLAINTS:
+    user_id = user.id
+    # start fresh, then lock this student's row until the new complaint is saved,
+    # so complaints sent at the same moment are counted one by one
+    db.commit()
+    db.query(User).filter(User.id == user_id).with_for_update().first()
+    if count_open(db, user_id) >= MAX_OPEN_COMPLAINTS:
         raise HTTPException(status_code=429, detail="You already have 2 open complaints. Wait until one is resolved or rejected.")
 
 

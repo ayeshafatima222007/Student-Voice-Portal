@@ -23,8 +23,10 @@ class CategoryOut(BaseModel):
 
 
 class ComplaintCreate(BaseModel):
-    category_id: Optional[int] = None
-    description: str = Field(min_length=5)
+    # spaces at the start and end are removed before the length is checked
+    model_config = ConfigDict(str_strip_whitespace=True)
+    category_id: int
+    description: str = Field(min_length=5, max_length=2000)
 
 
 class ComplaintOut(BaseModel):

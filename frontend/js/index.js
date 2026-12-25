@@ -131,10 +131,19 @@ async function handleLogout() {
 // send the complaint (the API finds the student from the token)
 async function handleComplaintSubmit(e) {
   e.preventDefault();
+  const description = document.getElementById("description").value.trim();
+  if (description.length < 5) {
+    showMessage("Write at least 5 letters about your complaint.", true);
+    return;
+  }
+ 
+  // turn the button off while sending, so a double click sends only one complaint
+  const button = e.target.querySelector("button[type=submit]");
+  button.disabled = true;
   try {
     const created = await api.post("/complaints/", {
-      category_id: Number(document.getElementById("complaint-category").value) || null,
-      description: document.getElementById("description").value.trim()
+      category_id: Number(document.getElementById("complaint-category").value),
+      description: description
     });
  
     e.target.reset();
@@ -142,6 +151,8 @@ async function handleComplaintSubmit(e) {
     showMessage(`Complaint submitted. Ref ID: ${created.ref_id}`);
   } catch (err) {
     showMessage(err.message, true);
+  } finally {
+    button.disabled = false;
   }
 }
  
