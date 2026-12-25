@@ -58,8 +58,20 @@ async function loadDashboard() {
   }
 }
 
+// load again every 5 seconds, so the counts change after Take, Resolve or Reject,
+// but only while the tab is open in front of the person
+function reloadIfVisible() {
+  if (document.visibilityState === "visible") {
+    loadDashboard();
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  // signed out: my-complaints.js sends the person to the sign-in page, so we ask for nothing
+  if (!localStorage.getItem("token")) {
+    return;
+  }
   loadDashboard();
-  // load again every 5 seconds, so the counts change after Take, Resolve or Reject
-  setInterval(loadDashboard, 5000);
+  setInterval(reloadIfVisible, 5000);
+  document.addEventListener("visibilitychange", reloadIfVisible);
 });

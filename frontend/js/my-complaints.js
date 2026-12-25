@@ -1,5 +1,8 @@
     let complaints = [];
 let me = null;
+// draw 50 cards at a time, so a list of thousands of complaints stays quick
+const PAGE_SIZE = 50;
+let shownCount = PAGE_SIZE;
  
 // show a message at the top of the page
 function showMessage(msg, isError = false) {
@@ -53,7 +56,12 @@ function renderComplaints() {
     return;
   }
  
-  box.innerHTML = filtered.map(item => `
+  const shown = filtered.slice(0, shownCount);
+  const more = filtered.length > shown.length
+    ? `<p class="meta">Showing ${shown.length} of ${filtered.length} complaints.</p>
+       <button type="button" onclick="showMore()">Show ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more</button>`
+    : "";
+  box.innerHTML = shown.map(item => `
     <article class="complaint-card">
       <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
@@ -61,7 +69,18 @@ function renderComplaints() {
       ${item.resolution_note ? `<div class="meta">Resolution note: ${escapeHtml(item.resolution_note)}</div>` : ""}
       ${renderActions(item)}
     </article>
-  `).join("");
+  `).join("") + more;
+}
+
+function showMore() {
+  shownCount += PAGE_SIZE;
+  renderComplaints();
+}
+
+// a new search or filter starts again from the first 50
+function newSearch() {
+  shownCount = PAGE_SIZE;
+  renderComplaints();
 }
  
 // get the list from the API (the backend sends only my category)
@@ -134,8 +153,8 @@ async function startPage() {
 }
  
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("search-box").addEventListener("input", renderComplaints);
-  document.getElementById("status-filter").addEventListener("change", renderComplaints);
+  document.getElementById("search-box").addEventListener("input", newSearch);
+  document.getElementById("status-filter").addEventListener("change", newSearch);
   startPage();
 });
  

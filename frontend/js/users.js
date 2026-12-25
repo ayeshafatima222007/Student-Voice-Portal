@@ -1,4 +1,7 @@
 let users = [];
+// draw 50 cards at a time, so thousands of students stay quick
+const PAGE_SIZE = 50;
+let shownCount = PAGE_SIZE;
 
 // show a message at the top of the page
 function showMessage(msg, isError = false) {
@@ -36,7 +39,12 @@ function renderUsers() {
     return;
   }
 
-  box.innerHTML = filtered.map(u => `
+  const shown = filtered.slice(0, shownCount);
+  const more = filtered.length > shown.length
+    ? `<p class="meta">Showing ${shown.length} of ${filtered.length} users.</p>
+       <button type="button" onclick="showMore()">Show ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more</button>`
+    : "";
+  box.innerHTML = shown.map(u => `
     <article class="complaint-card">
       <h3>${escapeHtml(u.name)} <span class="status ${u.is_active ? "ACTIVE" : "SUSPENDED"}">${u.is_active ? "ACTIVE" : "SUSPENDED"}</span></h3>
       <div class="meta">Role: ${escapeHtml(roleName(u.role))} · Email: ${escapeHtml(u.email || "No login yet")}${u.reg_no ? ` · Reg no: ${escapeHtml(u.reg_no)}` : ""}</div>
@@ -48,7 +56,18 @@ function renderUsers() {
         <button class="danger" onclick="deleteUser(${u.id})">Delete</button>
       </div>
     </article>
-  `).join("");
+  `).join("") + more;
+}
+
+function showMore() {
+  shownCount += PAGE_SIZE;
+  renderUsers();
+}
+
+// a new search or filter starts again from the first 50
+function newSearch() {
+  shownCount = PAGE_SIZE;
+  renderUsers();
 }
 
 // get the list from the API
@@ -64,7 +83,7 @@ function findUser(id) {
 // a suspended person cannot sign in
 async function suspendUser(id) {
   const user = findUser(id);
-  if (!confirm(`Suspend ${user.name}? They will be signed out and cannot sign in.`)) {
+  if (!confirm(`Suspend ${user.name}? They will be signed out and cannot sign in. Complaints they took and did not close go back to the list.`)) {
     return;
   }
   try {
@@ -110,8 +129,14 @@ async function deleteUser(id) {
 // make a random password of 10 letters and digits (without 0, O, 1, l and I, which look alike)
 function makeTempPassword() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-  const numbers = crypto.getRandomValues(new Uint32Array(10));
-  return Array.from(numbers, n => chars[n % chars.length]).join("");
+  // try again until it has a letter and a number, which the API requires
+  while (true) {
+    const numbers = crypto.getRandomValues(new Uint32Array(10));
+    const password = Array.from(numbers, n => chars[n % chars.length]).join("");
+    if (/[A-Za-z]/.test(password) && /[0-9]/.test(password)) {
+      return password;
+    }
+  }
 }
 
 // set a new temporary password and show it once (Uswa's request)
@@ -155,8 +180,8 @@ async function startPage() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("search-box").addEventListener("input", renderUsers);
-  document.getElementById("role-filter").addEventListener("change", renderUsers);
+  document.getElementById("search-box").addEventListener("input", newSearch);
+  document.getElementById("role-filter").addEventListener("change", newSearch);
   document.getElementById("hide-password").addEventListener("click", hidePassword);
   startPage();
 });
