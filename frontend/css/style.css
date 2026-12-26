@@ -68,3 +68,133 @@ footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
 /* Member 5: notifications. Unread ones have a blue line on the left */
 .notification p{margin:0 0 6px}
 .notification.unread{border-left:4px solid #225f9b;background:#f5f9ff}
+
+/* ===== Home page (home.html) ===== */
+.home-page{background:white;color:#0f1f3d;font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.5}
+.home-page h1,.home-page h2,.home-page h3,.home-page p{margin:0}
+
+/* top bar */
+.home-bar{max-width:1160px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.home-brand{display:flex;align-items:center;gap:10px;color:#0f1f3d;font-size:18px;font-weight:bold;text-decoration:none}
+.home-brand img{width:44px;height:44px}
+.home-links{display:flex;align-items:center;gap:24px}
+.home-section-link{color:#5b6a88;text-decoration:none;font-size:15px}
+.home-section-link:hover{color:#1f4fa3}
+.home-button{white-space:nowrap;display:inline-block;background:#e8f0fb;color:#1f4fa3;text-decoration:none;font-weight:bold;font-size:15px;padding:11px 22px;border-radius:12px}
+.home-button:hover{background:#d5e3f8}
+.home-button-white{background:white}
+.home-button-white:hover{background:#f8fafe}
+
+/* light blue banner */
+.home-main{max-width:1160px;margin:0 auto;padding:0 22px}
+.home-banner{display:grid;grid-template-columns:1fr 1.15fr;min-height:470px;background:#e8f0fb;border-radius:24px;overflow:hidden}
+.home-words{padding:48px 40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.home-words h1{font-size:40px;line-height:1.15}
+.home-words p{font-size:17px;color:#4a5876}
+.home-words .home-hint{font-size:14px}
+
+/* pictures: all four sit in the same place, only the one with "showing" is visible */
+.home-pictures{position:relative;min-height:300px}
+.home-picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0.8s}
+.home-picture.showing{opacity:1}
+.home-controls{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:4px;background:white;border-radius:26px;padding:4px 10px 4px 4px}
+.home-controls button{border:0;background:none;cursor:pointer;font:inherit;font-size:13px;color:#0f1f3d;min-height:28px}
+.home-controls .home-dot{width:26px;padding:8px}
+.home-controls #pause-button{width:40px;height:40px;padding:9px;border:2px solid #0f1f3d;border-radius:50%;background:white}
+.home-controls #pause-button:hover{background:#e8f0fb}
+#pause-button svg{display:block;width:100%;height:100%;fill:#0f1f3d}
+#pause-button .play-icon,#pause-button.paused .pause-icon{display:none}
+#pause-button.paused .play-icon{display:block}
+.home-dot::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#a9b8d3}
+.home-dot.active::before{background:#1f4fa3}
+
+/* sections and cards */
+.home-section{padding-top:56px}
+.home-section h2{font-size:26px;margin-bottom:20px}
+.home-section h3{font-size:17px;margin-bottom:6px}
+.home-section p{color:#5b6a88;font-size:15px}
+.home-steps{list-style:none;margin:0;padding:32px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center;border:1px solid #dae4f2;border-radius:24px}
+.home-steps li{position:relative}
+.home-step-icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 14px;border:3px solid #1f4fa3;border-radius:50%;background:#1f4fa3;color:white}
+.home-step-icon svg,.home-card-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* the line to the next step: a dashed line, with a full line that grows on top of it */
+.home-steps li:not(:last-child)::before,.home-steps li:not(:last-child)::after{content:"";position:absolute;top:25px;left:calc(50% + 26px);width:calc(100% - 24px)}
+.home-steps li::before{border-top:3px dashed #c3d0e6}
+.home-steps li::after{height:3px;background:#1f4fa3;transform-origin:left top}
+
+/* home.js adds "animated" (wait at the start) and then "playing" (go) */
+.home-steps.animated .home-step-icon{animation:step-fill 0.4s both paused}
+.home-steps.animated li::after{animation:line-grow 1.5s linear both paused}
+.home-steps.animated li:nth-child(1)::after{animation-delay:0.4s}
+.home-steps.animated li:nth-child(2) .home-step-icon{animation-delay:1.9s}
+.home-steps.animated li:nth-child(2)::after{animation-delay:2.3s}
+.home-steps.animated li:nth-child(3) .home-step-icon{animation-delay:3.8s}
+.home-steps.playing .home-step-icon,.home-steps.playing li::after{animation-play-state:running}
+@keyframes step-fill{from{background:white;color:#1f4fa3}}
+@keyframes line-grow{from{transform:scaleX(0)}}
+.home-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.home-card{background:#f8fafe;border:1px solid #dae4f2;border-radius:18px;padding:20px}
+.home-card-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#e8f0fb;color:#1f4fa3;margin-bottom:14px}
+.home-section .home-note{margin-top:16px;font-size:14px}
+
+/* bottom panel */
+.home-page .home-footer{margin-top:64px;padding:0 22px;background:#e8f0fb;color:#4a5876;text-align:left;font-size:15px}
+.home-footer-columns{max-width:1116px;margin:0 auto;padding:48px 0 40px;display:grid;grid-template-columns:1.4fr 0.8fr 1.4fr 1fr;gap:32px}
+.home-footer h2{font-size:14px;color:#0f1f3d;margin-bottom:12px}
+.home-footer-columns p{margin-bottom:10px}
+.home-footer .home-footer-name{font-size:20px;font-weight:bold;color:#0f1f3d}
+.home-footer a{display:block;width:fit-content;color:#1f4fa3;text-decoration:none;padding:4px 0;margin-bottom:4px}
+.home-footer a:hover{text-decoration:underline}
+.home-footer p a{display:inline;padding:0}
+.home-footer-logo{width:110px;height:110px;margin-bottom:12px}
+.home-team{list-style:none;margin:0 0 10px;padding:0}
+.home-team li{margin-bottom:8px}
+.home-footer-end{max-width:1116px;margin:0 auto;padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #c3d0e6;font-size:14px}
+.home-page footer{margin-top:40px;color:#5b6a88}
+
+/* keyboard users can see where they are */
+.home-page a:focus-visible,.home-page button:focus-visible{outline:3px solid #1f4fa3;outline-offset:2px}
+
+/* tablets and phones */
+@media(max-width:900px){.home-banner{grid-template-columns:1fr}.home-pictures{min-height:0;aspect-ratio:4/3}.home-cards,.home-footer-columns{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.home-section-link{display:none}.home-words{padding:32px 24px}.home-words h1{font-size:30px}.home-steps,.home-cards,.home-footer-columns{grid-template-columns:1fr}.home-section{padding-top:40px}}
+/* on a phone the steps are in one column, so the line goes down instead of across */
+@media(max-width:650px){.home-steps{text-align:left}.home-steps li{padding-left:72px;min-height:80px}.home-step-icon{position:absolute;left:0;top:0;margin:0}
+.home-steps li:not(:last-child)::before,.home-steps li:not(:last-child)::after{top:52px;bottom:-28px;left:25px;width:3px;height:auto}
+.home-steps li::before{border-top:0;border-left:3px dashed #c3d0e6}
+@keyframes line-grow{from{transform:scaleY(0)}}}
+
+/* ===== Sign-in page (login.html) ===== */
+/* the menu that only the super admin sees */
+.login-page .nav-links{gap:2px;justify-content:flex-end}
+.login-page .nav-links a{color:#5b6a88;border-radius:10px;padding:8px 10px}
+.login-page .nav-links a.active,.login-page .nav-links a:hover{background:#e8f0fb;color:#1f4fa3}
+
+/* light blue box with the form and the picture */
+.login-box{max-width:1116px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;min-height:560px;background:#e8f0fb;border-radius:24px;overflow:hidden}
+.login-side{padding:40px;display:flex;flex-direction:column;justify-content:center}
+.login-picture{width:100%;height:100%;object-fit:cover}
+
+.login-page .message{margin-bottom:12px;font-weight:bold}
+
+/* white cards */
+.login-page .panel{border-color:#dae4f2;border-radius:18px;padding:28px}
+.login-page h1,.login-page h2{font-size:26px;margin:0 0 8px}
+.login-page .panel p{margin-bottom:8px}
+.login-page .login-text,.login-page .meta{color:#5b6a88;font-size:14px}
+.login-page .panel a{color:#1f4fa3}
+.login-page .form{margin:18px 0}
+.login-page .form label{color:#0f1f3d;font-size:14px}
+.login-page .form input{border-color:#8a9ab8;border-radius:12px;padding:12px;font-size:16px}
+.login-page .form input:focus{outline:3px solid #1f4fa3;outline-offset:1px}
+
+/* buttons */
+.login-page button{border-radius:12px;padding:12px 22px;font:inherit;font-size:15px;font-weight:bold}
+.login-page .primary,.login-page .secondary{background:#e8f0fb;color:#1f4fa3}
+.login-page .primary:hover,.login-page .secondary:hover{background:#d5e3f8}
+.login-page #login-form .primary{width:100%}
+
+/* tablets and phones: no picture, only the form */
+@media(max-width:900px){.login-page .home-bar{flex-wrap:wrap}.login-page .nav-links{justify-content:flex-start}.login-box{grid-template-columns:1fr;min-height:0;margin:0 22px}.login-picture{display:none}}
+@media(max-width:650px){.login-side{padding:16px}.login-page .panel{padding:20px}}

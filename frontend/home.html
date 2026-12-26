@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Voice Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+
+  <!-- 1. top bar -->
+  <header class="home-bar">
+    <a class="home-brand" href="home.html"><img src="images/logo.png" alt="">Student Voice Portal</a>
+    <nav class="home-links">
+      <a class="home-section-link" href="#how">How it works</a>
+      <a class="home-section-link" href="#features">Features</a>
+      <a class="home-section-link" href="#categories">Categories</a>
+      <a class="home-button" href="login.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="home-main">
+
+    <!-- 2. blue banner: words on the left, pictures on the right -->
+    <section class="home-banner">
+      <div class="home-words">
+        <h1>Raise your voice. Follow it until it's resolved.</h1>
+        <p>Send a complaint to the right person in your department and see every step.</p>
+        <a class="home-button home-button-white" href="login.html">Sign in</a>
+        <p class="home-hint">Students: use your @student.uet.edu.pk email.</p>
+      </div>
+
+      <div class="home-pictures">
+        <!-- home.js shows one picture at a time -->
+        <img class="home-picture showing" src="images/campus-gate.jpg" alt="The main gate of UET Lahore">
+        <img class="home-picture" src="images/cs-department.jpg" alt="The Computer Science and Engineering Department">
+        <img class="home-picture" src="images/lecture-theatres.jpg" alt="The New Lecture Theatres">
+        <img class="home-picture" src="images/cs-courtyard.jpg" alt="The courtyard inside the department">
+        <div class="home-controls">
+          <!-- two bars = pause, triangle = play. home.js changes which one is shown -->
+          <button id="pause-button" type="button" aria-label="Pause pictures">
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
+          <button class="home-dot active" type="button" aria-label="Picture 1"></button>
+          <button class="home-dot" type="button" aria-label="Picture 2"></button>
+          <button class="home-dot" type="button" aria-label="Picture 3"></button>
+          <button class="home-dot" type="button" aria-label="Picture 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. the three steps, joined by a line that fills from 1 to 3 -->
+    <section id="how" class="home-section">
+      <h2>How it works</h2>
+      <ol class="home-steps">
+        <li>
+          <span class="home-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg></span>
+          <h3>Submit</h3>
+          <p>Choose a category and write your complaint. You get a reference ID.</p>
+        </li>
+        <li>
+          <span class="home-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Track</h3>
+          <p>See who took your complaint and get a notification when it changes.</p>
+        </li>
+        <li>
+          <span class="home-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
+          <h3>Resolved</h3>
+          <p>Read the note that explains how your complaint was resolved.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. what the portal can do -->
+    <section id="features" class="home-section">
+      <h2>Features</h2>
+      <div class="home-cards">
+        <article class="home-card">
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <h3>Reaches the right person</h3>
+          <p>Your category decides who handles your complaint.</p>
+        </article>
+        <article class="home-card">
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg></span>
+          <h3>Reference ID</h3>
+          <p>Every complaint gets its own ID, so it is easy to find.</p>
+        </article>
+        <article class="home-card">
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Clear status</h3>
+          <p>Pending, In Review, Resolved or Rejected. You always know.</p>
+        </article>
+        <article class="home-card">
+          <span class="home-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></span>
+          <h3>Notifications</h3>
+          <p>You are told when your complaint is taken, resolved or rejected.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. the four categories -->
+    <section id="categories" class="home-section">
+      <h2>What you can report</h2>
+      <div class="home-cards">
+        <article class="home-card">
+          <h3>Discipline</h3>
+          <p>Behaviour, harassment, ragging and breaking university rules.</p>
+        </article>
+        <article class="home-card">
+          <h3>Scholarship</h3>
+          <p>Scholarships, fee concessions and financial aid.</p>
+        </article>
+        <article class="home-card">
+          <h3>General</h3>
+          <p>Classrooms, labs, Wi-Fi, hostel, transport and other issues.</p>
+        </article>
+        <article class="home-card">
+          <h3>Exam</h3>
+          <p>Exam schedules, papers, results and rechecking.</p>
+        </article>
+      </div>
+      <p class="home-note">Complaints against teachers are not accepted.</p>
+    </section>
+
+  </main>
+
+  <!-- 6. bottom panel -->
+  <footer class="home-footer">
+    <div class="home-footer-columns">
+      <div>
+        <img class="home-footer-logo" src="images/logo.png" alt="Department of Computer Science, UET Lahore">
+        <p class="home-footer-name">Student Voice Portal</p>
+        <p>Raise your voice and follow it until it's resolved.</p>
+      </div>
+      <nav aria-label="Portal links">
+        <h2>Portal</h2>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#categories">Categories</a>
+        <a href="login.html">Sign in</a>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <p>Department of Computer Science, UET Lahore</p>
+        <p>G.T. Road, Staff Houses, Engineering University, Lahore</p>
+        <p>Phone: <a href="tel:+924299029260">042-99029260</a></p>
+        <p>Registrar: <a href="mailto:registrar@uet.edu.pk">registrar@uet.edu.pk</a></p>
+        <p>Website: <a href="https://www.uet.edu.pk/">uet.edu.pk</a></p>
+      </div>
+      <div>
+        <h2>Project team</h2>
+        <ul class="home-team">
+          <li>Ayesha Fatima (Team Lead)</li>
+          <li>Luqman Butt</li>
+          <li>Uswa Nawaz</li>
+          <li>Tasbiha Shahbaz</li>
+          <li>Fareena Zafar</li>
+        </ul>
+        <a href="https://github.com/ayeshafatima222007/Student-Voice-Portal">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="home-footer-end">
+      <p>A student project of the Department of Computer Science.</p>
+      <p>© 2026 Student Voice Portal</p>
+    </div>
+  </footer>
+  <script src="js/home.js"></script>
+</body>
+</html>
