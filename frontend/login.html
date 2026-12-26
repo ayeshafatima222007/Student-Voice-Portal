@@ -3,85 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign in - Complaint Portal</title>
+  <title>Sign in - Student Voice Portal</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="header">
-    <div>
-      <p class="eyebrow">ACCOUNTS</p>
-      <h1>Sign in</h1>
-    </div>
-    <!-- shown only to the signed-in super admin -->
-    <div id="admin-nav" hidden>
+<body class="home-page login-page">
+
+  <!-- top bar, the same as on the home page -->
+  <header id="user-bar" class="home-bar">
+    <a class="home-brand" href="home.html"><img src="images/logo.png" alt="">Student Voice Portal</a>
+    <!-- students see a short menu -->
+    <div id="user-nav" hidden>
       <nav class="nav-links">
-        <a href="admin.html">Dashboard</a>
-        <a href="analytics.html">Analytics</a>
-        <a href="reports.html">Reports</a>
-        <a href="users.html">Users</a>
-        <a href="categories.html">Categories</a>
-        <a href="accounts.html">Student accounts</a>
-        <a href="subadmins.html">Sub admin accounts</a>
+        <a id="home-link" href="index.html">My complaints</a>
         <a href="notifications.html">Notifications <span data-unread></span></a>
-        <a href="login.html" class="active">My account</a>
+        <a href="login.html#password" class="active">Change password</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <p id="global-message" class="message" role="status"></p>
+  <!-- a signed-in super admin or sub admin gets this bar and the side menu instead, filled by admin-menu.js -->
+  <header id="admin-bar" class="admin-bar" hidden></header>
+  <div class="admin-layout">
+  <aside id="admin-nav" class="admin-menu" hidden></aside>
 
-    <!-- shown when nobody is signed in -->
-    <section id="login-panel" class="panel">
-      <h2>Sign in</h2>
-      <form id="login-form" class="form">
-        <label>
-          Email
-          <input type="email" id="login-email" required>
-        </label>
-        <label>
-          Password
-          <input type="password" id="login-password" required>
-        </label>
-        <button class="primary" type="submit">Sign in</button>
-      </form>
-    </section>
+  <!-- light blue box: the form on the left, a picture on the right -->
+  <main id="login-box" class="login-box">
+    <div class="login-side">
+      <p id="global-message" class="message" role="status"></p>
 
-    <!-- shown after signing in -->
-    <section id="account-panel" class="panel" hidden>
-      <h2>Signed in as <span id="user-name"></span></h2>
-      <p id="user-details" class="meta"></p>
-            <p><a id="home-link" href="login.html">Open my page</a></p>
-      <p><a id="accounts-link" href="accounts.html" hidden>Manage student accounts</a></p>
-      <p><a id="subadmins-link" href="subadmins.html" hidden>Manage sub admin accounts</a></p>
-      <div class="card-actions">
-        <button id="change-button" class="secondary" type="button">Change password</button>
-        <button id="logout-button" class="danger" type="button">Sign out</button>
-      </div>
-    </section>
+      <!-- shown when nobody is signed in -->
+      <section id="login-panel" class="panel">
+        <h1>Sign in</h1>
+        <p class="login-text">Students: use your @student.uet.edu.pk email.</p>
+        <form id="login-form" class="form">
+          <label>
+            Email
+            <input type="email" id="login-email" autocomplete="username" required>
+          </label>
+          <label>
+            Password
+            <input type="password" id="login-password" autocomplete="current-password" required>
+          </label>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+        <p class="login-text">Forgot your password? Ask the super admin to reset it.</p>
+      </section>
 
-    <!-- shown at first sign-in, or with the Change password button -->
-    <section id="password-panel" class="panel" hidden>
-      <h2>Change password</h2>
-      <p id="first-time-note" class="meta">You are using a temporary password. Please set your own.</p>
-      <form id="password-form" class="form">
-        <label>
-          Current password
-          <input type="password" id="old-password" required>
-        </label>
-        <label>
-          New password (at least 8 characters, with a letter and a number)
-          <input type="password" id="new-password" required minlength="8" maxlength="50">
-        </label>
-        <button class="primary" type="submit">Save new password</button>
-        <button id="later-button" class="secondary" type="button">Change later</button>
-      </form>
-    </section>
+      <!-- shown at first sign-in, or from Change password in the menu -->
+      <section id="password-panel" class="panel" hidden>
+        <h2>Change password</h2>
+        <p id="first-time-note" class="login-text">You are using a temporary password. Please set your own.</p>
+        <form id="password-form" class="form">
+          <label>
+            Current password
+            <input type="password" id="old-password" autocomplete="current-password" required>
+          </label>
+          <label>
+            New password <small>(at least 8 characters, with a letter and a number)</small>
+            <input type="password" id="new-password" autocomplete="new-password" required minlength="8" maxlength="50">
+          </label>
+          <button class="primary" type="submit">Save new password</button>
+        </form>
+      </section>
+
+      <!-- who is signed in, and the Sign out button -->
+      <section id="account-panel" class="panel" hidden>
+        <div class="row-between">
+          <div>
+            <strong id="user-name"></strong>
+            <p id="user-details" class="meta"></p>
+          </div>
+          <button id="logout-button" class="danger" type="button">Sign out</button>
+        </div>
+      </section>
+    </div>
+
+    <img class="login-picture" src="images/cs-department.jpg" alt="The Computer Science and Engineering Department">
   </main>
+  </div>
 
-  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
   <script src="js/api.js"></script>
   <script src="js/notification-count.js"></script>
+  <script src="js/admin-menu.js"></script>
   <script src="js/login.js"></script>
 </body>
 </html>

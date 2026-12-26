@@ -147,7 +147,7 @@ async function startPage() {
     document.getElementById("admin-view").hidden = false;
     document.getElementById("report-form").addEventListener("submit", showReport);
   } catch (err) {
-    showMessage(err.message + " Open 'My account' and sign in as the super admin.", true);
+    showMessage(err.message + " Open 'Change password' and sign in as the super admin.", true);
   }
 }
 

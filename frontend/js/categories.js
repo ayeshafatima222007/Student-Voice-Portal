@@ -17,7 +17,7 @@ function escapeHtml(value) {
 // show every category with a box for its description
 function renderCategories() {
   document.getElementById("categories-list").innerHTML = categories.map(c => `
-    <article class="complaint-card">
+    <article class="complaint-card category">
       <h3>${escapeHtml(c.name)}</h3>
       <form class="form" onsubmit="saveDescription(event, ${c.id})">
         <label>
@@ -66,7 +66,7 @@ async function startPage() {
     document.getElementById("admin-view").hidden = false;
     await loadCategories();
   } catch (err) {
-    showMessage(err.message + " Open 'My account' and sign in as the super admin.", true);
+    showMessage(err.message + " Open 'Change password' and sign in as the super admin.", true);
   }
 }
 

@@ -1,5 +1,13 @@
 let categories = [];
 let complaints = [];
+
+// how each status is written on the page
+const STATUS_NAMES = {
+  PENDING: "Pending",
+  IN_REVIEW: "In Review",
+  RESOLVED: "Resolved",
+  REJECTED: "Rejected"
+};
  
 // show a message at the top of the page
 function showMessage(msg, isError = false) {
@@ -22,7 +30,7 @@ function showSignedOut() {
  
 // show the student's name, the form and their complaints
 async function showSignedIn(user) {
-  // only students use this page, everyone else goes to the account page
+  // only students use this page, everyone else goes to their own page
   if (user.role !== "STUDENT") {
     window.location.href = "login.html";
     return;
@@ -51,6 +59,45 @@ function formatDate(value) {
   return value ? new Date(value).toLocaleString() : "";
 }
 
+// show one tab: "list" is My complaints, "add" is Add a complaint
+function showTab(name) {
+  const isAdd = name === "add";
+  const addTab = document.getElementById("add-tab");
+  const listTab = document.getElementById("list-tab");
+  document.getElementById("add-section").hidden = !isAdd;
+  document.getElementById("list-section").hidden = isAdd;
+  addTab.classList.toggle("active", isAdd);
+  listTab.classList.toggle("active", !isAdd);
+  // tells screen readers which tab is open
+  addTab.setAttribute("aria-pressed", isAdd);
+  listTab.setAttribute("aria-pressed", !isAdd);
+}
+
+// one number card for each status (0 when there are none)
+function renderCounts(counts) {
+  document.getElementById("status-counts").innerHTML = Object.keys(STATUS_NAMES)
+    .map(status => `<div class="app-number ${status}"><strong>${counts[status] || 0}</strong>${STATUS_NAMES[status]}</div>`)
+    .join("");
+}
+
+// the line that shows how far a complaint has come
+function progressLine(status) {
+  const isClosed = status === "RESOLVED" || status === "REJECTED";
+  const isTaken = isClosed || status === "IN_REVIEW";
+  let lastStep = '<li>Resolved</li>';
+  if (status === "RESOLVED") {
+    lastStep = '<li class="done">Resolved</li>';
+  }
+  if (status === "REJECTED") {
+    lastStep = '<li class="done rejected">Rejected</li>';
+  }
+  return `<ol class="app-progress">
+        <li class="done">Submitted</li>
+        <li class="${isTaken ? "done" : ""}">In Review</li>
+        ${lastStep}
+      </ol>`;
+}
+
 // show the signed-in student's complaints as cards
 function renderMyComplaints() {
   const box = document.getElementById("my-complaints");
@@ -62,10 +109,11 @@ function renderMyComplaints() {
  
   box.innerHTML = complaints.map(item => {
     return `<article class="complaint-card">
-      <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
+      <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(STATUS_NAMES[item.status] || item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
+      ${progressLine(item.status)}
       <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Taken by: ${escapeHtml(item.assignee_name || "Nobody yet")} · Created: ${escapeHtml(formatDate(item.created_at))}</div>
-      ${item.resolution_note ? `<div class="meta">Resolution note: ${escapeHtml(item.resolution_note)}</div>` : ""}
+      ${item.resolution_note ? `<div class="app-note"><strong>Resolution note:</strong> ${escapeHtml(item.resolution_note)}</div>` : ""}
     </article>`;
   }).join("");
 }
@@ -94,10 +142,7 @@ async function loadStudentData() {
       limitText += " You can submit a new complaint when one of them is resolved or rejected.";
     }
     document.getElementById("limit-line").textContent = limitText;
-    // show how many complaints are in each status (0 when there are none)
-    const counts = summary.by_status;
-    document.getElementById("status-counts").textContent =
-      `Pending ${counts.PENDING || 0} · In Review ${counts.IN_REVIEW || 0} · Resolved ${counts.RESOLVED || 0} · Rejected ${counts.REJECTED || 0}`;
+    renderCounts(summary.by_status);
     renderMyComplaints();
   } catch (err) {
     showMessage(err.message, true);
@@ -159,18 +204,25 @@ async function handleComplaintSubmit(e) {
     });
  
     e.target.reset();
+    showCategoryHelp();
     await loadStudentData();
+    // open the list, so the student sees the new complaint
+    showTab("list");
     showMessage(`Complaint submitted. Ref ID: ${created.ref_id}`);
   } catch (err) {
     showMessage(err.message, true);
   } finally {
     button.disabled = false;
+    // the message is at the top of the page, so go up to it
+    window.scrollTo(0, 0);
   }
 }
  
 // start the page
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("complaint-category").addEventListener("change", showCategoryHelp);
+  document.getElementById("list-tab").addEventListener("click", () => showTab("list"));
+  document.getElementById("add-tab").addEventListener("click", () => showTab("add"));
   document.getElementById("logout-button").addEventListener("click", handleLogout);
   document.getElementById("complaint-form").addEventListener("submit", handleComplaintSubmit);
   loadCategories();

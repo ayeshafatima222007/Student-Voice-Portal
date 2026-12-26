@@ -1,13 +1,5 @@
 // Member 5 (Luqman): the notifications page. Every signed-in person sees only their own.
 
-// the page each role goes back to (the same list as in login.js)
-const HOME_PAGES = {
-  STUDENT: "index.html",
-  FOCAL: "my-complaints.html",
-  GENERAL: "my-complaints.html",
-  EXAM: "my-complaints.html"
-};
-
 // show a message at the top of the page
 function showMessage(msg, isError = false) {
   const el = document.getElementById("global-message");
@@ -35,14 +27,14 @@ function renderNotifications(data) {
 
   const box = document.getElementById("notifications-list");
   if (data.notifications.length === 0) {
-    box.innerHTML = `<p class="meta">You have no notifications yet.</p>`;
+    box.innerHTML = `<p class="empty">You have no notifications yet.</p>`;
     return;
   }
   box.innerHTML = data.notifications.map(n => `
     <article class="complaint-card notification ${n.is_read ? "" : "unread"}">
       <p>${escapeHtml(n.message)}</p>
       <div class="meta">${escapeHtml(formatDate(n.created_at))} · ${n.is_read ? "Read" : "Unread"}</div>
-      ${n.is_read ? "" : `<button type="button" onclick="markRead(${n.id})">Mark as read</button>`}
+      ${n.is_read ? "" : `<button type="button" class="secondary" onclick="markRead(${n.id})">Mark as read</button>`}
     </article>
   `).join("");
 }
@@ -51,6 +43,8 @@ function renderNotifications(data) {
 async function loadNotifications() {
   const data = await api.get("/notifications");
   renderNotifications(data);
+  // the number in the menu changes too
+  showUnreadCount();
 }
 
 // mark one as read, then load the list again
@@ -78,16 +72,17 @@ async function markAllRead() {
 async function startPage() {
   try {
     const user = await api.get("/auth/me");
-    if (user.role === "ADMIN") {
-      document.getElementById("admin-nav").hidden = false;
-    } else {
-      document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
+    // students see the short menu at the top, all admins see the side menu
+    if (user.role === "STUDENT") {
       document.getElementById("user-nav").hidden = false;
+    } else {
+      document.getElementById("user-bar").hidden = true;
+      drawAdminMenu(user.role);
     }
     await loadNotifications();
     document.getElementById("notifications-view").hidden = false;
   } catch (err) {
-    showMessage(err.message + " Open 'My account' and sign in.", true);
+    showMessage(err.message + " Open 'Change password' and sign in.", true);
   }
 }
 
