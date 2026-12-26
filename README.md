@@ -14,7 +14,14 @@ A simple, student-level FastAPI + MySQL + plain HTML/CSS/JS complaint management
 
 1. Create the database:
    - **New database:** run `backend/schema.sql`, then `backend/seed.sql` for sample data.
-   - **Existing database:** run `backend/database_changes.sql`. Its last part (Members 2 to 4) adds the `is_active` column and moves old Approved or unassigned In Review complaints back to Pending. Never run `seed.sql` on a database in use: it deletes all data.
+   - **Existing database:** make a backup, then run only these commands, once and in this order. Skip the first one if `users` already has the `is_active` column. Do not run the whole `database_changes.sql` file: it stops with an error when a column already exists.
+     ```sql
+     ALTER TABLE complaint_db.users ADD COLUMN is_active BOOLEAN NOT NULL DEFAULT TRUE;
+     UPDATE complaint_db.complaints SET status = 'PENDING', assignee_id = NULL WHERE status = 'APPROVED';
+     UPDATE complaint_db.complaints SET status = 'PENDING' WHERE status = 'IN_REVIEW' AND assignee_id IS NULL;
+     ALTER TABLE complaint_db.complaints MODIFY COLUMN status ENUM('PENDING', 'IN_REVIEW', 'RESOLVED', 'REJECTED') NOT NULL DEFAULT 'PENDING';
+     ```
+   - Never run `seed.sql` on a database in use: it deletes all data.
    - The `notifications` table is created by the backend when it starts, so it needs no SQL by hand.
 2. Copy `backend/.env.example` to `backend/.env` and set your MySQL details (`quote_plus` is used in `database.py`, so special characters like `@` in `DB_PASSWORD` work automatically).
 3. Install the backend:
