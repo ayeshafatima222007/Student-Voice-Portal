@@ -31,17 +31,21 @@
           <button id="hide-password" class="secondary" type="button">Hide</button>
         </section>
 
-        <div class="admin-search">
-            <input id="search-box" type="search" aria-label="Search users" placeholder="Search by name, email or registration number">
-            <select id="role-filter" aria-label="Role">
-              <option value="">All roles</option>
-              <option value="STUDENT">Student</option>
-              <option value="FOCAL">Focal person</option>
-              <option value="GENERAL">General admin</option>
-              <option value="EXAM">Exam admin</option>
-            </select>
+        <div class="admin-search with-view">
+          <input id="search-box" type="search" aria-label="Search users" placeholder="Search by name, email or registration number">
+          <select id="role-filter" aria-label="Role">
+            <option value="">All roles</option>
+            <option value="STUDENT">Student</option>
+            <option value="FOCAL">Focal person</option>
+            <option value="GENERAL">General admin</option>
+            <option value="EXAM">Exam admin</option>
+          </select>
+          <div class="view-buttons">
+            <button type="button" data-view="lines" title="One in each line" aria-label="One in each line"><svg><use href="#icon-list"/></svg></button>
+            <button type="button" data-view="big" title="Big view" aria-label="Big view"><svg><use href="#icon-overview"/></svg></button>
+          </div>
         </div>
-        <div id="users-list" class="complaint-list"></div>
+        <div id="users-list" class="complaint-list person-list"></div>
       </div>
     </main>
   </div>

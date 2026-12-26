@@ -27,6 +27,10 @@
         <div class="app-tabs">
           <button id="list-tab" class="app-tab active" type="button" data-tab="list-section" aria-pressed="true">All sub admins</button>
           <button id="add-tab" class="app-tab" type="button" data-tab="add-section" aria-pressed="false">Add a sub admin</button>
+          <div class="view-buttons">
+            <button type="button" data-view="lines" title="One in each line" aria-label="One in each line"><svg><use href="#icon-list"/></svg></button>
+            <button type="button" data-view="big" title="Big view" aria-label="Big view"><svg><use href="#icon-overview"/></svg></button>
+          </div>
         </div>
 
         <div id="add-section" hidden>
@@ -38,11 +42,11 @@
               <input id="add-name" required minlength="3">
             </label>
             <label>
-              Email (any email is allowed)
+              Email <small>(any email is allowed)</small>
               <input type="email" id="add-email" required>
             </label>
             <label>
-              Temporary password (at least 8 characters, with a letter and a number)
+              Temporary password <small>(at least 8 characters, with a letter and a number)</small>
               <input type="password" id="add-password" required minlength="8" maxlength="50" autocomplete="new-password">
             </label>
             <label>
@@ -86,7 +90,7 @@
           </form>
         </section>
 
-        <div id="subadmins-list" class="complaint-list"></div>
+        <div id="subadmins-list" class="complaint-list person-list"></div>
         </div>
       </div>
     </main>

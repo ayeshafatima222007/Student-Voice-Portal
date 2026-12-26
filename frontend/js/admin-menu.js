@@ -25,6 +25,7 @@ const ADMIN_MENU = [
 // the drawings of the icons. A page shows one with <svg><use href="#icon-bell"/></svg>
 const ADMIN_ICONS = `
   <svg class="admin-icon-list" aria-hidden="true">
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></symbol>
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="icon-overview" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="icon-complaint" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
@@ -132,6 +133,48 @@ function openTab(sectionId) {
 document.querySelectorAll("[data-tab]").forEach(button => {
   button.addEventListener("click", () => openTab(button.dataset.tab));
 });
+
+// ----- lists of people: Users, Student accounts and Sub admin accounts -----
+
+// "Zainab Fatima" becomes "ZF"
+function initials(name) {
+  return name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+}
+
+// one person. The same HTML is used for both views, style.css changes only the look.
+// details is the small grey line, status can be empty, buttons is ready HTML
+function personCard(person, details, status, buttons) {
+  return `
+    <article class="complaint-card person">
+      <span class="person-circle" aria-hidden="true">${escapeHtml(initials(person.name))}</span>
+      <div class="person-name">
+        <h3>${escapeHtml(person.name)}</h3>
+        <div class="meta">${escapeHtml(details)}</div>
+      </div>
+      <div class="person-email"><span>Email</span>${escapeHtml(person.email || "No login yet")}</div>
+      <div class="person-status">${status}</div>
+      <div class="card-actions">${buttons}</div>
+    </article>`;
+}
+
+// "lines" shows one person in each line, "big" shows three cards in a row.
+// The choice is saved, so it stays the same on the next page
+function showView(view) {
+  localStorage.setItem("people-view", view);
+  document.querySelectorAll(".person-list").forEach(list => {
+    list.classList.toggle("as-lines", view === "lines");
+  });
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.setAttribute("aria-pressed", button.dataset.view === view);
+  });
+}
+
+document.querySelectorAll("[data-view]").forEach(button => {
+  button.addEventListener("click", () => showView(button.dataset.view));
+});
+if (document.querySelector(".person-list")) {
+  showView(localStorage.getItem("people-view") || "big");
+}
 
 // notifications.html and login.html are also for students and sub admins,
 // so those two pages call drawAdminMenu() themselves, only for the super admin

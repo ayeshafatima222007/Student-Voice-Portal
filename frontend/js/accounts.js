@@ -27,15 +27,13 @@ function renderStudents() {
     box.innerHTML = '<p class="empty">No students yet.</p>';
     return;
   }
-  box.innerHTML = students.map(s => `
-    <article class="complaint-card">
-      <h3>${escapeHtml(s.name)}</h3>
-      <div class="meta">ID: ${s.id} · Reg no: ${escapeHtml(s.reg_no || "-")} · Email: ${escapeHtml(s.email || "No login yet")}</div>
-      <div class="card-actions">
-        <button class="secondary" onclick="openEdit(${s.id})">Edit</button>
-      </div>
-    </article>
-  `).join("");
+  // personCard() is in admin-menu.js. This list has no status, so that part is empty
+  box.innerHTML = students.map(s => personCard(
+    s,
+    `ID: ${s.id} · Reg no: ${s.reg_no || "-"}`,
+    "",
+    `<button class="secondary" onclick="openEdit(${s.id})">Edit</button>`
+  )).join("");
 }
 
 // get the student list from the API

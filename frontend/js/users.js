@@ -44,19 +44,19 @@ function renderUsers() {
     ? `<p class="meta">Showing ${shown.length} of ${filtered.length} users.</p>
        <button type="button" class="secondary" onclick="showMore()">Show ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more</button>`
     : "";
-  box.innerHTML = shown.map(u => `
-    <article class="complaint-card">
-      <h3>${escapeHtml(u.name)} <span class="status ${u.is_active ? "ACTIVE" : "SUSPENDED"}">${u.is_active ? "Active" : "Suspended"}</span></h3>
-      <div class="meta">Role: ${escapeHtml(roleName(u.role))} · Email: ${escapeHtml(u.email || "No login yet")}${u.reg_no ? ` · Reg no: ${escapeHtml(u.reg_no)}` : ""}</div>
-      <div class="card-actions">
-        ${u.is_active
-          ? `<button class="secondary" onclick="suspendUser(${u.id})">Suspend</button>`
-          : `<button class="primary" onclick="activateUser(${u.id})">Activate</button>`}
-        ${u.email ? `<button class="secondary" onclick="resetPassword(${u.id})">Reset password</button>` : ""}
-        <button class="danger" onclick="deleteUser(${u.id})">Delete</button>
-      </div>
-    </article>
-  `).join("") + more;
+  // personCard() is in admin-menu.js
+  box.innerHTML = shown.map(u => personCard(
+    u,
+    roleName(u.role) + (u.reg_no ? ` · ${u.reg_no}` : ""),
+    `<span class="status ${u.is_active ? "ACTIVE" : "SUSPENDED"}">${u.is_active ? "Active" : "Suspended"}</span>`,
+    `${u.is_active
+      ? `<button class="secondary" onclick="suspendUser(${u.id})">Suspend</button>`
+      : `<button class="primary" onclick="activateUser(${u.id})">Activate</button>`}
+     ${u.email
+      ? `<button class="secondary" onclick="resetPassword(${u.id})">Reset password</button>`
+      : `<button class="secondary" disabled title="No email is saved, so this person cannot sign in yet">Reset password</button>`}
+     <button class="danger" onclick="deleteUser(${u.id})">Delete</button>`
+  )).join("") + more;
 }
 
 function showMore() {

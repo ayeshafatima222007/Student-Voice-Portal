@@ -28,15 +28,13 @@ function renderSubadmins() {
     box.innerHTML = '<p class="empty">No sub admins yet.</p>';
     return;
   }
-  box.innerHTML = subadmins.map(s => `
-    <article class="complaint-card">
-      <h3>${escapeHtml(s.name)}</h3>
-      <div class="meta">ID: ${s.id} · Role: ${escapeHtml(roleName(s.role))} · Email: ${escapeHtml(s.email || "-")}</div>
-      <div class="card-actions">
-        <button class="secondary" onclick="openEdit(${s.id})">Edit</button>
-      </div>
-    </article>
-  `).join("");
+  // personCard() is in admin-menu.js. This list has no status, so that part is empty
+  box.innerHTML = subadmins.map(s => personCard(
+    s,
+    `ID: ${s.id} · ${roleName(s.role)}`,
+    "",
+    `<button class="secondary" onclick="openEdit(${s.id})">Edit</button>`
+  )).join("");
 }
 
 // get the sub admin list from the API
