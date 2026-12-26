@@ -8,58 +8,10 @@
 </head>
 <body class="home-page app-page admin-page">
 
-  <!-- the icons, drawn once here and used below with <use href="#name"> -->
-  <svg class="admin-icon-list" aria-hidden="true">
-    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="icon-overview" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
-    <symbol id="icon-complaint" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
-    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/></symbol>
-    <symbol id="icon-report" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
-    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1 1H5zM10 21h4"/></symbol>
-    <symbol id="icon-people" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2 .8 3 2.800 3 5.500"/></symbol>
-    <symbol id="icon-student" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c2 2.500 10 2.500 12 0v-4.500"/></symbol>
-    <symbol id="icon-staff" viewBox="0 0 24 24"><path d="M12 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
-    <symbol id="icon-category" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8zM8 8h.01"/></symbol>
-    <symbol id="icon-lock" viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-    <symbol id="icon-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol>
-    <symbol id="icon-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4 4"/></symbol>
-    <symbol id="icon-tick" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
-    <symbol id="icon-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  </svg>
-
-  <!-- top bar -->
-  <header class="admin-bar">
-    <button id="menu-button" type="button" aria-label="Show or hide the menu"><svg><use href="#icon-menu"/></svg></button>
-    <a class="home-brand" href="home.html"><img src="images/logo.png" alt="">Student Voice Portal</a>
-    <span id="page-name">Overview</span>
-    <a class="admin-bell" href="notifications.html" aria-label="Notifications"><svg><use href="#icon-bell"/></svg><span data-unread></span></a>
-  </header>
-
+  <!-- filled by admin-menu.js -->
+  <header id="admin-bar" class="admin-bar"></header>
   <div class="admin-layout">
-
-    <!-- side menu -->
-    <aside class="admin-menu">
-      <nav>
-        <p>Complaints</p>
-        <a id="overview-tab" href="#overview" class="active"><svg><use href="#icon-overview"/></svg>Overview</a>
-        <a id="discipline-tab" href="#discipline"><svg><use href="#icon-complaint"/></svg>Discipline complaints</a>
-        <a href="analytics.html"><svg><use href="#icon-chart"/></svg>Analytics</a>
-        <a href="reports.html"><svg><use href="#icon-report"/></svg>Reports</a>
-        <a href="notifications.html"><svg><use href="#icon-bell"/></svg>Notifications&nbsp;<span data-unread></span></a>
-        <p>People</p>
-        <a href="users.html"><svg><use href="#icon-people"/></svg>Users</a>
-        <a href="accounts.html"><svg><use href="#icon-student"/></svg>Student accounts</a>
-        <a href="subadmins.html"><svg><use href="#icon-staff"/></svg>Sub admin accounts</a>
-        <p>Settings</p>
-        <a href="categories.html"><svg><use href="#icon-category"/></svg>Categories</a>
-        <a href="login.html#password"><svg><use href="#icon-lock"/></svg>Change password</a>
-      </nav>
-      <div class="admin-me">
-        <strong data-my-name></strong>
-        <span>Super admin</span>
-        <button id="logout-button" type="button">Sign out</button>
-      </div>
-    </aside>
+    <aside id="admin-nav" class="admin-menu"></aside>
 
     <main class="admin-main">
       <p id="global-message" class="message" role="status"></p>
@@ -125,6 +77,7 @@
 
   <script src="js/api.js"></script>
   <script src="js/notification-count.js"></script>
+  <script src="js/admin-menu.js"></script>
   <script src="js/my-complaints.js"></script>
   <script src="js/admin.js"></script>
 </body>

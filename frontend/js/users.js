@@ -42,11 +42,11 @@ function renderUsers() {
   const shown = filtered.slice(0, shownCount);
   const more = filtered.length > shown.length
     ? `<p class="meta">Showing ${shown.length} of ${filtered.length} users.</p>
-       <button type="button" onclick="showMore()">Show ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more</button>`
+       <button type="button" class="secondary" onclick="showMore()">Show ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more</button>`
     : "";
   box.innerHTML = shown.map(u => `
     <article class="complaint-card">
-      <h3>${escapeHtml(u.name)} <span class="status ${u.is_active ? "ACTIVE" : "SUSPENDED"}">${u.is_active ? "ACTIVE" : "SUSPENDED"}</span></h3>
+      <h3>${escapeHtml(u.name)} <span class="status ${u.is_active ? "ACTIVE" : "SUSPENDED"}">${u.is_active ? "Active" : "Suspended"}</span></h3>
       <div class="meta">Role: ${escapeHtml(roleName(u.role))} · Email: ${escapeHtml(u.email || "No login yet")}${u.reg_no ? ` · Reg no: ${escapeHtml(u.reg_no)}` : ""}</div>
       <div class="card-actions">
         ${u.is_active

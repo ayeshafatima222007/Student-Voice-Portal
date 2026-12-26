@@ -60,6 +60,7 @@ async function handleAdd(e) {
     });
     e.target.reset();
     await loadStudents();
+    openTab("list-section");
     showMessage(`Account created for ${created.name}.`);
   } catch (err) {
     showMessage(err.message, true);

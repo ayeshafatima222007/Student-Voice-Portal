@@ -157,17 +157,6 @@ function rejectComplaint(id) {
   sendAction(`/complaints/${id}/reject`, {}, "Complaint rejected.");
 }
  
-// sign out, and forget the token even if the API call fails
-async function handleLogout() {
-  try {
-    await api.post("/auth/logout");
-  } catch (err) {
-    // nothing to do, the token is removed below anyway
-  }
-  localStorage.removeItem("token");
-  window.location.href = "login.html";
-}
-
 // admin.html is for the super admin, my-complaints.html is for the sub admins
 async function startPage() {
   const isAdminPage = window.location.pathname.endsWith("/admin.html");
@@ -182,10 +171,6 @@ async function startPage() {
     window.location.href = "login.html";
     return;
   }
-  // only pages with the new look have a place for the name
-  document.querySelectorAll("[data-my-name]").forEach(place => {
-    place.textContent = me.name;
-  });
   try {
     await loadComplaints();
   } catch (err) {
@@ -199,10 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-status]").forEach(card => {
     card.addEventListener("click", () => clickFilterCard(card));
   });
-  const logoutButton = document.getElementById("logout-button");
-  if (logoutButton) {
-    logoutButton.addEventListener("click", handleLogout);
-  }
   startPage();
 });
  

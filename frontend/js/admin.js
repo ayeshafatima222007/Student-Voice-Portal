@@ -1,4 +1,5 @@
-// This file runs the super admin page: the side menu, and the Overview numbers.
+// This file runs the super admin page: Overview or Discipline complaints, and the Overview numbers.
+// admin-menu.js draws the side menu.
 // my-complaints.js is loaded before it: it checks that the person is the super admin,
 // shows the Discipline complaints, and gives us showMessage(), escapeHtml() and STATUS_NAMES.
 
@@ -136,10 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!localStorage.getItem("token")) {
     return;
   }
-  // laptop: the button hides the menu. Phone: the button shows it. style.css does the rest
-  document.getElementById("menu-button").addEventListener("click", () => {
-    document.body.classList.toggle("menu-changed");
-  });
   window.addEventListener("hashchange", showSection);
   showSection();
   showGreeting();

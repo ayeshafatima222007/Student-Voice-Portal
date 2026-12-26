@@ -3,83 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Accounts - Complaint Portal</title>
+  <title>Student accounts - Student Voice Portal</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="header">
-    <div>
-      <p class="eyebrow">ADMINISTRATION</p>
-      <h1>Student Accounts</h1>
-    </div>
-    <nav class="nav-links">
-      <a href="admin.html">Dashboard</a>
-      <a href="analytics.html">Analytics</a>
-      <a href="reports.html">Reports</a>
-      <a href="users.html">Users</a>
-      <a href="categories.html">Categories</a>
-      <a href="accounts.html" class="active">Student accounts</a>
-      <a href="subadmins.html">Sub admin accounts</a>
-      <a href="notifications.html">Notifications <span data-unread></span></a>
-      <a href="login.html#password">Change password</a>
-    </nav>
-  </header>
+<body class="home-page app-page admin-page">
 
-  <main class="container">
-    <p id="global-message" class="message" role="status"></p>
+  <!-- filled by admin-menu.js -->
+  <header id="admin-bar" class="admin-bar"></header>
+  <div class="admin-layout">
+    <aside id="admin-nav" class="admin-menu"></aside>
 
-    <!-- shown only to the admin -->
-    <div id="admin-view" hidden>
-      <section class="panel">
-        <h2>Add a student</h2>
-        <form id="add-form" class="form">
-          <label>
-            Full name
-            <input id="add-name" required minlength="3">
-          </label>
-          <label>
-            Registration number
-            <input id="add-regno" required minlength="3">
-          </label>
-          <label>
-            Student email (ends with @student.uet.edu.pk)
-            <input type="email" id="add-email" required>
-          </label>
-          <label>
-            Temporary password (at least 8 characters, with a letter and a number)
-            <input type="password" id="add-password" required minlength="8" maxlength="50" autocomplete="new-password">
-          </label>
-          <button class="primary" type="submit">Create account</button>
-        </form>
+    <main class="admin-main">
+      <p id="global-message" class="message" role="status"></p>
+
+      <section class="admin-heading">
+        <h1>Student accounts</h1>
+        <p>Add a student, or change the details of an account.</p>
       </section>
 
-      <!-- shown after clicking Edit on a student -->
-      <section id="edit-panel" class="panel" hidden>
-        <h2>Edit student</h2>
-        <form id="edit-form" class="form">
-          <label>
-            Full name
-            <input id="edit-name" required minlength="3">
-          </label>
-          <label>
-            Registration number
-            <input id="edit-regno" required minlength="3">
-          </label>
-          <button class="primary" type="submit">Save changes</button>
-          <button id="cancel-edit" class="secondary" type="button">Cancel</button>
-        </form>
-      </section>
+      <!-- shown only to the admin -->
+      <div id="admin-view" hidden>
+        <!-- two tabs. openTab() in admin-menu.js shows one part and hides the other -->
+        <div class="app-tabs">
+          <button id="list-tab" class="app-tab active" type="button" data-tab="list-section" aria-pressed="true">All students</button>
+          <button id="add-tab" class="app-tab" type="button" data-tab="add-section" aria-pressed="false">Add a student</button>
+        </div>
 
-      <section class="panel">
-        <h2>All students</h2>
+        <div id="add-section" hidden>
+        <section class="panel">
+          <h2>Add a student</h2>
+          <form id="add-form" class="form">
+            <label>
+              Full name
+              <input id="add-name" required minlength="3">
+            </label>
+            <label>
+              Registration number
+              <input id="add-regno" required minlength="3">
+            </label>
+            <label>
+              Student email (ends with @student.uet.edu.pk)
+              <input type="email" id="add-email" required>
+            </label>
+            <label>
+              Temporary password (at least 8 characters, with a letter and a number)
+              <input type="password" id="add-password" required minlength="8" maxlength="50" autocomplete="new-password">
+            </label>
+            <button class="primary" type="submit">Create account</button>
+          </form>
+        </section>
+        </div>
+
+        <div id="list-section">
+        <!-- shown after clicking Edit on a student -->
+        <section id="edit-panel" class="panel" hidden>
+          <h2>Edit student</h2>
+          <form id="edit-form" class="form">
+            <label>
+              Full name
+              <input id="edit-name" required minlength="3">
+            </label>
+            <label>
+              Registration number
+              <input id="edit-regno" required minlength="3">
+            </label>
+            <div class="card-actions">
+              <button class="primary" type="submit">Save changes</button>
+              <button id="cancel-edit" class="secondary" type="button">Cancel</button>
+            </div>
+          </form>
+        </section>
+
         <div id="students-list" class="complaint-list"></div>
-      </section>
-    </div>
-  </main>
+        </div>
+      </div>
+    </main>
+  </div>
 
-  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
   <script src="js/api.js"></script>
   <script src="js/notification-count.js"></script>
+  <script src="js/admin-menu.js"></script>
   <script src="js/accounts.js"></script>
 </body>
 </html>

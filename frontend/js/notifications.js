@@ -35,14 +35,14 @@ function renderNotifications(data) {
 
   const box = document.getElementById("notifications-list");
   if (data.notifications.length === 0) {
-    box.innerHTML = `<p class="meta">You have no notifications yet.</p>`;
+    box.innerHTML = `<p class="empty">You have no notifications yet.</p>`;
     return;
   }
   box.innerHTML = data.notifications.map(n => `
     <article class="complaint-card notification ${n.is_read ? "" : "unread"}">
       <p>${escapeHtml(n.message)}</p>
       <div class="meta">${escapeHtml(formatDate(n.created_at))} · ${n.is_read ? "Read" : "Unread"}</div>
-      ${n.is_read ? "" : `<button type="button" onclick="markRead(${n.id})">Mark as read</button>`}
+      ${n.is_read ? "" : `<button type="button" class="secondary" onclick="markRead(${n.id})">Mark as read</button>`}
     </article>
   `).join("");
 }
@@ -51,6 +51,8 @@ function renderNotifications(data) {
 async function loadNotifications() {
   const data = await api.get("/notifications");
   renderNotifications(data);
+  // the number in the menu changes too
+  showUnreadCount();
 }
 
 // mark one as read, then load the list again
@@ -79,7 +81,8 @@ async function startPage() {
   try {
     const user = await api.get("/auth/me");
     if (user.role === "ADMIN") {
-      document.getElementById("admin-nav").hidden = false;
+      document.getElementById("user-bar").hidden = true;
+      drawAdminMenu();
     } else {
       document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
       document.getElementById("user-nav").hidden = false;

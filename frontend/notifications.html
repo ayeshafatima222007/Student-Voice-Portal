@@ -3,55 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notifications</title>
+  <title>Notifications - Student Voice Portal</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="header">
-    <div>
-      <p class="eyebrow">STUDENT VOICE PORTAL</p>
-      <h1>Notifications</h1>
-    </div>
-    <!-- the super admin sees the full admin menu -->
-    <!-- (the nav sits in a div, because the menu style would show a hidden nav anyway) -->
-    <div id="admin-nav" hidden>
-    <nav class="nav-links">
-      <a href="admin.html">Dashboard</a>
-      <a href="analytics.html">Analytics</a>
-      <a href="reports.html">Reports</a>
-      <a href="users.html">Users</a>
-      <a href="categories.html">Categories</a>
-      <a href="accounts.html">Student accounts</a>
-      <a href="subadmins.html">Sub admin accounts</a>
-      <a href="notifications.html" class="active">Notifications</a>
-      <a href="login.html#password">Change password</a>
-    </nav>
-    </div>
-    <!-- students and sub admins see a short menu -->
+<body class="home-page app-page">
+
+  <!-- top bar for students and sub admins -->
+  <header id="user-bar" class="home-bar">
+    <a class="home-brand" href="home.html"><img src="images/logo.png" alt="">Student Voice Portal</a>
     <div id="user-nav" hidden>
-    <nav class="nav-links">
-      <a id="home-link" href="login.html">My complaints</a>
-      <a href="notifications.html" class="active">Notifications</a>
-      <a href="login.html#password">Change password</a>
-    </nav>
+      <nav class="nav-links">
+        <a id="home-link" href="login.html">My complaints</a>
+        <a href="notifications.html" class="active">Notifications <span data-unread></span></a>
+        <a href="login.html#password">Change password</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <p id="global-message" class="message" role="status"></p>
+  <!-- the super admin gets this bar and the side menu instead, filled by admin-menu.js -->
+  <header id="admin-bar" class="admin-bar" hidden></header>
+  <div class="admin-layout">
+    <aside id="admin-nav" class="admin-menu" hidden></aside>
 
-    <!-- filled by notifications.js -->
-    <div id="notifications-view" hidden>
-      <section class="panel">
-        <h2 id="unread-line"></h2>
-        <button id="read-all-button" type="button" onclick="markAllRead()">Mark all as read</button>
-      </section>
-      <div id="notifications-list" class="complaint-list"></div>
-    </div>
-  </main>
+    <main class="app-main admin-main">
+      <p id="global-message" class="message" role="status"></p>
 
-  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+      <!-- filled by notifications.js -->
+      <div id="notifications-view" hidden>
+        <section class="admin-heading row-between">
+          <div>
+            <h1>Notifications</h1>
+            <p id="unread-line"></p>
+          </div>
+          <button id="read-all-button" class="secondary" type="button" onclick="markAllRead()">Mark all as read</button>
+        </section>
+        <div id="notifications-list" class="complaint-list"></div>
+      </div>
+    </main>
+  </div>
+
   <script src="js/api.js"></script>
+  <script src="js/notification-count.js"></script>
+  <script src="js/admin-menu.js"></script>
   <script src="js/notifications.js"></script>
 </body>
 </html>
