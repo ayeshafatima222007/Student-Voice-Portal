@@ -40,14 +40,13 @@ function showSignedIn(user) {
   currentUser = user;
   document.getElementById("user-name").textContent = user.name;
   document.getElementById("user-details").textContent = `${user.role} · ${user.email}`;
-  document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
-  // the super admin sees the side menu, everyone else the short one
+  // students see the short menu at the top, all admins see the side menu
   // with a temporary password there is no menu, because it must be changed first
-  if (user.role === "ADMIN" && !user.must_change_password) {
+  if (user.role !== "STUDENT" && !user.must_change_password) {
     document.getElementById("user-bar").hidden = true;
-    drawAdminMenu();
+    drawAdminMenu(user.role);
   }
-  document.getElementById("user-nav").hidden = user.role === "ADMIN" || user.must_change_password;
+  document.getElementById("user-nav").hidden = user.role !== "STUDENT" || user.must_change_password;
   document.getElementById("login-panel").hidden = true;
   document.getElementById("account-panel").hidden = false;
   document.getElementById("first-time-note").hidden = !user.must_change_password;

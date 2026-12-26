@@ -171,8 +171,15 @@ async function startPage() {
     window.location.href = "login.html";
     return;
   }
+  // subadmin.js draws the menu and the overview of a sub admin
+  if (!isAdminPage) {
+    startSubAdminPage();
+  }
   try {
     await loadComplaints();
+    if (!isAdminPage) {
+      renderOverview();
+    }
   } catch (err) {
     showMessage(err.message, true);
   }

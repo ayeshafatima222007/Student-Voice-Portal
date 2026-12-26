@@ -3,42 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sub Admin - Complaint Portal</title>
+  <title>Sub admin - Student Voice Portal</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="header">
-    <div>
-      <p class="eyebrow">SUB ADMIN</p>
-      <h1>My Complaints</h1>
-    </div>
-    <nav class="nav-links">
-      <a href="notifications.html">Notifications <span data-unread></span></a>
-      <a href="login.html#password">Change password</a>
-    </nav>
-  </header>
+<body class="home-page app-page">
 
-  <main class="container">
-    <p id="global-message" class="message" role="status"></p>
-    <section class="panel">
-      <h2>Complaints of my category</h2>
-      <div class="inline-form">
-        <input id="search-box" type="search" placeholder="Search by reference ID, student or text">
-        <select id="status-filter">
-          <option value="">All statuses</option>
-          <option value="PENDING">Pending</option>
-          <option value="IN_REVIEW">In Review</option>
-          <option value="RESOLVED">Resolved</option>
-          <option value="REJECTED">Rejected</option>
-        </select>
+  <!-- filled by admin-menu.js, after we know which sub admin is signed in -->
+  <header id="admin-bar" class="admin-bar" hidden></header>
+  <div class="admin-layout">
+    <aside id="admin-nav" class="admin-menu" hidden></aside>
+
+    <main class="admin-main">
+      <p id="global-message" class="message" role="status"></p>
+
+      <!-- OVERVIEW: filled by subadmin.js -->
+      <div id="overview-section" hidden>
+        <section class="admin-banner">
+          <div>
+            <p id="today"></p>
+            <h1><span id="greeting">Welcome</span> <span data-my-name></span></h1>
+            <p id="total-line"></p>
+          </div>
+          <img src="images/campus-gate.jpg" alt="">
+        </section>
+
+        <div id="status-counts" class="admin-cards"></div>
+
+        <!-- left: what needs work now. Right: the circle -->
+        <div class="admin-panels">
+          <div>
+            <section class="panel">
+              <h2>Waiting to be taken</h2>
+              <div id="waiting-list"></div>
+            </section>
+            <section class="panel">
+              <h2>Taken by you</h2>
+              <div id="mine-list"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <h2>Share of each status</h2>
+            <div id="status-circle"></div>
+          </section>
+        </div>
       </div>
-    </section>
-    <div id="complaints-list" class="complaint-list"></div>
-  </main>
 
-  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+      <!-- COMPLAINTS OF MY CATEGORY: filled by my-complaints.js -->
+      <div id="complaints-section" hidden>
+        <section class="admin-heading">
+          <h1 id="list-title">My complaints</h1>
+          <p>Take a complaint first. Then resolve it with a note, or reject it.</p>
+        </section>
+
+        <!-- a click on a card shows only that status -->
+        <div class="admin-cards">
+          <button class="admin-card PENDING" type="button" data-status="PENDING"><svg><use href="#icon-clock"/></svg><span><strong>0</strong>Pending</span></button>
+          <button class="admin-card IN_REVIEW" type="button" data-status="IN_REVIEW"><svg><use href="#icon-search"/></svg><span><strong>0</strong>In Review</span></button>
+          <button class="admin-card RESOLVED" type="button" data-status="RESOLVED"><svg><use href="#icon-tick"/></svg><span><strong>0</strong>Resolved</span></button>
+          <button class="admin-card REJECTED" type="button" data-status="REJECTED"><svg><use href="#icon-cross"/></svg><span><strong>0</strong>Rejected</span></button>
+        </div>
+
+        <div class="admin-search">
+          <input id="search-box" type="search" aria-label="Search complaints" placeholder="Search by reference ID, student or text">
+          <select id="status-filter" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="PENDING">Pending</option>
+            <option value="IN_REVIEW">In Review</option>
+            <option value="RESOLVED">Resolved</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
+        <div id="complaints-list" class="complaint-list"></div>
+      </div>
+    </main>
+  </div>
+
   <script src="js/api.js"></script>
   <script src="js/notification-count.js"></script>
+  <script src="js/admin-menu.js"></script>
   <script src="js/my-complaints.js"></script>
+  <script src="js/overview.js"></script>
+  <script src="js/subadmin.js"></script>
 </body>
 </html>

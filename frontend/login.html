@@ -11,17 +11,17 @@
   <!-- top bar, the same as on the home page -->
   <header id="user-bar" class="home-bar">
     <a class="home-brand" href="home.html"><img src="images/logo.png" alt="">Student Voice Portal</a>
-    <!-- students and sub admins see a short menu -->
+    <!-- students see a short menu -->
     <div id="user-nav" hidden>
       <nav class="nav-links">
-        <a id="home-link" href="login.html">My complaints</a>
+        <a id="home-link" href="index.html">My complaints</a>
         <a href="notifications.html">Notifications <span data-unread></span></a>
         <a href="login.html#password" class="active">Change password</a>
       </nav>
     </div>
   </header>
 
-  <!-- the signed-in super admin gets this bar and the side menu instead, filled by admin-menu.js -->
+  <!-- a signed-in super admin or sub admin gets this bar and the side menu instead, filled by admin-menu.js -->
   <header id="admin-bar" class="admin-bar" hidden></header>
   <div class="admin-layout">
   <aside id="admin-nav" class="admin-menu" hidden></aside>

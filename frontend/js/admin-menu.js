@@ -1,8 +1,8 @@
-// The top bar and the side menu of the super admin, for all of the super admin's pages.
+// The top bar and the side menu of the super admin and the sub admins.
 // To change the menu, change it here once and every page gets it.
 // A page needs <header id="admin-bar"> and <aside id="admin-nav">, and this file after api.js.
 
-// every link: the page, its icon and its words
+// every link of the super admin: the page, its icon and its words
 const ADMIN_MENU = [
   { title: "Complaints", links: [
     { page: "admin.html#overview", id: "overview-tab", icon: "icon-overview", text: "Overview" },
@@ -21,6 +21,27 @@ const ADMIN_MENU = [
     { page: "login.html#password", icon: "icon-lock", text: "Change password" }
   ] }
 ];
+
+// the category of each sub admin, and how each role is written under the name
+const SUB_ADMIN_CATEGORIES = { FOCAL: "Scholarship", GENERAL: "General", EXAM: "Exam" };
+const MENU_ROLE_NAMES = { ADMIN: "Super admin", FOCAL: "Focal person", GENERAL: "General admin", EXAM: "Exam admin" };
+
+// a sub admin has a shorter menu, with the name of their own category
+function getMenu(role) {
+  if (role === "ADMIN") {
+    return ADMIN_MENU;
+  }
+  return [
+    { title: "Complaints", links: [
+      { page: "my-complaints.html#overview", id: "overview-tab", icon: "icon-overview", text: "Overview" },
+      { page: "my-complaints.html#complaints", id: "complaints-tab", icon: "icon-complaint", text: SUB_ADMIN_CATEGORIES[role] + " complaints" },
+      { page: "notifications.html", icon: "icon-bell", text: "Notifications" }
+    ] },
+    { title: "Settings", links: [
+      { page: "login.html#password", icon: "icon-lock", text: "Change password" }
+    ] }
+  ];
+}
 
 // the drawings of the icons. A page shows one with <svg><use href="#icon-bell"/></svg>
 const ADMIN_ICONS = `
@@ -52,11 +73,12 @@ function menuLink(link) {
     <svg><use href="#${link.icon}"/></svg>${link.text}${unread}</a>`;
 }
 
-// draw the top bar and the side menu
-function drawAdminMenu() {
+// draw the top bar and the side menu for this role
+function drawAdminMenu(role) {
+  const groups = getMenu(role);
   document.body.classList.add("admin-page");
 
-  const allLinks = ADMIN_MENU.flatMap(group => group.links);
+  const allLinks = groups.flatMap(group => group.links);
   const openLink = allLinks.find(link => window.location.pathname.endsWith("/" + link.page.split("#")[0]));
   const bar = document.getElementById("admin-bar");
   bar.innerHTML = `${ADMIN_ICONS}
@@ -68,10 +90,10 @@ function drawAdminMenu() {
 
   const menu = document.getElementById("admin-nav");
   menu.innerHTML = `
-    <nav>${ADMIN_MENU.map(group => `<p>${group.title}</p>${group.links.map(menuLink).join("")}`).join("")}</nav>
+    <nav>${groups.map(group => `<p>${group.title}</p>${group.links.map(menuLink).join("")}`).join("")}</nav>
     <div id="admin-me" class="admin-me" hidden>
       <strong data-my-name></strong>
-      <span>Super admin</span>
+      <span>${MENU_ROLE_NAMES[role]}</span>
       <button id="menu-logout-button" type="button">Sign out</button>
     </div>`;
   menu.hidden = false;
@@ -81,7 +103,7 @@ function drawAdminMenu() {
     document.body.classList.toggle("menu-changed");
   });
   document.getElementById("menu-logout-button").addEventListener("click", signOutAdmin);
-  showAdminName();
+  showAdminName(role);
 
   // pages that draw the menu late (after asking who is signed in) need the unread number now
   if (document.readyState !== "loading") {
@@ -90,13 +112,13 @@ function drawAdminMenu() {
 }
 
 // write the super admin's name in the menu, and in every place marked with data-my-name
-async function showAdminName() {
+async function showAdminName(role) {
   if (!localStorage.getItem("token")) {
     return;
   }
   try {
     const user = await api.get("/auth/me");
-    if (user.role !== "ADMIN") {
+    if (user.role !== role) {
       return;
     }
     document.querySelectorAll("[data-my-name]").forEach(place => {
@@ -176,8 +198,8 @@ if (document.querySelector(".person-list")) {
   showView(localStorage.getItem("people-view") || "big");
 }
 
-// notifications.html and login.html are also for students and sub admins,
-// so those two pages call drawAdminMenu() themselves, only for the super admin
+// notifications.html, login.html and my-complaints.html are for more than one role,
+// so they first ask who is signed in and then call drawAdminMenu() themselves
 if (document.body.classList.contains("admin-page")) {
-  drawAdminMenu();
+  drawAdminMenu("ADMIN");
 }

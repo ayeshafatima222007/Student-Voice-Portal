@@ -1,13 +1,5 @@
 // Member 5 (Luqman): the notifications page. Every signed-in person sees only their own.
 
-// the page each role goes back to (the same list as in login.js)
-const HOME_PAGES = {
-  STUDENT: "index.html",
-  FOCAL: "my-complaints.html",
-  GENERAL: "my-complaints.html",
-  EXAM: "my-complaints.html"
-};
-
 // show a message at the top of the page
 function showMessage(msg, isError = false) {
   const el = document.getElementById("global-message");
@@ -80,12 +72,12 @@ async function markAllRead() {
 async function startPage() {
   try {
     const user = await api.get("/auth/me");
-    if (user.role === "ADMIN") {
-      document.getElementById("user-bar").hidden = true;
-      drawAdminMenu();
-    } else {
-      document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
+    // students see the short menu at the top, all admins see the side menu
+    if (user.role === "STUDENT") {
       document.getElementById("user-nav").hidden = false;
+    } else {
+      document.getElementById("user-bar").hidden = true;
+      drawAdminMenu(user.role);
     }
     await loadNotifications();
     document.getElementById("notifications-view").hidden = false;
