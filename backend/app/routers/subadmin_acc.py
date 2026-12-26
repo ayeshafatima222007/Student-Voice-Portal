@@ -1,3 +1,4 @@
+import re
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -5,6 +6,7 @@ from ..database import get_db
 from ..models import User
 from ..schemas import SubAdminCreate, SubAdminUpdate, StudentAccountOut
 from .auth import require_role, hash_password
+from .user_management import release_taken_complaints
 
 router = APIRouter(prefix="/accounts/subadmins", tags=["Sub Admin Accounts"])
 
@@ -12,11 +14,14 @@ router = APIRouter(prefix="/accounts/subadmins", tags=["Sub Admin Accounts"])
 SUB_ADMIN_ROLES = ["FOCAL", "GENERAL", "EXAM"]
 
 
-# any email is allowed for a sub admin, we only check that it looks like an email
+# any email is allowed for a sub admin, we only check that it looks like an email:
+# letters, numbers and . _ % + - before the @, and a domain like uet.edu.pk after it
+EMAIL_PATTERN = re.compile(r"^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$")
+
+
 def clean_email(email):
     email = email.strip().lower()
-    name, at, domain = email.partition("@")
-    if not name or not at or "." not in domain or domain.startswith(".") or domain.endswith("."):
+    if not EMAIL_PATTERN.match(email):
         raise HTTPException(status_code=400, detail="Enter a valid email.")
     return email
 
@@ -84,7 +89,12 @@ def update_subadmin(subadmin_id: int, payload: SubAdminUpdate, db: Session = Dep
         subadmin.auth_token = None
 
     if payload.role is not None:
-        subadmin.role = clean_role(payload.role)
+        new_role = clean_role(payload.role)
+        if new_role != subadmin.role:
+            # with a new role this person cannot close the complaints of the old category,
+            # so those complaints go back to the shared list of that category
+            release_taken_complaints(db, subadmin.id)
+            subadmin.role = new_role
 
     db.commit()
     db.refresh(subadmin)

@@ -45,3 +45,26 @@ footer{text-align:center;padding:24px;color:#8995a5;font-size:12px}
 .filter-bar{margin:0 0 16px}
 /* a very long word must wrap inside the card, not stretch the page */
 .complaint-card h3,.complaint-card p,.complaint-card .meta{overflow-wrap:anywhere}
+/* Member 4: tables on the super admin pages */
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:14px}
+.data-table th,.data-table td{text-align:left;padding:10px;border-bottom:1px solid #e0e6ef}
+.data-table th{color:#526176;font-size:12px}
+.data-table .total-row td{font-weight:bold}
+.status.ACTIVE{background:#e2f5e9;color:#216b3f}
+.status.SUSPENDED{background:#ffebeb;color:#a52e2e}
+.temp-password{font-family:monospace;font-size:20px;letter-spacing:1px}
+
+/* Member 5: number boxes on the analytics page */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat-box{border:1px solid #e0e6ef;border-radius:9px;padding:12px 14px}
+.stat-box .meta{margin:0}
+.stat-number{font-size:24px;font-weight:bold;margin:6px 0 0}
+
+/* Member 5: reports page. When printing, hide the menu, the form and the buttons */
+.report-table td{vertical-align:top}
+@media print{.header .nav-links,.no-print{display:none !important}body{background:white}.panel{border:none;padding:0}}
+
+/* Member 5: notifications. Unread ones have a blue line on the left */
+.notification p{margin:0 0 6px}
+.notification.unread{border-left:4px solid #225f9b;background:#f5f9ff}

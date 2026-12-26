@@ -4,12 +4,13 @@ USE complaint_db;
 CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   role VARCHAR(30) NOT NULL,
-  reg_no VARCHAR(50) NULL,
+  reg_no VARCHAR(50) NULL UNIQUE,
   name VARCHAR(150) NOT NULL,
   email VARCHAR(150) NULL UNIQUE,
   password_hash VARCHAR(255) NULL,
   must_change_password BOOLEAN NOT NULL DEFAULT TRUE,
   auth_token VARCHAR(64) NULL UNIQUE,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT chk_student_email CHECK (role <> 'STUDENT' OR email LIKE '_%@student.uet.edu.pk')
@@ -28,9 +29,8 @@ CREATE TABLE IF NOT EXISTS complaints (
   user_id INT UNSIGNED NULL,
   category_id INT UNSIGNED NULL,
   description TEXT NOT NULL,
-  status ENUM('PENDING', 'APPROVED', 'IN_REVIEW', 'RESOLVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
+  status ENUM('PENDING', 'IN_REVIEW', 'RESOLVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
   ref_id VARCHAR(40) NOT NULL UNIQUE,
-  assigned_role VARCHAR(30) NULL,
   assignee_id INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -51,4 +51,18 @@ CREATE TABLE IF NOT EXISTS complaint_resolve_history (
   CONSTRAINT fk_resolve_student FOREIGN KEY (student_id) REFERENCES users(id),
   CONSTRAINT fk_resolve_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(id),
   CONSTRAINT fk_resolve_resolver FOREIGN KEY (resolver_id) REFERENCES users(id)
+);
+
+-- Member 5: notifications. One message for one person.
+-- ON DELETE CASCADE: deleting a user or a complaint also deletes their notifications.
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  complaint_id INT UNSIGNED NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  is_read BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_notifications_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_notifications_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(id) ON DELETE CASCADE
 );

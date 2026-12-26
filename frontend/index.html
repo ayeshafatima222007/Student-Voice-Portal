@@ -13,8 +13,9 @@
       <h1>Complaint Management Portal</h1>
     </div>
     <nav class="nav-links">
-      <a href="index.html" class="active">Student / Public</a>
-      <a href="admin.html">Admin</a>
+      <a href="index.html" class="active">My complaints</a>
+      <a href="notifications.html">Notifications <span data-unread></span></a>
+      <a href="login.html">My account</a>
     </nav>
   </header>
 
@@ -38,6 +39,7 @@
             Category
             <select id="complaint-category" required></select>
           </label>
+          <p id="category-help" class="meta"></p>
           <label>
             Complaint description
             <textarea id="description" rows="4" required minlength="5" maxlength="2000" placeholder="Describe your complaint..."></textarea>
@@ -56,6 +58,7 @@
 
   <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
   <script src="js/api.js"></script>
+  <script src="js/notification-count.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>

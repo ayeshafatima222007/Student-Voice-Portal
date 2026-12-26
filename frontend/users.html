@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>User Management</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="admin.html">Dashboard</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="reports.html">Reports</a>
+      <a href="users.html" class="active">Users</a>
+      <a href="categories.html">Categories</a>
+      <a href="accounts.html">Student accounts</a>
+      <a href="subadmins.html">Sub admin accounts</a>
+      <a href="notifications.html">Notifications <span data-unread></span></a>
+      <a href="login.html">My account</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- shown only to the super admin -->
+    <div id="admin-view" hidden>
+      <!-- shown once after Reset password -->
+      <section id="password-panel" class="panel" hidden>
+        <h2>New temporary password for <span id="password-name"></span></h2>
+        <p id="temp-password" class="temp-password"></p>
+        <p class="meta">Give it to the person now. It is not shown again. They must change it after signing in.</p>
+        <button id="hide-password" class="secondary" type="button">Hide</button>
+      </section>
+
+      <section class="panel">
+        <h2>Students and sub admins</h2>
+        <div class="inline-form">
+          <input id="search-box" type="search" placeholder="Search by name, email or registration number">
+          <select id="role-filter">
+            <option value="">All roles</option>
+            <option value="STUDENT">Student</option>
+            <option value="FOCAL">Focal person</option>
+            <option value="GENERAL">General admin</option>
+            <option value="EXAM">Exam admin</option>
+          </select>
+        </div>
+      </section>
+      <div id="users-list" class="complaint-list"></div>
+    </div>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/notification-count.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>

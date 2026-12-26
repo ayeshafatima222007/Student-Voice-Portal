@@ -37,8 +37,20 @@ function renderCategories() {
   document.getElementById("complaint-category").innerHTML = categories
     .map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
     .join("");
+  showCategoryHelp();
+}
+
+// under the dropdown, say what the chosen category is for
+function showCategoryHelp() {
+  const chosen = categories.find(c => String(c.id) === document.getElementById("complaint-category").value);
+  document.getElementById("category-help").textContent = chosen && chosen.description ? chosen.description : "";
 }
  
+// show the date in a friendly way
+function formatDate(value) {
+  return value ? new Date(value).toLocaleString() : "";
+}
+
 // show the signed-in student's complaints as cards
 function renderMyComplaints() {
   const box = document.getElementById("my-complaints");
@@ -52,7 +64,7 @@ function renderMyComplaints() {
     return `<article class="complaint-card">
       <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
-      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Taken by: ${escapeHtml(item.assignee_name || "Nobody yet")} · Created: ${escapeHtml(item.created_at || "")}</div>
+      <div class="meta">Category: ${escapeHtml(item.category_name || "Uncategorized")} · Taken by: ${escapeHtml(item.assignee_name || "Nobody yet")} · Created: ${escapeHtml(formatDate(item.created_at))}</div>
       ${item.resolution_note ? `<div class="meta">Resolution note: ${escapeHtml(item.resolution_note)}</div>` : ""}
     </article>`;
   }).join("");
@@ -158,6 +170,7 @@ async function handleComplaintSubmit(e) {
  
 // start the page
 document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("complaint-category").addEventListener("change", showCategoryHelp);
   document.getElementById("logout-button").addEventListener("click", handleLogout);
   document.getElementById("complaint-form").addEventListener("submit", handleComplaintSubmit);
   loadCategories();

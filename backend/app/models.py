@@ -19,6 +19,7 @@ class User(TimestampMixin, Base):
     password_hash = Column(String(255), nullable=True)
     must_change_password = Column(Boolean, nullable=False, default=True)
     auth_token = Column(String(64), nullable=True)
+    is_active = Column(Boolean, nullable=False, default=True)
 
 
 class ComplaintCategory(TimestampMixin, Base):
@@ -60,3 +61,14 @@ class ComplaintResolveHistory(TimestampMixin, Base):
     complaint = relationship("Complaint")
     student = relationship("User", foreign_keys=[student_id])
     resolver = relationship("User", foreign_keys=[resolver_id])
+
+
+# Member 5: one message for one person, for example "Your complaint SVP-AB12CD34 was resolved."
+class Notification(TimestampMixin, Base):
+    __tablename__ = "notifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    complaint_id = Column(Integer, ForeignKey("complaints.id", ondelete="CASCADE"), nullable=False)
+    message = Column(String(255), nullable=False)
+    is_read = Column(Boolean, nullable=False, default=False)

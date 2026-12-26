@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Reports</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="admin.html">Dashboard</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="reports.html" class="active">Reports</a>
+      <a href="users.html">Users</a>
+      <a href="categories.html">Categories</a>
+      <a href="accounts.html">Student accounts</a>
+      <a href="subadmins.html">Sub admin accounts</a>
+      <a href="notifications.html">Notifications <span data-unread></span></a>
+      <a href="login.html">My account</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- shown only to the super admin, filled by reports.js -->
+    <div id="admin-view" hidden>
+      <section class="panel no-print">
+        <h2>Make a report</h2>
+        <form id="report-form" class="inline-form">
+          <label>From <input id="start-date" type="date" required></label>
+          <label>To <input id="end-date" type="date" required></label>
+          <label>Category
+            <select id="report-category">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <button class="primary" type="submit">Show report</button>
+        </form>
+      </section>
+
+      <section id="report-result" class="panel" hidden>
+        <h2 id="report-title"></h2>
+        <p id="report-summary" class="meta"></p>
+        <div class="inline-form no-print">
+          <button type="button" onclick="window.print()">Print</button>
+          <button type="button" onclick="downloadCsv()">Download CSV (Excel)</button>
+        </div>
+        <div id="report-table" class="table-wrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="no-print">Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/notification-count.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

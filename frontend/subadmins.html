@@ -13,8 +13,15 @@
       <h1>Sub Admin Accounts</h1>
     </div>
     <nav class="nav-links">
-      <a href="login.html">My account</a>
+      <a href="admin.html">Dashboard</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="reports.html">Reports</a>
+      <a href="users.html">Users</a>
+      <a href="categories.html">Categories</a>
       <a href="accounts.html">Student accounts</a>
+      <a href="subadmins.html" class="active">Sub admin accounts</a>
+      <a href="notifications.html">Notifications <span data-unread></span></a>
+      <a href="login.html">My account</a>
     </nav>
   </header>
 
@@ -35,7 +42,7 @@
             <input type="email" id="add-email" required>
           </label>
           <label>
-            Temporary password (at least 8 characters)
+            Temporary password (at least 8 characters, with a letter and a number)
             <input type="password" id="add-password" required minlength="8" maxlength="50" autocomplete="new-password">
           </label>
           <label>
@@ -84,6 +91,7 @@
 
   <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
   <script src="js/api.js"></script>
+  <script src="js/notification-count.js"></script>
   <script src="js/subadmins.js"></script>
 </body>
 </html>

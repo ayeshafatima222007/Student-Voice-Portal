@@ -1,5 +1,14 @@
 const API_URL = "http://127.0.0.1:8000/api";
 
+// FastAPI sends a text for our own errors, and a list for a field that failed its check
+function errorText(detail) {
+  if (Array.isArray(detail)) {
+    const first = detail[0] || {};
+    return String(first.msg || "").replace(/^Value error, /, "");
+  }
+  return detail;
+}
+
 async function apiRequest(path, options = {}) {
   // send the saved token so the API knows who is signed in
   const token = localStorage.getItem("token");
@@ -16,7 +25,7 @@ async function apiRequest(path, options = {}) {
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.detail || "Something went wrong with the API.");
+    throw new Error(errorText(data.detail) || "Something went wrong with the API.");
   }
   return data;
 }

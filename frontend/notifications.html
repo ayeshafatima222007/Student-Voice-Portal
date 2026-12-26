@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">STUDENT VOICE PORTAL</p>
+      <h1>Notifications</h1>
+    </div>
+    <!-- the super admin sees the full admin menu -->
+    <!-- (the nav sits in a div, because the menu style would show a hidden nav anyway) -->
+    <div id="admin-nav" hidden>
+    <nav class="nav-links">
+      <a href="admin.html">Dashboard</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="reports.html">Reports</a>
+      <a href="users.html">Users</a>
+      <a href="categories.html">Categories</a>
+      <a href="accounts.html">Student accounts</a>
+      <a href="subadmins.html">Sub admin accounts</a>
+      <a href="notifications.html" class="active">Notifications</a>
+      <a href="login.html">My account</a>
+    </nav>
+    </div>
+    <!-- students and sub admins see a short menu -->
+    <div id="user-nav" hidden>
+    <nav class="nav-links">
+      <a id="home-link" href="login.html">My complaints</a>
+      <a href="notifications.html" class="active">Notifications</a>
+      <a href="login.html">My account</a>
+    </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- filled by notifications.js -->
+    <div id="notifications-view" hidden>
+      <section class="panel">
+        <h2 id="unread-line"></h2>
+        <button id="read-all-button" type="button" onclick="markAllRead()">Mark all as read</button>
+      </section>
+      <div id="notifications-list" class="complaint-list"></div>
+    </div>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

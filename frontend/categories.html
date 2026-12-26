@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Category Management</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="admin.html">Dashboard</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="reports.html">Reports</a>
+      <a href="users.html">Users</a>
+      <a href="categories.html" class="active">Categories</a>
+      <a href="accounts.html">Student accounts</a>
+      <a href="subadmins.html">Sub admin accounts</a>
+      <a href="notifications.html">Notifications <span data-unread></span></a>
+      <a href="login.html">My account</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- shown only to the super admin -->
+    <div id="admin-view" hidden>
+      <section class="panel">
+        <h2>The four categories</h2>
+        <p class="meta">The names are fixed. You can change only the description.</p>
+      </section>
+      <div id="categories-list" class="complaint-list"></div>
+    </div>
+  </main>
+
+  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+  <script src="js/api.js"></script>
+  <script src="js/notification-count.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>
