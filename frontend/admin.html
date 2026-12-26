@@ -3,60 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Super Admin Dashboard</title>
+  <title>Super admin dashboard - Student Voice Portal</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="header">
-    <div>
-      <p class="eyebrow">ADMINISTRATION</p>
-      <h1>Super Admin Dashboard</h1>
-    </div>
-    <nav class="nav-links">
-      <a href="admin.html" class="active">Dashboard</a>
-      <a href="analytics.html">Analytics</a>
-      <a href="reports.html">Reports</a>
-      <a href="users.html">Users</a>
-      <a href="categories.html">Categories</a>
-      <a href="accounts.html">Student accounts</a>
-      <a href="subadmins.html">Sub admin accounts</a>
-      <a href="notifications.html">Notifications <span data-unread></span></a>
-      <a href="login.html">My account</a>
-    </nav>
+<body class="home-page app-page admin-page">
+
+  <!-- the icons, drawn once here and used below with <use href="#name"> -->
+  <svg class="admin-icon-list" aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-overview" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="icon-complaint" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/></symbol>
+    <symbol id="icon-report" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1 1H5zM10 21h4"/></symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2 .8 3 2.800 3 5.500"/></symbol>
+    <symbol id="icon-student" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c2 2.500 10 2.500 12 0v-4.500"/></symbol>
+    <symbol id="icon-staff" viewBox="0 0 24 24"><path d="M12 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
+    <symbol id="icon-category" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8zM8 8h.01"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4 4"/></symbol>
+    <symbol id="icon-tick" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="icon-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <!-- top bar -->
+  <header class="admin-bar">
+    <button id="menu-button" type="button" aria-label="Show or hide the menu"><svg><use href="#icon-menu"/></svg></button>
+    <a class="home-brand" href="home.html"><img src="images/logo.png" alt="">Student Voice Portal</a>
+    <span id="page-name">Overview</span>
+    <a class="admin-bell" href="notifications.html" aria-label="Notifications"><svg><use href="#icon-bell"/></svg><span data-unread></span></a>
   </header>
 
-  <main class="container">
-    <p id="global-message" class="message" role="status"></p>
+  <div class="admin-layout">
 
-    <!-- filled by admin.js -->
-    <section class="panel">
-      <h2>Complaints by category and status</h2>
-      <div id="complaint-counts" class="table-wrap"></div>
-    </section>
-
-    <section class="panel">
-      <h2>Who holds each role</h2>
-      <div id="role-holders" class="table-wrap"></div>
-    </section>
-
-    <!-- filled by my-complaints.js -->
-    <section class="panel">
-      <h2>Discipline complaints</h2>
-      <div class="inline-form">
-        <input id="search-box" type="search" placeholder="Search by reference ID, student or text">
-        <select id="status-filter">
-          <option value="">All statuses</option>
-          <option value="PENDING">Pending</option>
-          <option value="IN_REVIEW">In Review</option>
-          <option value="RESOLVED">Resolved</option>
-          <option value="REJECTED">Rejected</option>
-        </select>
+    <!-- side menu -->
+    <aside class="admin-menu">
+      <nav>
+        <p>Complaints</p>
+        <a id="overview-tab" href="#overview" class="active"><svg><use href="#icon-overview"/></svg>Overview</a>
+        <a id="discipline-tab" href="#discipline"><svg><use href="#icon-complaint"/></svg>Discipline complaints</a>
+        <a href="analytics.html"><svg><use href="#icon-chart"/></svg>Analytics</a>
+        <a href="reports.html"><svg><use href="#icon-report"/></svg>Reports</a>
+        <a href="notifications.html"><svg><use href="#icon-bell"/></svg>Notifications&nbsp;<span data-unread></span></a>
+        <p>People</p>
+        <a href="users.html"><svg><use href="#icon-people"/></svg>Users</a>
+        <a href="accounts.html"><svg><use href="#icon-student"/></svg>Student accounts</a>
+        <a href="subadmins.html"><svg><use href="#icon-staff"/></svg>Sub admin accounts</a>
+        <p>Settings</p>
+        <a href="categories.html"><svg><use href="#icon-category"/></svg>Categories</a>
+        <a href="login.html#password"><svg><use href="#icon-lock"/></svg>Change password</a>
+      </nav>
+      <div class="admin-me">
+        <strong data-my-name></strong>
+        <span>Super admin</span>
+        <button id="logout-button" type="button">Sign out</button>
       </div>
-    </section>
-    <div id="complaints-list" class="complaint-list"></div>
-  </main>
+    </aside>
 
-  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
+    <main class="admin-main">
+      <p id="global-message" class="message" role="status"></p>
+
+      <!-- OVERVIEW: filled by admin.js -->
+      <div id="overview-section">
+        <section class="admin-banner">
+          <div>
+            <p id="today"></p>
+            <h1><span id="greeting">Welcome</span> <span data-my-name></span></h1>
+            <p id="total-line"></p>
+          </div>
+          <img src="images/campus-gate.jpg" alt="">
+        </section>
+
+        <div id="status-counts" class="admin-cards"></div>
+
+        <div class="admin-panels">
+          <section class="panel">
+            <h2>Complaints by category</h2>
+            <div id="complaint-counts" class="table-wrap"></div>
+          </section>
+          <section class="panel">
+            <h2>Share of each status</h2>
+            <div id="status-circle"></div>
+          </section>
+          <section class="panel">
+            <h2>Who holds each role</h2>
+            <div id="role-holders"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- DISCIPLINE COMPLAINTS: filled by my-complaints.js -->
+      <div id="discipline-section" hidden>
+        <section class="admin-heading">
+          <h1>Discipline complaints</h1>
+          <p>Take a complaint first. Then resolve it with a note, or reject it.</p>
+        </section>
+
+        <!-- a click on a card shows only that status -->
+        <div class="admin-cards">
+          <button class="admin-card PENDING" type="button" data-status="PENDING"><svg><use href="#icon-clock"/></svg><span><strong>0</strong>Pending</span></button>
+          <button class="admin-card IN_REVIEW" type="button" data-status="IN_REVIEW"><svg><use href="#icon-search"/></svg><span><strong>0</strong>In Review</span></button>
+          <button class="admin-card RESOLVED" type="button" data-status="RESOLVED"><svg><use href="#icon-tick"/></svg><span><strong>0</strong>Resolved</span></button>
+          <button class="admin-card REJECTED" type="button" data-status="REJECTED"><svg><use href="#icon-cross"/></svg><span><strong>0</strong>Rejected</span></button>
+        </div>
+
+        <div class="admin-search">
+          <input id="search-box" type="search" aria-label="Search complaints" placeholder="Search by reference ID, student or text">
+          <select id="status-filter" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="PENDING">Pending</option>
+            <option value="IN_REVIEW">In Review</option>
+            <option value="RESOLVED">Resolved</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
+        <div id="complaints-list" class="complaint-list"></div>
+      </div>
+    </main>
+  </div>
+
   <script src="js/api.js"></script>
   <script src="js/notification-count.js"></script>
   <script src="js/my-complaints.js"></script>

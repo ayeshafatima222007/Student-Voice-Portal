@@ -30,25 +30,26 @@ function tokenHeader() {
 function showSignedOut() {
   currentUser = null;
   document.getElementById("admin-nav").hidden = true;
+  document.getElementById("user-nav").hidden = true;
   document.getElementById("login-panel").hidden = false;
   document.getElementById("account-panel").hidden = true;
   document.getElementById("password-panel").hidden = true;
 }
 
-// show the signed-in person, and ask for a new password if needed
+// show the change password form and who is signed in
 function showSignedIn(user) {
   currentUser = user;
   document.getElementById("user-name").textContent = user.name;
   document.getElementById("user-details").textContent = `${user.role} · ${user.email}`;
-    document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
-  document.getElementById("accounts-link").hidden = user.role !== "ADMIN";
-    document.getElementById("subadmins-link").hidden = user.role !== "ADMIN";
-  // the super admin sees the same links here as on every other admin page
+  document.getElementById("home-link").href = HOME_PAGES[user.role] || "login.html";
+  // the super admin sees the full menu, everyone else the short one
+  // with a temporary password there is no menu, because it must be changed first
   document.getElementById("admin-nav").hidden = user.role !== "ADMIN" || user.must_change_password;
+  document.getElementById("user-nav").hidden = user.role === "ADMIN" || user.must_change_password;
   document.getElementById("login-panel").hidden = true;
   document.getElementById("account-panel").hidden = false;
   document.getElementById("first-time-note").hidden = !user.must_change_password;
-  document.getElementById("password-panel").hidden = !user.must_change_password;
+  document.getElementById("password-panel").hidden = false;
 }
 
 // sign in and save the token
@@ -78,6 +79,7 @@ async function handleLogin(e) {
 // save the new password
 async function handlePasswordChange(e) {
   e.preventDefault();
+  const wasTemporary = currentUser.must_change_password;
   try {
     const user = await api.post("/auth/change-password", {
       email: currentUser.email,
@@ -87,22 +89,16 @@ async function handlePasswordChange(e) {
     // the old token stopped working, so save the new one
     localStorage.setItem("token", user.auth_token);
     e.target.reset();
+    // after the first sign-in, go on to the dashboard
+    if (wasTemporary) {
+      goHome(user);
+      return;
+    }
     showSignedIn(user);
     showMessage("Password changed.");
   } catch (err) {
     showMessage(err.message, true);
   }
-}
-
-// open the change password box
-function openPasswordPanel() {
-  document.getElementById("password-panel").hidden = false;
-}
-
-// close the box without changing anything
-function closePasswordPanel() {
-  document.getElementById("password-form").reset();
-  document.getElementById("password-panel").hidden = true;
 }
 
 // sign out and forget the token
@@ -118,6 +114,18 @@ async function handleLogout() {
   showMessage("Signed out.");
 }
 
+// "Change password" links open login.html#password, everything else opens login.html
+// a signed-in person goes to their dashboard, unless they want to change their password
+// or still have to change a temporary one
+function openRightPage(user) {
+  const wantsPassword = window.location.hash === "#password";
+  if (wantsPassword || user.must_change_password || !HOME_PAGES[user.role]) {
+    showSignedIn(user);
+  } else {
+    goHome(user);
+  }
+}
+
 // if a token is saved, check that it still works
 async function checkSavedToken() {
   if (!localStorage.getItem("token")) {
@@ -125,7 +133,7 @@ async function checkSavedToken() {
     return;
   }
   try {
-    showSignedIn(await apiRequest("/auth/me", { headers: tokenHeader() }));
+    openRightPage(await apiRequest("/auth/me", { headers: tokenHeader() }));
   } catch (err) {
     localStorage.removeItem("token");
     showSignedOut();
@@ -136,8 +144,6 @@ async function checkSavedToken() {
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("login-form").addEventListener("submit", handleLogin);
   document.getElementById("password-form").addEventListener("submit", handlePasswordChange);
-  document.getElementById("change-button").addEventListener("click", openPasswordPanel);
-  document.getElementById("later-button").addEventListener("click", closePasswordPanel);
   document.getElementById("logout-button").addEventListener("click", handleLogout);
   checkSavedToken();
 });

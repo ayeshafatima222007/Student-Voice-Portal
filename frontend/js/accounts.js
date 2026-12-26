@@ -113,7 +113,7 @@ async function startPage() {
     document.getElementById("admin-view").hidden = false;
     await loadStudents();
   } catch (err) {
-    showMessage(err.message + " Open 'My account' and sign in as the admin.", true);
+    showMessage(err.message + " Open 'Change password' and sign in as the admin.", true);
   }
 }
 

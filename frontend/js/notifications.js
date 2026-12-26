@@ -87,7 +87,7 @@ async function startPage() {
     await loadNotifications();
     document.getElementById("notifications-view").hidden = false;
   } catch (err) {
-    showMessage(err.message + " Open 'My account' and sign in.", true);
+    showMessage(err.message + " Open 'Change password' and sign in.", true);
   }
 }
 

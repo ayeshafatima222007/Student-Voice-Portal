@@ -3,6 +3,14 @@ let me = null;
 // draw 50 cards at a time, so a list of thousands of complaints stays quick
 const PAGE_SIZE = 50;
 let shownCount = PAGE_SIZE;
+
+// how each status is written on the page
+const STATUS_NAMES = {
+  PENDING: "Pending",
+  IN_REVIEW: "In Review",
+  RESOLVED: "Resolved",
+  REJECTED: "Rejected"
+};
  
 // show a message at the top of the page
 function showMessage(msg, isError = false) {
@@ -40,11 +48,29 @@ function renderActions(item) {
   return "";
 }
  
+// the four number cards above the list (only pages with the new look have them).
+// The card of the chosen status is marked
+function renderFilterCards(chosenStatus) {
+  document.querySelectorAll("[data-status]").forEach(card => {
+    const status = card.dataset.status;
+    card.querySelector("strong").textContent = complaints.filter(item => item.status === status).length;
+    card.setAttribute("aria-pressed", status === chosenStatus);
+  });
+}
+
+// a click on a card shows only that status, and a second click shows all again
+function clickFilterCard(card) {
+  const filter = document.getElementById("status-filter");
+  filter.value = filter.value === card.dataset.status ? "" : card.dataset.status;
+  newSearch();
+}
+
 // show the complaints that match the search box and the status filter
 function renderComplaints() {
   const box = document.getElementById("complaints-list");
   const search = document.getElementById("search-box").value.trim().toLowerCase();
   const status = document.getElementById("status-filter").value;
+  renderFilterCards(status);
  
   const filtered = complaints.filter(item => {
     const text = `${item.ref_id} ${item.student_name || ""} ${item.description}`.toLowerCase();
@@ -59,14 +85,14 @@ function renderComplaints() {
   const shown = filtered.slice(0, shownCount);
   const more = filtered.length > shown.length
     ? `<p class="meta">Showing ${shown.length} of ${filtered.length} complaints.</p>
-       <button type="button" onclick="showMore()">Show ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more</button>`
+       <button type="button" class="secondary" onclick="showMore()">Show ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more</button>`
     : "";
   box.innerHTML = shown.map(item => `
     <article class="complaint-card">
-      <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></h3>
+      <h3>${escapeHtml(item.ref_id)} <span class="status ${escapeHtml(item.status)}">${escapeHtml(STATUS_NAMES[item.status] || item.status)}</span></h3>
       <p>${escapeHtml(item.description)}</p>
       <div class="meta">Category: ${escapeHtml(item.category_name)} · Submitted by: ${escapeHtml(item.student_name || "Unknown")} · Taken by: ${escapeHtml(item.assignee_name || "Nobody yet")} · Created: ${escapeHtml(formatDate(item.created_at))}</div>
-      ${item.resolution_note ? `<div class="meta">Resolution note: ${escapeHtml(item.resolution_note)}</div>` : ""}
+      ${item.resolution_note ? `<div class="app-note"><strong>Resolution note:</strong> ${escapeHtml(item.resolution_note)}</div>` : ""}
       ${renderActions(item)}
     </article>
   `).join("") + more;
@@ -131,6 +157,17 @@ function rejectComplaint(id) {
   sendAction(`/complaints/${id}/reject`, {}, "Complaint rejected.");
 }
  
+// sign out, and forget the token even if the API call fails
+async function handleLogout() {
+  try {
+    await api.post("/auth/logout");
+  } catch (err) {
+    // nothing to do, the token is removed below anyway
+  }
+  localStorage.removeItem("token");
+  window.location.href = "login.html";
+}
+
 // admin.html is for the super admin, my-complaints.html is for the sub admins
 async function startPage() {
   const isAdminPage = window.location.pathname.endsWith("/admin.html");
@@ -145,6 +182,10 @@ async function startPage() {
     window.location.href = "login.html";
     return;
   }
+  // only pages with the new look have a place for the name
+  document.querySelectorAll("[data-my-name]").forEach(place => {
+    place.textContent = me.name;
+  });
   try {
     await loadComplaints();
   } catch (err) {
@@ -155,6 +196,13 @@ async function startPage() {
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("search-box").addEventListener("input", newSearch);
   document.getElementById("status-filter").addEventListener("change", newSearch);
+  document.querySelectorAll("[data-status]").forEach(card => {
+    card.addEventListener("click", () => clickFilterCard(card));
+  });
+  const logoutButton = document.getElementById("logout-button");
+  if (logoutButton) {
+    logoutButton.addEventListener("click", handleLogout);
+  }
   startPage();
 });
  

@@ -100,7 +100,7 @@ async function startPage() {
     renderCategoryTable(data.by_category);
     renderStaffTable(data.staff_work);
   } catch (err) {
-    showMessage(err.message + " Open 'My account' and sign in as the super admin.", true);
+    showMessage(err.message + " Open 'Change password' and sign in as the super admin.", true);
   }
 }
 

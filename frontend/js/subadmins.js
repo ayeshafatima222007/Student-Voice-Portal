@@ -108,7 +108,7 @@ async function startPage() {
     document.getElementById("admin-view").hidden = false;
     await loadSubadmins();
   } catch (err) {
-    showMessage(err.message + " Open 'My account' and sign in as the super admin.", true);
+    showMessage(err.message + " Open 'Change password' and sign in as the super admin.", true);
   }
 }
 

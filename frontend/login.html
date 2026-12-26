@@ -22,13 +22,21 @@
         <a href="accounts.html">Student accounts</a>
         <a href="subadmins.html">Sub admin accounts</a>
         <a href="notifications.html">Notifications <span data-unread></span></a>
-        <a href="login.html" class="active">My account</a>
+        <a href="login.html#password" class="active">Change password</a>
+      </nav>
+    </div>
+    <!-- students and sub admins see a short menu -->
+    <div id="user-nav" hidden>
+      <nav class="nav-links">
+        <a id="home-link" href="login.html">My complaints</a>
+        <a href="notifications.html">Notifications <span data-unread></span></a>
+        <a href="login.html#password" class="active">Change password</a>
       </nav>
     </div>
   </header>
 
   <!-- light blue box: the form on the left, a picture on the right -->
-  <main class="login-box">
+  <main id="login-box" class="login-box">
     <div class="login-side">
       <p id="global-message" class="message" role="status"></p>
 
@@ -50,20 +58,7 @@
         <p class="login-text">Forgot your password? Ask the super admin to reset it.</p>
       </section>
 
-      <!-- shown after signing in -->
-      <section id="account-panel" class="panel" hidden>
-        <h2>Signed in as <span id="user-name"></span></h2>
-        <p id="user-details" class="meta"></p>
-        <p><a id="home-link" href="login.html">Open my page</a></p>
-        <p><a id="accounts-link" href="accounts.html" hidden>Manage student accounts</a></p>
-        <p><a id="subadmins-link" href="subadmins.html" hidden>Manage sub admin accounts</a></p>
-        <div class="card-actions">
-          <button id="change-button" class="secondary" type="button">Change password</button>
-          <button id="logout-button" class="danger" type="button">Sign out</button>
-        </div>
-      </section>
-
-      <!-- shown at first sign-in, or with the Change password button -->
+      <!-- shown at first sign-in, or from Change password in the menu -->
       <section id="password-panel" class="panel" hidden>
         <h2>Change password</h2>
         <p id="first-time-note" class="login-text">You are using a temporary password. Please set your own.</p>
@@ -73,19 +68,28 @@
             <input type="password" id="old-password" autocomplete="current-password" required>
           </label>
           <label>
-            New password (at least 8 characters, with a letter and a number)
+            New password <small>(at least 8 characters, with a letter and a number)</small>
             <input type="password" id="new-password" autocomplete="new-password" required minlength="8" maxlength="50">
           </label>
           <button class="primary" type="submit">Save new password</button>
-          <button id="later-button" class="secondary" type="button">Change later</button>
         </form>
+      </section>
+
+      <!-- who is signed in, and the Sign out button -->
+      <section id="account-panel" class="panel" hidden>
+        <div class="row-between">
+          <div>
+            <strong id="user-name"></strong>
+            <p id="user-details" class="meta"></p>
+          </div>
+          <button id="logout-button" class="danger" type="button">Sign out</button>
+        </div>
       </section>
     </div>
 
     <img class="login-picture" src="images/cs-department.jpg" alt="The Computer Science and Engineering Department">
   </main>
 
-  <footer>Student Voice Portal · A student project, Department of Computer Science, UET Lahore</footer>
   <script src="js/api.js"></script>
   <script src="js/notification-count.js"></script>
   <script src="js/login.js"></script>

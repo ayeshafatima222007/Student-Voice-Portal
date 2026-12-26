@@ -3,37 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Complaint Portal - Submit & My Complaints</title>
+  <title>My complaints - Student Voice Portal</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="header">
-    <div>
-      <p class="eyebrow">STUDENT SERVICES</p>
-      <h1>Complaint Management Portal</h1>
-    </div>
+<body class="home-page app-page">
+
+  <!-- top bar, the same as on the home page -->
+  <header class="home-bar">
+    <a class="home-brand" href="home.html"><img src="images/logo.png" alt="">Student Voice Portal</a>
     <nav class="nav-links">
       <a href="index.html" class="active">My complaints</a>
       <a href="notifications.html">Notifications <span data-unread></span></a>
-      <a href="login.html">My account</a>
+      <a href="login.html#password">Change password</a>
     </nav>
   </header>
 
-  <main class="container">
+  <main class="app-main">
     <p id="global-message" class="message" role="status"></p>
 
     <div id="signed-in-view" hidden>
-      <section class="panel">
+
+      <!-- light blue box: the student's name and four number cards -->
+      <section class="app-welcome">
         <div class="row-between">
-          <strong>Signed in as <span id="student-name"></span></strong>
+          <h1>Welcome, <span id="student-name"></span></h1>
           <button id="logout-button" class="secondary" type="button">Sign out</button>
         </div>
-        <div id="limit-line" class="meta"></div>
-        <div id="status-counts" class="meta"></div>
+        <p id="limit-line"></p>
+        <!-- index.js fills this with Pending, In Review, Resolved and Rejected -->
+        <div id="status-counts" class="app-numbers"></div>
       </section>
 
-      <section class="panel">
-        <h2>Add a Complaint</h2>
+      <!-- two tabs. index.js shows one section and hides the other -->
+      <div class="app-tabs">
+        <button id="list-tab" class="app-tab active" type="button" aria-pressed="true">My complaints</button>
+        <button id="add-tab" class="app-tab" type="button" aria-pressed="false">Add a complaint</button>
+      </div>
+
+      <section id="add-section" class="panel app-form-panel" hidden>
+        <h2>Add a complaint</h2>
         <form id="complaint-form" class="form">
           <label>
             Category
@@ -42,21 +50,20 @@
           <p id="category-help" class="meta"></p>
           <label>
             Complaint description
-            <textarea id="description" rows="4" required minlength="5" maxlength="2000" placeholder="Describe your complaint..."></textarea>
+            <textarea id="description" rows="6" required minlength="5" maxlength="2000" placeholder="Describe your complaint..."></textarea>
           </label>
           <p class="error">Complaints against teachers are not accepted and will be rejected.</p>
-          <button class="primary" type="submit">Submit Complaint</button>
+          <button class="primary" type="submit">Submit complaint</button>
         </form>
       </section>
 
-      <section class="panel">
-        <h2>My Submitted Complaints</h2>
+      <section id="list-section">
+        <h2>My complaints</h2>
         <div id="my-complaints" class="complaint-list"></div>
       </section>
     </div>
   </main>
 
-  <footer>Student Complaint Management Portal · FastAPI + MySQL</footer>
   <script src="js/api.js"></script>
   <script src="js/notification-count.js"></script>
   <script src="js/index.js"></script>
