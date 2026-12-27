@@ -532,3 +532,14 @@ button.admin-card[aria-pressed="true"]{background:#f1f6fd;box-shadow:0 0 0 1px #
 
 /* printing a report: only the report, not the menu */
 @media print{.admin-bar,.admin-menu,.no-print{display:none !important}.admin-page{background:white}.admin-page .admin-layout{display:block}.admin-page .panel{border:0;padding:0}.table-wrap{overflow:visible}}
+
+/* the eye button in password boxes. Edge has its own eye that is not always there, so it is hidden */
+.password-field{display:block;position:relative;margin-top:6px}
+.form .password-field input{margin-top:0;padding-right:48px !important}
+.password-field input::-ms-reveal{display:none}
+.form .password-field button{position:absolute;top:0;right:0;width:46px;height:100%;padding:0;border:0;background:none;color:#5b6a88;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.form .password-field button:hover{color:#1f4fa3}
+.form .password-field button:focus-visible{outline:3px solid #1f4fa3;outline-offset:-3px}
+.password-field svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.password-field .eye-line{display:none}
+.password-field .showing .eye-line{display:block}
