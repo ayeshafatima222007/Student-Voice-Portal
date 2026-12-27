@@ -50,7 +50,7 @@ A simple, student-level FastAPI + MySQL + plain HTML/CSS/JS complaint management
 
 ## Browser tests
 
-The `tests` folder has Selenium tests for signing in, signing out, changing a password and the account pages. They need Google Chrome and a running MySQL.
+The `tests` folder has Selenium tests for signing in, signing out, changing a password, the account pages, submitting a complaint, the student page, the Users and Categories pages, the super admin's Overview, and Take, Resolve and Reject. They need Google Chrome and a running MySQL.
 
 ```bash
 pip install -r backend/requirements.txt -r tests/requirements.txt
