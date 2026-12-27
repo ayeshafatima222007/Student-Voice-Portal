@@ -167,7 +167,8 @@ async function startPage() {
     window.location.href = "login.html";
     return;
   }
-  if (!allowedRoles.includes(me.role)) {
+  // a temporary password must be changed first, and login.html has the form for it
+  if (!allowedRoles.includes(me.role) || me.must_change_password) {
     window.location.href = "login.html";
     return;
   }

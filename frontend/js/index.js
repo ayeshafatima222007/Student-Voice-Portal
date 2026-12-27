@@ -30,8 +30,9 @@ function showSignedOut() {
  
 // show the student's name, the form and their complaints
 async function showSignedIn(user) {
-  // only students use this page, everyone else goes to their own page
-  if (user.role !== "STUDENT") {
+  // only students use this page, everyone else goes to their own page.
+  // A temporary password must be changed first, and login.html has the form for it
+  if (user.role !== "STUDENT" || user.must_change_password) {
     window.location.href = "login.html";
     return;
   }
@@ -160,7 +161,12 @@ async function checkSavedToken() {
     const user = await api.get("/auth/me");
     await showSignedIn(user);
   } catch (err) {
-    localStorage.removeItem("token");
+    // the server is off or has a problem: say so, and keep the person signed in
+    if (!err.status || err.status >= 500) {
+      showMessage(err.message, true);
+      return;
+    }
+    // login.html checks the token again, says why it stopped working and removes it
     showSignedOut();
   }
 }
