@@ -46,6 +46,9 @@ async function loadSubadmins() {
 // create a new sub admin account
 async function handleAdd(e) {
   e.preventDefault();
+  // turn the button off while waiting, so a double click makes only one account
+  const button = e.target.querySelector("button[type=submit]");
+  button.disabled = true;
   try {
     const created = await api.post("/accounts/subadmins", {
       name: document.getElementById("add-name").value.trim(),
@@ -59,6 +62,8 @@ async function handleAdd(e) {
     showMessage(`Account created for ${created.name}.`);
   } catch (err) {
     showMessage(err.message, true);
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -100,6 +105,11 @@ async function handleEdit(e) {
 async function startPage() {
   try {
     const user = await api.get("/auth/me");
+    // a temporary password must be changed first, and login.html has the form for it
+    if (user.must_change_password) {
+      window.location.href = "login.html";
+      return;
+    }
     if (user.role !== "ADMIN") {
       showMessage("Only the super admin can manage sub admin accounts.", true);
       return;
@@ -107,7 +117,12 @@ async function startPage() {
     document.getElementById("admin-view").hidden = false;
     await loadSubadmins();
   } catch (err) {
-    showMessage(err.message + " Open 'Change password' and sign in as the super admin.", true);
+    // nobody is signed in, or the session has ended
+    if (err.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+    showMessage(err.message, true);
   }
 }
 

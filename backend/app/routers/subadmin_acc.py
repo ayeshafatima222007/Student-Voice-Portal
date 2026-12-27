@@ -84,9 +84,11 @@ def update_subadmin(subadmin_id: int, payload: SubAdminUpdate, db: Session = Dep
         used = db.query(User).filter(User.email == email, User.id != subadmin_id).first()
         if used:
             raise HTTPException(status_code=400, detail="This email is already used.")
-        subadmin.email = email
-        # the old email's sessions stop working
-        subadmin.auth_token = None
+        # the page always sends the email, so only a really new one signs the person out
+        if email != subadmin.email:
+            subadmin.email = email
+            # the old email's sessions stop working
+            subadmin.auth_token = None
 
     if payload.role is not None:
         new_role = clean_role(payload.role)

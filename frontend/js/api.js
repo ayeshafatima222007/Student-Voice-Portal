@@ -1,5 +1,14 @@
 const API_URL = "http://127.0.0.1:8000/api";
 
+// The browser's Back button can show a page exactly as it was left, for example with the list
+// of a person who has signed out. If someone signed in or out since then, load the page again.
+const tokenAtStart = localStorage.getItem("token");
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && localStorage.getItem("token") !== tokenAtStart) {
+    window.location.reload();
+  }
+});
+
 // FastAPI sends a text for our own errors, and a list for a field that failed its check
 function errorText(detail) {
   if (Array.isArray(detail)) {
@@ -25,7 +34,11 @@ async function apiRequest(path, options = {}) {
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(errorText(data.detail) || "Something went wrong with the API.");
+    const error = new Error(errorText(data.detail) || "Something went wrong with the API.");
+    // the number of the answer, for example 401 when the person is not signed in.
+    // It is empty when the server could not be reached
+    error.status = response.status;
+    throw error;
   }
   return data;
 }

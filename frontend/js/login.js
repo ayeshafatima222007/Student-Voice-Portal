@@ -56,6 +56,9 @@ function showSignedIn(user) {
 // sign in and save the token
 async function handleLogin(e) {
   e.preventDefault();
+  // turn the button off while waiting: a second sign-in would stop the token of the first one
+  const button = e.target.querySelector("button[type=submit]");
+  button.disabled = true;
   try {
     const user = await api.post("/auth/login", {
       email: document.getElementById("login-email").value.trim(),
@@ -66,6 +69,7 @@ async function handleLogin(e) {
     showMessage("");
     if (user.must_change_password) 
     {
+      button.disabled = false;
       showSignedIn(user);
     }
     else
@@ -73,6 +77,7 @@ async function handleLogin(e) {
       goHome(user);
     }
   } catch (err) {
+    button.disabled = false;
     showMessage(err.message, true);
   }
 }
@@ -81,6 +86,9 @@ async function handleLogin(e) {
 async function handlePasswordChange(e) {
   e.preventDefault();
   const wasTemporary = currentUser.must_change_password;
+  // turn the button off while waiting: after the first click the old password is not right any more
+  const button = e.target.querySelector("button[type=submit]");
+  button.disabled = true;
   try {
     const user = await api.post("/auth/change-password", {
       email: currentUser.email,
@@ -95,10 +103,13 @@ async function handlePasswordChange(e) {
       goHome(user);
       return;
     }
+    button.disabled = false;
     showSignedIn(user);
     showMessage("Password changed.");
   } catch (err) {
-    showMessage(err.message, true);
+    button.disabled = false;
+    // the API says "Wrong email or password.", but this form has no email
+    showMessage(err.status === 401 ? "Your current password is wrong." : err.message, true);
   }
 }
 
@@ -136,8 +147,14 @@ async function checkSavedToken() {
   try {
     openRightPage(await apiRequest("/auth/me", { headers: tokenHeader() }));
   } catch (err) {
-    localStorage.removeItem("token");
     showSignedOut();
+    // the server is off or has a problem: keep the token, so the person is still signed in later
+    if (!err.status || err.status >= 500) {
+      showMessage(err.message, true);
+      return;
+    }
+    localStorage.removeItem("token");
+    showMessage(err.status === 401 ? "Your session has ended. Please sign in again." : err.message, true);
   }
 }
 

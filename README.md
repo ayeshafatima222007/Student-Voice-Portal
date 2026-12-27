@@ -48,6 +48,20 @@ A simple, student-level FastAPI + MySQL + plain HTML/CSS/JS complaint management
 - A sign-in stays valid for 12 hours.
 - 5 wrong passwords for one email from one computer block that email on that computer for 10 minutes; 100 wrong passwords from one computer block that computer for 10 minutes.
 
+## Browser tests
+
+The `tests` folder has Selenium tests for signing in, signing out, changing a password and the account pages. They need Google Chrome and a running MySQL.
+
+```bash
+pip install -r backend/requirements.txt -r tests/requirements.txt
+python -m pytest tests
+```
+
+- The tests make their own database, `complaint_test_db`, with the user and password from `backend/.env`. They never open `complaint_db`.
+- They start their own backend (port 8001) and pages (port 5501), so your own ones on 8000 and 5500 can stay open.
+- Chrome is hidden. To watch it, set `SHOW_BROWSER=1` first (PowerShell: `$env:SHOW_BROWSER="1"`).
+- To only make the empty test database, run `python tests/create_test_database.py`.
+
 ## Before going live
 
 - Change `API_URL` in `frontend/js/api.js` to the server's address.
