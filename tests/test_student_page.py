@@ -145,3 +145,11 @@ def test_student_sees_a_rejected_complaint(portal, make_user):
     # the last step of the line says Rejected, not Resolved
     assert card.find_element("css selector", ".app-progress li.rejected").text == "Rejected"
     assert portal.find("limit-line").text == "Open complaints: 1 of 2."
+
+def test_sub_admin_gets_own_menu_on_users_page(portal, make_user):
+    portal.sign_in(make_user("EXAM"))
+    portal.wait_page("my-complaints.html")
+    portal.open("users.html")
+    portal.wait_visible("complaints-tab")
+    assert portal.driver.find_elements("id", "subadmins-tab") == []
+    assert "subadmins.html" not in portal.find("admin-nav").get_attribute("innerHTML")
