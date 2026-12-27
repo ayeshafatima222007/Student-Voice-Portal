@@ -200,6 +200,31 @@ if (document.querySelector(".person-list")) {
 
 // notifications.html, login.html and my-complaints.html are for more than one role,
 // so they first ask who is signed in and then call drawAdminMenu() themselves
+// The other pages with the class "admin-page" are the super admin's. The menu is drawn at once,
+// because the page's own script may need its links, but nobody sees it until the role is checked
 if (document.body.classList.contains("admin-page")) {
   drawAdminMenu("ADMIN");
+  checkMenuRole();
+}
+
+// show the super admin's menu only to the super admin. A sub admin gets their own menu,
+// and everyone else gets none
+async function checkMenuRole() {
+  const parts = [document.getElementById("admin-bar"), document.getElementById("admin-nav")];
+  parts.forEach(part => {
+    part.style.visibility = "hidden";
+  });
+  try {
+    const user = await api.get("/auth/me");
+    if (SUB_ADMIN_CATEGORIES[user.role]) {
+      drawAdminMenu(user.role);
+    } else if (user.role !== "ADMIN") {
+      return;
+    }
+    parts.forEach(part => {
+      part.style.visibility = "";
+    });
+  } catch (err) {
+    // the page itself already says what is wrong
+  }
 }
