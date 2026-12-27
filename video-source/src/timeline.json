@@ -1,0 +1,290 @@
+{
+ "duration": 214.434,
+ "scenes": {
+  "open": {
+   "start": 0.0,
+   "end": 12.125,
+   "title": "Opening"
+  },
+  "problem": {
+   "start": 12.125,
+   "end": 28.191,
+   "title": "The problem"
+  },
+  "student": {
+   "start": 28.191,
+   "end": 63.197,
+   "title": "Student"
+  },
+  "routing": {
+   "start": 63.197,
+   "end": 78.282,
+   "title": "Category routing"
+  },
+  "subadmin": {
+   "start": 78.282,
+   "end": 109.349,
+   "title": "Sub admin"
+  },
+  "super": {
+   "start": 109.349,
+   "end": 136.062,
+   "title": "Super admin"
+  },
+  "analytics": {
+   "start": 136.062,
+   "end": 158.906,
+   "title": "Analytics and reports"
+  },
+  "rules": {
+   "start": 158.906,
+   "end": 175.287,
+   "title": "Safeguards"
+  },
+  "tech": {
+   "start": 175.287,
+   "end": 192.761,
+   "title": "Architecture"
+  },
+  "brand": {
+   "start": 192.761,
+   "end": 199.934,
+   "title": "Brand reveal"
+  },
+  "team": {
+   "start": 199.934,
+   "end": 214.434,
+   "title": "The team"
+  }
+ },
+ "lines": {
+  "o1": {
+   "start": 2.6,
+   "end": 4.401,
+   "text": "Every student deserves to be heard.",
+   "file": "8c182e4f08"
+  },
+  "o2": {
+   "start": 6.801,
+   "end": 8.675,
+   "text": "This is the Student Voice Portal.",
+   "file": "f04a62535e"
+  },
+  "p1": {
+   "start": 12.925,
+   "end": 17.551,
+   "text": "When something goes wrong, it isn't always clear whom to ask, or what happens next.",
+   "file": "302551fe4b"
+  },
+  "p2": {
+   "start": 18.251,
+   "end": 20.89,
+   "text": "A complaint should not disappear after submission.",
+   "file": "cef17fc242"
+  },
+  "p3": {
+   "start": 21.49,
+   "end": 26.841,
+   "text": "Students need a clear way to report an issue, track its progress, and understand its outcome.",
+   "file": "56b30ef111"
+  },
+  "s1": {
+   "start": 29.691,
+   "end": 34.388,
+   "text": "With Student Voice Portal, students submit complaints through one centralized system.",
+   "file": "fcdde50583"
+  },
+  "s2": {
+   "start": 35.188,
+   "end": 42.989,
+   "text": "There is no public sign-up. The super admin creates each account, and the temporary password must be changed at the first sign-in.",
+   "file": "f8f08a89d1"
+  },
+  "s3": {
+   "start": 43.989,
+   "end": 47.115,
+   "text": "The student chooses a category, and describes the problem.",
+   "file": "47897ae594"
+  },
+  "s4": {
+   "start": 51.315,
+   "end": 58.217,
+   "text": "Each complaint receives a unique reference ID, making it easy to follow its journey from submission to closure.",
+   "file": "9ec2410320"
+  },
+  "s5": {
+   "start": 58.917,
+   "end": 61.547,
+   "text": "A student can have two open complaints at a time.",
+   "file": "64052ddef6"
+  },
+  "r1": {
+   "start": 64.597,
+   "end": 66.632,
+   "text": "The category decides who receives it.",
+   "file": "fdc7ba1baf"
+  },
+  "r2": {
+   "start": 67.332,
+   "end": 69.404,
+   "text": "Discipline goes to the super admin.",
+   "file": "d4565fd57a"
+  },
+  "r3": {
+   "start": 69.754,
+   "end": 71.716,
+   "text": "Scholarship, to the focal person.",
+   "file": "02b86b4777"
+  },
+  "r4": {
+   "start": 72.066,
+   "end": 73.855,
+   "text": "General, to the general admin.",
+   "file": "11c63d1cf1"
+  },
+  "r5": {
+   "start": 74.205,
+   "end": 76.232,
+   "text": "And Exam, to the exam admin.",
+   "file": "6f30ef2284"
+  },
+  "a1": {
+   "start": 79.682,
+   "end": 83.363,
+   "text": "Each sub admin sees only the complaints of their own category.",
+   "file": "dcdb30dfbf"
+  },
+  "a2": {
+   "start": 84.063,
+   "end": 88.746,
+   "text": "They can search, filter by status, and take responsibility for a complaint.",
+   "file": "0fda848428"
+  },
+  "a3": {
+   "start": 89.646,
+   "end": 94.379,
+   "text": "Once it is taken, it moves to In Review, and only that person can close it.",
+   "file": "b6306069e5"
+  },
+  "a4": {
+   "start": 95.179,
+   "end": 98.189,
+   "text": "They resolve it with a note that explains the outcome.",
+   "file": "9a7d30110e"
+  },
+  "a5": {
+   "start": 100.389,
+   "end": 101.626,
+   "text": "Or, they reject it.",
+   "file": "9333f2435f"
+  },
+  "a6": {
+   "start": 103.226,
+   "end": 107.599,
+   "text": "The student is notified at every step, and can read exactly what was done.",
+   "file": "33987fa384"
+  },
+  "d1": {
+   "start": 110.949,
+   "end": 114.469,
+   "text": "The super admin oversees the whole department from one place.",
+   "file": "07251e0ba9"
+  },
+  "d2": {
+   "start": 115.469,
+   "end": 117.295,
+   "text": "They handle Discipline complaints,",
+   "file": "25a0a85720"
+  },
+  "d3": {
+   "start": 118.195,
+   "end": 119.542,
+   "text": "create student accounts,",
+   "file": "817f59eff6"
+  },
+  "d4": {
+   "start": 120.842,
+   "end": 123.131,
+   "text": "add sub admins and assign their roles,",
+   "file": "93dc32ac03"
+  },
+  "d5": {
+   "start": 124.431,
+   "end": 126.509,
+   "text": "suspend or reactivate access,",
+   "file": "e972a59a5e"
+  },
+  "d6": {
+   "start": 127.709,
+   "end": 129.244,
+   "text": "reset forgotten passwords,",
+   "file": "893b8e84c0"
+  },
+  "d7": {
+   "start": 130.444,
+   "end": 132.912,
+   "text": "and keep the category descriptions up to date.",
+   "file": "84c0707416"
+  },
+  "n1": {
+   "start": 137.462,
+   "end": 141.228,
+   "text": "Beyond individual complaints, the department can see the patterns.",
+   "file": "9f454968e8"
+  },
+  "n2": {
+   "start": 141.928,
+   "end": 147.838,
+   "text": "Totals by status and category, the average time to resolve, and the work done by each admin.",
+   "file": "6b57d4c461"
+  },
+  "n3": {
+   "start": 149.038,
+   "end": 151.612,
+   "text": "Reports can be filtered by date and category,",
+   "file": "63eb439373"
+  },
+  "n4": {
+   "start": 153.312,
+   "end": 157.056,
+   "text": "then printed, or exported as a CSV file for Excel.",
+   "file": "e2479eadff"
+  },
+  "u1": {
+   "start": 160.206,
+   "end": 163.086,
+   "text": "Built-in safeguards keep the process accountable.",
+   "file": "34512fd942"
+  },
+  "u2": {
+   "start": 163.586,
+   "end": 167.307,
+   "text": "Passwords are hashed with bcrypt, and access depends on the role.",
+   "file": "4b3d001b5a"
+  },
+  "u3": {
+   "start": 167.807,
+   "end": 172.237,
+   "text": "Repeated wrong passwords are blocked, and a session ends after twelve hours.",
+   "file": "661174ca04"
+  },
+  "t1": {
+   "start": 176.587,
+   "end": 186.144,
+   "text": "Under the interface, a responsive web frontend talks to a Python FastAPI backend, with SQLAlchemy and a MySQL database.",
+   "file": "a2a3a7dcaf"
+  },
+  "t2": {
+   "start": 186.744,
+   "end": 190.911,
+   "text": "Pytest and Selenium check the real pages in a real browser.",
+   "file": "69e5d25a4f"
+  },
+  "b1": {
+   "start": 194.161,
+   "end": 197.084,
+   "text": "Raise your voice. Follow it until it's resolved.",
+   "file": "c5a06ea872"
+  }
+ }
+}

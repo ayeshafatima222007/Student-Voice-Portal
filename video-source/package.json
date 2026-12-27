@@ -1,0 +1,11 @@
+{
+  "name": "student-voice-portal-film",
+  "private": true,
+  "description": "Source of the Student Voice Portal demo video",
+  "scripts": {
+    "serve": "python3 -m http.server 5600 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  }
+}

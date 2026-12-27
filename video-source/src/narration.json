@@ -1,0 +1,51 @@
+{"scenes":[
+{"id":"open","title":"Opening","before":2.6,"after":3.0,"lines":[
+ {"id":"o1","text":"Every student deserves to be heard.","gap":2.4},
+ {"id":"o2","text":"This is the Student Voice Portal."}]},
+{"id":"problem","title":"The problem","before":0.8,"after":0.9,"lines":[
+ {"id":"p1","text":"When something goes wrong, it isn't always clear whom to ask, or what happens next.","gap":0.7},
+ {"id":"p2","text":"A complaint should not disappear after submission.","gap":0.6},
+ {"id":"p3","text":"Students need a clear way to report an issue, track its progress, and understand its outcome."}]},
+{"id":"student","title":"Student","before":1.5,"after":1.2,"lines":[
+ {"id":"s1","text":"With Student Voice Portal, students submit complaints through one centralized system.","gap":0.8},
+ {"id":"s2","text":"There is no public sign-up. The super admin creates each account, and the temporary password must be changed at the first sign-in.","gap":1.0},
+ {"id":"s3","text":"The student chooses a category, and describes the problem.","gap":4.2},
+ {"id":"s4","text":"Each complaint receives a unique reference ID, making it easy to follow its journey from submission to closure.","gap":0.7},
+ {"id":"s5","text":"A student can have two open complaints at a time."}]},
+{"id":"routing","title":"Category routing","before":1.4,"after":1.6,"lines":[
+ {"id":"r1","text":"The category decides who receives it.","gap":0.7},
+ {"id":"r2","text":"Discipline goes to the super admin.","gap":0.35},
+ {"id":"r3","text":"Scholarship, to the focal person.","gap":0.35},
+ {"id":"r4","text":"General, to the general admin.","gap":0.35},
+ {"id":"r5","text":"And Exam, to the exam admin."}]},
+{"id":"subadmin","title":"Sub admin","before":1.4,"after":1.3,"lines":[
+ {"id":"a1","text":"Each sub admin sees only the complaints of their own category.","gap":0.7},
+ {"id":"a2","text":"They can search, filter by status, and take responsibility for a complaint.","gap":0.9},
+ {"id":"a3","text":"Once it is taken, it moves to In Review, and only that person can close it.","gap":0.8},
+ {"id":"a4","text":"They resolve it with a note that explains the outcome.","gap":2.2},
+ {"id":"a5","text":"Or, they reject it.","gap":1.6},
+ {"id":"a6","text":"The student is notified at every step, and can read exactly what was done."}]},
+{"id":"super","title":"Super admin","before":1.6,"after":2.7,"lines":[
+ {"id":"d1","text":"The super admin oversees the whole department from one place.","gap":1.0},
+ {"id":"d2","text":"They handle Discipline complaints,","gap":0.9},
+ {"id":"d3","text":"create student accounts,","gap":1.3},
+ {"id":"d4","text":"add sub admins and assign their roles,","gap":1.3},
+ {"id":"d5","text":"suspend or reactivate access,","gap":1.2},
+ {"id":"d6","text":"reset forgotten passwords,","gap":1.2},
+ {"id":"d7","text":"and keep the category descriptions up to date."}]},
+{"id":"analytics","title":"Analytics and reports","before":1.4,"after":1.4,"lines":[
+ {"id":"n1","text":"Beyond individual complaints, the department can see the patterns.","gap":0.7},
+ {"id":"n2","text":"Totals by status and category, the average time to resolve, and the work done by each admin.","gap":1.2},
+ {"id":"n3","text":"Reports can be filtered by date and category,","gap":1.7},
+ {"id":"n4","text":"then printed, or exported as a CSV file for Excel."}]},
+{"id":"rules","title":"Safeguards","before":1.3,"after":2.6,"lines":[
+ {"id":"u1","text":"Built-in safeguards keep the process accountable.","gap":0.5},
+ {"id":"u2","text":"Passwords are hashed with bcrypt, and access depends on the role.","gap":0.5},
+ {"id":"u3","text":"Repeated wrong passwords are blocked, and a session ends after twelve hours."}]},
+{"id":"tech","title":"Architecture","before":1.3,"after":1.4,"lines":[
+ {"id":"t1","text":"Under the interface, a responsive web frontend talks to a Python FastAPI backend, with SQLAlchemy and a MySQL database.","gap":0.6},
+ {"id":"t2","text":"Pytest and Selenium check the real pages in a real browser.","say":"Pie-test and Selenium check the real pages in a real browser."}]},
+{"id":"brand","title":"Brand reveal","before":1.4,"after":2.4,"lines":[
+ {"id":"b1","text":"Raise your voice. Follow it until it's resolved."}]},
+{"id":"team","title":"The team","before":14.5,"after":0,"lines":[]}
+]}

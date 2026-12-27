@@ -1,0 +1,40 @@
+@font-face{font-family:Display;font-weight:500;src:url(../assets/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:Display;font-weight:600;src:url(../assets/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:Display;font-weight:700;src:url(../assets/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:Text;font-weight:400;src:url(../assets/fonts/Inter-Regular.otf)}
+@font-face{font-family:Text;font-weight:500;src:url(../assets/fonts/Inter-Medium.otf)}
+@font-face{font-family:Text;font-weight:600;src:url(../assets/fonts/Inter-SemiBold.otf)}
+:root{--ink:#0F1F3D;--navy:#19365B;--blue:#1F4FA3;--pale:#E8F0FB;--bg:#F4F6FA;--green:#2E8B57;--amber:#E0A030;--red:#D0432F;--soft:#5A6B85;--rule:#CFDAEA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;overflow:hidden}
+#film{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--pale);color:var(--ink);font-family:Text,sans-serif;-webkit-font-smoothing:antialiased}
+#stage,#captions,.scene,#black{position:absolute;inset:0}
+#stage>.ground{position:absolute;inset:0}
+#black{background:#000;opacity:0;visibility:hidden}
+.scene>*,.abs{position:absolute}
+.scene.dark{color:#fff}
+.draw svg{display:block;width:100%;height:100%;overflow:visible}
+.lines{font-family:Display;font-weight:600;letter-spacing:-.03em;line-height:1.08;white-space:nowrap}
+/* the mask is a little higher than the line, so g, y and p are not cut */
+.ln{display:block;overflow:hidden;padding-bottom:.17em;margin-bottom:-.17em}
+.ln i{display:block;font-style:normal;will-change:transform}
+.center{left:0;right:0;text-align:center}
+.xl{font-size:128px}.l{font-size:104px}.m{font-size:66px}.s{font-size:54px}
+.who{font-size:30px;font-weight:600;letter-spacing:-.01em;color:var(--blue)}
+.dark .who{color:#9DBBEC}
+.body{font-size:28px;line-height:1.45;color:var(--soft)}
+.dark .body{color:#B9C8DF}
+.window{overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(25,54,91,.10),0 30px 70px -18px rgba(15,31,61,.30)}
+.window canvas{display:block}
+.dark .window{box-shadow:0 30px 80px -10px rgba(4,10,24,.6)}
+.phone{border-radius:46px;border:10px solid var(--ink);box-sizing:content-box;box-shadow:0 34px 70px -16px rgba(15,31,61,.5)}
+.pill{display:inline-block;padding:12px 26px;border-radius:40px;font-weight:600;font-size:28px}
+#captions .cap{position:absolute;left:260px;right:260px;bottom:52px;text-align:center;font-size:31px;line-height:1.35;font-weight:500;color:var(--ink)}
+#captions .light{color:#fff}
+.sheet{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(25,54,91,.08),0 30px 60px -14px rgba(15,31,61,.38)}
+.csv{font-size:17px;border-collapse:collapse;color:#243247}
+.csv td{border:1px solid #DCE4EF;padding:9px 12px;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+.csv tr:first-child td{font-weight:600;background:#EEF5F0}
+.csv td:first-child{color:#8A98AD;text-align:center;background:#F6F8FB}
+.ticket{background:#fff;border-radius:12px;padding:15px 22px;font-size:25px;font-weight:600;color:var(--ink);white-space:nowrap;box-shadow:0 0 0 1.5px var(--blue),0 14px 28px -10px rgba(31,79,163,.45)}
+.num{font-variant-numeric:tabular-nums;font-family:Display;font-weight:600;letter-spacing:-.04em}

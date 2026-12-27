@@ -1,0 +1,171 @@
+1
+00:00:02,520 --> 00:00:04,701
+Every student deserves to be heard.
+
+2
+00:00:06,721 --> 00:00:08,975
+This is the Student Voice Portal.
+
+3
+00:00:12,845 --> 00:00:17,851
+When something goes wrong, it isn't always clear whom to ask, or what happens next.
+
+4
+00:00:18,171 --> 00:00:21,190
+A complaint should not disappear after submission.
+
+5
+00:00:21,410 --> 00:00:24,107
+Students need a clear way to report an issue,
+
+6
+00:00:24,107 --> 00:00:27,141
+track its progress, and understand its outcome.
+
+7
+00:00:29,611 --> 00:00:34,688
+With Student Voice Portal, students submit complaints through one centralized system.
+
+8
+00:00:35,108 --> 00:00:39,119
+There is no public sign-up. The super admin creates each account,
+
+9
+00:00:39,119 --> 00:00:43,289
+and the temporary password must be changed at the first sign-in.
+
+10
+00:00:43,909 --> 00:00:47,415
+The student chooses a category, and describes the problem.
+
+11
+00:00:51,235 --> 00:00:54,201
+Each complaint receives a unique reference ID,
+
+12
+00:00:54,201 --> 00:00:58,517
+making it easy to follow its journey from submission to closure.
+
+13
+00:00:58,837 --> 00:01:01,847
+A student can have two open complaints at a time.
+
+14
+00:01:04,517 --> 00:01:06,932
+The category decides who receives it.
+
+15
+00:01:07,252 --> 00:01:09,674
+Discipline goes to the super admin.
+
+16
+00:01:09,674 --> 00:01:11,986
+Scholarship, to the focal person.
+
+17
+00:01:11,986 --> 00:01:14,125
+General, to the general admin.
+
+18
+00:01:14,125 --> 00:01:16,532
+And Exam, to the exam admin.
+
+19
+00:01:19,602 --> 00:01:23,663
+Each sub admin sees only the complaints of their own category.
+
+20
+00:01:23,983 --> 00:01:29,046
+They can search, filter by status, and take responsibility for a complaint.
+
+21
+00:01:29,566 --> 00:01:34,679
+Once it is taken, it moves to In Review, and only that person can close it.
+
+22
+00:01:35,099 --> 00:01:38,489
+They resolve it with a note that explains the outcome.
+
+23
+00:01:40,309 --> 00:01:41,926
+Or, they reject it.
+
+24
+00:01:43,146 --> 00:01:47,899
+The student is notified at every step, and can read exactly what was done.
+
+25
+00:01:50,869 --> 00:01:54,769
+The super admin oversees the whole department from one place.
+
+26
+00:01:55,389 --> 00:01:57,595
+They handle Discipline complaints,
+
+27
+00:01:58,115 --> 00:01:59,842
+create student accounts,
+
+28
+00:02:00,762 --> 00:02:03,431
+add sub admins and assign their roles,
+
+29
+00:02:04,351 --> 00:02:06,809
+suspend or reactivate access,
+
+30
+00:02:07,629 --> 00:02:09,544
+reset forgotten passwords,
+
+31
+00:02:10,364 --> 00:02:13,212
+and keep the category descriptions up to date.
+
+32
+00:02:17,382 --> 00:02:21,528
+Beyond individual complaints, the department can see the patterns.
+
+33
+00:02:21,848 --> 00:02:25,760
+Totals by status and category, the average time to resolve,
+
+34
+00:02:25,760 --> 00:02:28,138
+and the work done by each admin.
+
+35
+00:02:28,958 --> 00:02:31,912
+Reports can be filtered by date and category,
+
+36
+00:02:33,232 --> 00:02:37,356
+then printed, or exported as a CSV file for Excel.
+
+37
+00:02:40,126 --> 00:02:43,386
+Built-in safeguards keep the process accountable.
+
+38
+00:02:43,506 --> 00:02:47,607
+Passwords are hashed with bcrypt, and access depends on the role.
+
+39
+00:02:47,727 --> 00:02:52,537
+Repeated wrong passwords are blocked, and a session ends after twelve hours.
+
+40
+00:02:56,507 --> 00:03:03,147
+Under the interface, a responsive web frontend talks to a Python FastAPI backend,
+
+41
+00:03:03,147 --> 00:03:06,444
+with SQLAlchemy and a MySQL database.
+
+42
+00:03:06,664 --> 00:03:11,211
+Pytest and Selenium check the real pages in a real browser.
+
+43
+00:03:14,081 --> 00:03:17,384
+Raise your voice. Follow it until it's resolved.

@@ -13,7 +13,7 @@ Students send a complaint, it goes straight to the right person, and they can fo
 ![JavaScript](https://img.shields.io/badge/HTML%20%7C%20CSS%20%7C%20JavaScript-1F4E9E)
 ![Selenium](https://img.shields.io/badge/Tested%20with-Selenium-43B02A?logo=selenium&logoColor=white)
 
-**[Open the live website](https://student-voice-portal.up.railway.app/home.html)** · [Run it on your laptop](#run-it-on-your-laptop) · [Screenshots](#a-tour-in-pictures) · [Team](#project-team)
+**[Open the live website](https://student-voice-portal.up.railway.app/home.html)** · **[Watch the demo](#project-demonstration)** · [Run it on your laptop](#run-it-on-your-laptop) · [Screenshots](#a-tour-in-pictures) · [Team](#project-team)
 
 <img src="docs/screenshots/00-cover.jpg" alt="Student Voice Portal on a laptop and a phone" width="100%">
 
@@ -22,6 +22,7 @@ Students send a complaint, it goes straight to the right person, and they can fo
 ## Contents
 
 - [What is the Student Voice Portal?](#what-is-the-student-voice-portal)
+- [Project Demonstration](#project-demonstration)
 - [How it works](#how-it-works)
 - [Who uses it](#who-uses-it)
 - [Main features](#main-features)
@@ -47,6 +48,18 @@ The Student Voice Portal gives students **one place** for this. A student signs 
 | You don't know what is happening | You see the status, and who took your complaint |
 | You have to keep asking for news | You get a notification at every step |
 | Nobody sees the full picture | The super admin sees totals, analytics and reports |
+
+## Project Demonstration
+
+**Watch the Project Demo** (3 min 34 s, with sound and English captions)
+
+See how a complaint travels from the student to the right admin, and back with an answer.
+
+https://github.com/user-attachments/assets/9f07eabc-ae87-44df-a117-d7eded9e0193
+
+[Full HD version](docs/videos/student-voice-portal-demo.mp4) · [Narration script](docs/videos/narration-script.md) · [How the video was made](docs/videos/production-report.md)
+
+> The people, complaints and numbers in the video are made up for the demonstration.
 
 ## How it works
 
@@ -354,7 +367,9 @@ Student-Voice-Portal/
 │   ├── css/ and js/             design and page code
 │   └── ...                      the other pages
 ├── tests/                       Selenium browser tests
-└── docs/screenshots/            pictures for this README
+├── docs/screenshots/            pictures for this README
+├── docs/videos/                 demo video, captions and script
+└── video-source/                code that made the demo video
 ```
 
 ## For developers
