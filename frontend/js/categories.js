@@ -59,6 +59,11 @@ async function saveDescription(e, id) {
 async function startPage() {
   try {
     const user = await api.get("/auth/me");
+    // a temporary password must be changed first, and login.html has the form for it
+    if (user.must_change_password) {
+      window.location.href = "login.html";
+      return;
+    }
     if (user.role !== "ADMIN") {
       showMessage("Only the super admin can manage categories.", true);
       return;
@@ -66,7 +71,12 @@ async function startPage() {
     document.getElementById("admin-view").hidden = false;
     await loadCategories();
   } catch (err) {
-    showMessage(err.message + " Open 'Change password' and sign in as the super admin.", true);
+    // nobody is signed in, or the session has ended
+    if (err.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+    showMessage(err.message, true);
   }
 }
 
